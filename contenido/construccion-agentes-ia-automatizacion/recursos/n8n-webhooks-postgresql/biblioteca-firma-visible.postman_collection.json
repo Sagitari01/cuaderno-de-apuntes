@@ -1,0 +1,190 @@
+{
+  "info": {
+    "name": "Biblioteca | Semana 4 | Firma visible",
+    "_postman_id": "cc82ba43-5cea-4828-bf1c-0e3295dd9432",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5678"
+    },
+    {
+      "key": "secret",
+      "value": "biblioteca-demo-secret"
+    },
+    {
+      "key": "firma_hmac",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Listar libros",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/libros"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Tres libros iniciales\", () => pm.expect(pm.response.json().libros.length).to.be.at.least(3));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - Listar préstamos con JOIN",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/prestamos"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Incluye título\", () => pm.expect(pm.response.json().prestamos[0]).to.have.property(\"titulo\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Evento con firma válida",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Signature",
+            "value": "{{firma_hmac}}",
+            "description": "Firma HMAC-SHA256 del campo mensaje, calculada antes del envío."
+          }
+        ],
+        "url": "{{baseUrl}}/webhook/biblioteca/evento",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mensaje\": \"prestamo.creado\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const CryptoJS = require(\"crypto-js\");",
+              "// Firmamos únicamente el campo mensaje.",
+              "const body = JSON.parse(pm.request.body.raw);",
+              "const secret = pm.collectionVariables.get(\"secret\");",
+              "const firma = CryptoJS.HmacSHA256(body.mensaje, secret).toString(CryptoJS.enc.Hex);",
+              "pm.collectionVariables.set(\"firma_hmac\", firma);",
+              "console.log(\"Firma HMAC:\", firma);"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"Aceptado\", () => pm.expect(pm.response.json().ok).to.eql(true));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Evento con firma incorrecta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-Signature",
+            "value": "0000000000000000000000000000000000000000000000000000000000000000",
+            "description": "Firma deliberadamente incorrecta."
+          }
+        ],
+        "url": "{{baseUrl}}/webhook/biblioteca/evento",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mensaje\": \"prestamo.creado\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Rechazado\", () => pm.expect(pm.response.json().ok).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 - Evento sin firma",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/webhook/biblioteca/evento",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"mensaje\": \"prestamo.creado\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 401\", () => pm.response.to.have.status(401));",
+              "pm.test(\"Rechazado\", () => pm.expect(pm.response.json().ok).to.eql(false));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

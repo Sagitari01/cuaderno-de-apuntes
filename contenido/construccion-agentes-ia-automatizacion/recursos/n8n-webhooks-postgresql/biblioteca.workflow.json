@@ -1,0 +1,292 @@
+{
+  "name": "Biblioteca | Semana 4 | Webhooks y PostgreSQL",
+  "nodes": [
+    {
+      "id": "345a6a9d-b320-4807-a5b8-02e8a771c674",
+      "name": "Consultar catálogo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "biblioteca/libros",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "96569292-150d-4825-b788-541fedcc5d34"
+    },
+    {
+      "id": "f0d7c2f7-5512-4910-a712-6b78f33c33bf",
+      "name": "SQL catálogo",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        240,
+        0
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COALESCE(json_agg(l ORDER BY l.id), '[]'::json) AS libros FROM libros l;",
+        "options": {}
+      }
+    },
+    {
+      "id": "469f5c21-8689-406e-abd3-bb68b5bdb849",
+      "name": "Responder catálogo",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "4f32ee69-f5c1-4606-973d-a48f936c691a",
+      "name": "Consultar préstamos",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        220
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "biblioteca/prestamos",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "8f64e0ab-1ee2-4b20-8969-ba1ec16bff62"
+    },
+    {
+      "id": "5614300a-2593-41b7-87f3-16ce7a36c724",
+      "name": "SQL JOIN",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        240,
+        220
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT COALESCE(json_agg(p ORDER BY p.id), '[]'::json) AS prestamos FROM (SELECT p.id,l.titulo,p.lector,p.fecha,p.devuelto FROM prestamos p JOIN libros l ON l.id=p.libro_id) p;",
+        "options": {}
+      }
+    },
+    {
+      "id": "84fca44e-5c88-4329-8077-355e141632a3",
+      "name": "Responder préstamos",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        480,
+        220
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "29b0720c-c8f4-400d-bf45-76e4bc82ac06",
+      "name": "Evento firmado",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        480
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "biblioteca/evento",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "webhookId": "9b0c0806-1fd8-449e-887d-320827f7b0e9"
+    },
+    {
+      "id": "d99372db-2cde-4b8e-afaf-faa1be9a4a7d",
+      "name": "Validar HMAC",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        480
+      ],
+      "parameters": {
+        "jsCode": "const crypto = require('crypto');\nconst body = $json.body;\nconst signature = String($json.headers['x-signature'] || '');\n// Contrato didáctico: firmar únicamente el campo mensaje (texto UTF-8).\nconst validBody = typeof body?.mensaje === 'string' && body.mensaje.length > 0;\nconst expected = crypto.createHmac('sha256', 'biblioteca-demo-secret').update(validBody ? body.mensaje : '', 'utf8').digest('hex');\nconst valid = validBody && /^[a-f0-9]{64}$/.test(signature) && crypto.timingSafeEqual(Buffer.from(signature,'hex'),Buffer.from(expected,'hex'));\nreturn [{json:{valido:valid,mensaje:valid ? body.mensaje : null}}];"
+      }
+    },
+    {
+      "id": "48ed75fd-7354-427a-b7cb-c416a463310f",
+      "name": "Firma válida",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        480
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ef8f993b-ebfa-469b-affb-e482926c5200",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "f932c03c-82cc-49d6-a733-9bf9bfe5669b",
+      "name": "Callback aceptado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        400
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: true, mensaje: $json.mensaje } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "ec951b74-9ced-48a2-b5ac-1769a70a7e66",
+      "name": "Rechazar firma",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        720,
+        580
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { ok: false, error: \"Firma inválida\" } }}",
+        "options": {
+          "responseCode": 401
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Consultar catálogo": {
+      "main": [
+        [
+          {
+            "node": "SQL catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SQL catálogo": {
+      "main": [
+        [
+          {
+            "node": "Responder catálogo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar préstamos": {
+      "main": [
+        [
+          {
+            "node": "SQL JOIN",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SQL JOIN": {
+      "main": [
+        [
+          {
+            "node": "Responder préstamos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Evento firmado": {
+      "main": [
+        [
+          {
+            "node": "Validar HMAC",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar HMAC": {
+      "main": [
+        [
+          {
+            "node": "Firma válida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Firma válida": {
+      "main": [
+        [
+          {
+            "node": "Callback aceptado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rechazar firma",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
