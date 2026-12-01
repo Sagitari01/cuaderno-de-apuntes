@@ -157,6 +157,13 @@
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/19-n8n-webhooks-postgresql.md",
               "nuevo": true
+            },
+            {
+              "id": "n8n-crud-postgresql",
+              "titulo": "CRUD con PostgreSQL y n8n",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/20-n8n-crud-postgresql.md",
+              "nuevo": true
             }
           ]
         },
