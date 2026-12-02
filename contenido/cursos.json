@@ -178,13 +178,6 @@
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/22-docker-imagenes-volumenes.md",
               "nuevo": true
-            },
-            {
-              "id": "sql-postgresql-supabase",
-              "titulo": "SQL básico y avanzado con PostgreSQL y Supabase",
-              "tipo": "lectura",
-              "archivo": "construccion-agentes-ia-automatizacion/23-sql-postgresql-supabase.md",
-              "nuevo": true
             }
           ]
         },
@@ -198,6 +191,13 @@
               "titulo": "Diccionario práctico de expresiones en n8n",
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/12-extra-diccionario-expresiones-n8n.txt",
+              "nuevo": true
+            },
+            {
+              "id": "sql-postgresql-supabase",
+              "titulo": "SQL básico y avanzado con PostgreSQL y Supabase",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/23-sql-postgresql-supabase.md",
               "nuevo": true
             }
           ]
