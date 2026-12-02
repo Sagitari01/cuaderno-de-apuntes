@@ -5,6 +5,30 @@
 ## Problema y objetivos
 Un workflow puede funcionar correctamente y aun así perder su información si se elimina un volumen, falla una migración o se comete un error. Hoy respaldaremos la biblioteca de las guías 19 y 20, separaremos esquema y datos y comprobaremos la restauración en otra base. No es necesario instalar PostgreSQL fuera de Docker.
 
+## Qué aprenderás y cómo comprobarlo
+
+Al terminar podrás distinguir estructura y registros, generar tres tipos de respaldo, restaurar sin tocar la base original y demostrar que la copia funciona. Conocimientos previos: abrir PowerShell, levantar Compose y ejecutar SELECT (guías 19 y 20).
+
+| Concepto | Ejemplo en la biblioteca |
+|---|---|
+| Esquema | Definición de libros y préstamos y sus relaciones |
+| Datos | Títulos, autores y préstamos registrados |
+| Respaldo | Copia independiente que permite recuperar información |
+| Restauración | Reconstrucción de una base a partir de una copia |
+| Migración | Traslado de estructura y datos a otro destino |
+
+```text
+n8n / Postman → biblioteca (original)
+                    │ pg_dump
+                    ▼
+         schema.sql + data.sql / biblioteca.dump
+                    │ psql / pg_restore
+                    ▼
+         biblioteca_migrada / biblioteca_restaurada
+```
+
+Las dos bases de destino se crean dentro del mismo servidor PostgreSQL. No son nuevos contenedores. Esta práctica demuestra restauración lógica, pero una copia en el mismo equipo no protege de la pérdida del disco.
+
 ## 1. Preparar el laboratorio
 Desde la misma carpeta de ayer, ejecuta:
 ```powershell
@@ -14,6 +38,12 @@ docker compose exec -T postgres psql -U biblioteca -d biblioteca -c "SELECT * FR
 docker compose exec -T postgres psql -U biblioteca -d biblioteca -c "SELECT * FROM prestamos ORDER BY id;"
 ```
 Conserva los volúmenes. Si terminaste la colección CRUD, el libro temporal habrá sido eliminado. Para demostrar persistencia puedes crear un nuevo libro de prueba mediante Postman y conservarlo durante el respaldo.
+
+**Antes de avanzar:** comprueba que sigues en la carpeta que contiene el Compose original. En PowerShell usa `Get-Location` y `Get-ChildItem`. Si ya están activos los tres servicios, no necesitas ejecutar otra vez up. Si los datos no coinciden con la sesión anterior, comprueba el proyecto y los volúmenes antes de hacer cambios.
+
+### Preparar un dato reconocible
+
+Si quieres conservar un libro de la demostración CRUD, ejecuta la solicitud de creación de la guía 20 una vez terminadas sus pruebas y anota su ID. No ejecutes después las solicitudes de borrado sobre ese ID. El registro servirá para distinguir una restauración real de una base recién inicializada. Durante los tres pg_dump no ejecutes operaciones de escritura: cada respaldo tiene su propia instantánea y queremos comparar el mismo estado.
 
 ## 2. Diferenciar esquema y datos
 El esquema contiene las definiciones de tablas, tipos, claves primarias, claves foráneas y secuencias. Los datos son las filas. El respaldo completo incluye ambos. pg_dump produce un respaldo lógico consistente de una base; no incluye toda la configuración del servidor ni los workflows de n8n.
@@ -38,6 +68,15 @@ docker compose cp postgres:/tmp/biblioteca.dump ./biblioteca.dump
 - Los tres archivos son complementarios: no se debe restaurar el respaldo completo encima del esquema y datos ya restaurados.
 
 Abre schema.sql en un editor. Identifica CREATE TABLE, PRIMARY KEY, FOREIGN KEY y las secuencias de las columnas identity. En data.sql identifica COPY y los valores de secuencia. No subas respaldos reales a repositorios públicos.
+
+### Comprobar antes de restaurar
+
+```powershell
+Get-Item .\schema.sql, .\data.sql, .\biblioteca.dump | Select-Object Name, Length
+docker compose exec -T postgres pg_restore -l /tmp/biblioteca.dump
+```
+
+El listado del archivo personalizado muestra sus objetos sin restaurarlos. Los tres archivos deben existir y tener contenido. Si repites esta práctica, guarda primero los respaldos anteriores para evitar sobrescribirlos. Un archivo con tamaño mayor que cero no demuestra por sí solo que sea restaurable.
 
 ## 4. Restaurar el respaldo completo en una base separada
 No borres la base biblioteca. Usa un nombre nuevo y comprueba que no exista. Si ya existe, elige otro nombre en todos los comandos.
@@ -79,8 +118,35 @@ ORDER BY p.id;
 
 Compara cantidades y contenido, no solo que las tablas existan. Verifica también las claves en Adminer y que el ID generado de un nuevo registro no colisione. Haz esa última prueba solo en la base restaurada. Los resultados dependen de los datos que conservaste después del CRUD.
 
+### Prueba adicional de funcionamiento
+
+Solo en la base biblioteca_restaurada, ejecuta:
+
+```sql
+BEGIN;
+INSERT INTO libros (titulo, autor)
+VALUES ('Prueba de restauración', 'Autor de laboratorio')
+RETURNING id, titulo;
+ROLLBACK;
+```
+
+RETURNING debe mostrar un nuevo identificador y el título. ROLLBACK evita conservar la fila de prueba; las secuencias pueden avanzar aunque se revierta una transacción. Los huecos de identificadores son normales.
+
 ## 7. Desafío
 Crea una credencial PostgreSQL adicional en n8n para biblioteca_restaurada, duplica un flujo de lectura con una ruta de webhook diferente y compara el catálogo con el original. No cambies la credencial del workflow anterior. El respaldo de PostgreSQL de la biblioteca no respalda los workflows ni las credenciales de n8n.
+
+## Diagnóstico y criterios de revisión
+
+| Síntoma | Qué revisar |
+|---|---|
+| no configuration file provided | Ubicación de compose.yaml |
+| service postgres is not running | docker compose ps y estado del motor Docker |
+| database already exists | Elegir otro nombre de destino vacío, sin borrar la base existente |
+| permission denied | Usuario, acceso al archivo y permisos del servidor |
+| duplicate key / foreign key | Destino no vacío, orden de carga o discrepancia entre esquema y datos |
+| conteos distintos | Confirmar que no hubo escrituras entre respaldos y comparación |
+
+Entrega o evidencia de práctica: tres archivos de respaldo (solo datos ficticios), comparación de ambas bases restauradas con la original y explicación breve de las diferencias entre esquema, datos y respaldo completo. Se considera logrado cuando ambas restauraciones terminan sin errores, coinciden las filas y se demuestra la integridad de las relaciones. No es suficiente una captura de la terminal sin verificar las tablas.
 
 ## Capturas reales y evidencias
 Pendientes de ejecución. Registrar: 01 estado inicial, 02 filas de libros y préstamos, 03 comandos pg_dump, 04 archivos generados, 05 schema.sql, 06 data.sql, 07 creación de base separada, 08 pg_restore, 09 tablas restauradas, 10 consulta JOIN comparada, 11 restauración SQL, 12 validación de secuencia. Colocar aquí las imágenes reales ampliables; no simular resultados.
