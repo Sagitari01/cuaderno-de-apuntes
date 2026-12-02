@@ -121,7 +121,7 @@ Si PostgreSQL aún está iniciando, espera el estado healthy antes de repetir la
 **Interpretación del experimento:** la misma cantidad de filas antes y después es evidencia de persistencia, pero detener y arrancar no demuestra por sí solo que una recreación de contenedor sea segura. No necesitamos recrear ni eliminar contenedores en esta sesión. Si alguien está usando los webhooks, coordina antes de detenerlos; durante stop no estarán disponibles.
 
 ## 4. Repaso aplicado de Dockerfile sin tocar n8n
-Descarga los dos archivos de ejemplo en una carpeta nueva llamada docker-repaso, fuera del laboratorio anterior. No sustituyen compose.yaml.
+Descarga los dos archivos de ejemplo en una carpeta llamada docker-repaso dentro del laboratorio (o en otra ubicación independiente). No sustituyen compose.yaml.
 
 ```dockerfile
 FROM alpine:3.22
@@ -134,17 +134,17 @@ FROM define la base; WORKDIR el directorio de trabajo; COPY incorpora un archivo
 
 ```powershell
 docker build -t biblioteca-demo:1 .
-docker run --rm biblioteca-demo:1
+docker run --name biblioteca-demo-prueba biblioteca-demo:1
 docker image ls biblioteca-demo
 ```
-El contenedor imprime el mensaje y termina. --rm elimina ese contenedor temporal, no la imagen ni los volúmenes de la biblioteca.
+El contenedor imprime el mensaje y termina. Al asignar un nombre y no usar --rm, queda disponible en Docker Desktop → Containers → biblioteca-demo-prueba → Logs. Si ya existe, usa docker start -a biblioteca-demo-prueba para repetir la ejecución. Exited (0) significa salida correcta.
 
 ### Cómo saber que funcionó
 
 El build debe finalizar sin errores y asignar la etiqueta biblioteca-demo:1. El run debe imprimir: Biblioteca: imagen construida correctamente. Si la imagen base no está descargada, Docker necesitará Internet para obtenerla. No hace falta instalar Docker otra vez ni abrir otro servidor. Comprueba que el archivo se llama exactamente Dockerfile (sin .txt) y que mensaje.txt está en la misma carpeta.
 
 ## 5. Variables de entorno y archivo .env
-Un archivo .env permite separar valores de configuración del Compose. El archivo .env.example documenta variables sin secretos reales. Ejemplo para analizar, no reemplazar hoy el Compose:
+Un archivo .env permite separar valores de configuración del Compose. El archivo env.example documenta variables sin secretos reales. Ejemplo para analizar, no reemplazar hoy el Compose:
 
 ```yaml
 environment:
@@ -177,4 +177,5 @@ La actividad se considera lograda si se identifica correctamente la responsabili
 - [env.example](contenido/construccion-agentes-ia-automatizacion/recursos/docker-repaso/env.example)
 
 ## Capturas reales y evidencias
-Pendientes de ejecución. Registrar: 01 docker compose ps, 02 imágenes, 03 Compose resuelto con secretos ocultos, 04 volúmenes, 05 variables no sensibles, 06 consulta inicial, 07 stop/start, 08 consulta posterior, 09 Dockerfile, 10 build, 11 salida del contenedor, 12 imagen creada. Incorporar aquí capturas ampliables reales.
+
+Práctica realizada el 2 de diciembre en el segundo computador: se observaron los tres servicios activos, imágenes, volúmenes pgdata (46,4 MB) y n8ndata (7 MB), Compose y variables reales en Inspect. Dockerfile construido en 3,3 s, imagen biblioteca-demo:1 de 12,78 MB, contenedor con salida esperada y Exited (0). Adminer mostró cuatro libros antes y después del procedimiento de reinicio, incluido el libro de prueba ID 4. La conservación del workflow publicado tras el reinicio aún no se comprobó mediante una captura específica. Las credenciales visibles corresponden exclusivamente al ejemplo ficticio local; nunca reutilizar en producción. Capturas gráficas disponibles para el anexo.
