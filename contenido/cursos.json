@@ -149,7 +149,7 @@
         },
         {
           "titulo": "Semana 4",
-          "tema": "Webhooks firmados y bases de datos para automatización",
+          "tema": "Webhooks firmados, bases de datos, respaldo y Docker",
           "materiales": [
             {
               "id": "n8n-webhooks-postgresql",
@@ -163,6 +163,20 @@
               "titulo": "CRUD con PostgreSQL y n8n",
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/20-n8n-crud-postgresql.md",
+              "nuevo": true
+            },
+            {
+              "id": "postgresql-respaldo-restauracion",
+              "titulo": "Respaldo, migración y restauración de PostgreSQL",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/21-postgresql-respaldo-restauracion.md",
+              "nuevo": true
+            },
+            {
+              "id": "docker-imagenes-volumenes",
+              "titulo": "Docker aplicado: imágenes, Dockerfile, volúmenes y variables",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/22-docker-imagenes-volumenes.md",
               "nuevo": true
             }
           ]

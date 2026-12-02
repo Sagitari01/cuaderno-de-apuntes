@@ -1,0 +1,125 @@
+# Docker aplicado: imágenes, Dockerfile, volúmenes y variables
+
+**Guía 22 · Semana 4 · 2 de diciembre de 2026**
+
+## Problema y objetivos
+El laboratorio funciona porque varios servicios colaboran. Ahora comprenderemos cómo se crean y conservan los contenedores, qué configura Compose y cómo comprobar que los datos sobreviven al reinicio. No cambiaremos el Compose activo ni eliminaremos sus volúmenes.
+
+## 1. Imagen, contenedor y Dockerfile
+Una imagen es una plantilla con archivos y configuración. Un contenedor es una instancia de esa imagen en ejecución o detenida. Un Dockerfile contiene instrucciones reproducibles para construir una imagen. Docker Compose define cómo levantar varios servicios juntos; no es un Dockerfile.
+
+Desde la carpeta del laboratorio:
+```powershell
+docker compose ps
+docker compose images
+docker image ls
+docker compose config
+```
+El último comando muestra la configuración resuelta y puede revelar contraseñas: ocúltalas antes de compartir capturas.
+
+## 2. Analizar nuestro Compose
+```yaml
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: biblioteca
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca_lab_2026
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U biblioteca -d biblioteca']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  adminer:
+    image: adminer:4
+    ports: ['127.0.0.1:8080:8080']
+    depends_on:
+      postgres:
+        condition: service_healthy
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    ports: ['127.0.0.1:5678:5678']
+    environment:
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_RUNNERS_ENABLED: 'false'
+      GENERIC_TIMEZONE: America/Santiago
+      TZ: America/Santiago
+    volumes:
+      - n8ndata:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:
+  n8ndata:
+```
+
+- services: define postgres, adminer y n8n.
+- image: imagen de cada servicio; stable es una etiqueta variable. No actualizar durante la clase.
+- environment: variables entregadas a cada contenedor. POSTGRES_DB y POSTGRES_USER configuran la inicialización; cambiar POSTGRES_PASSWORD no modifica automáticamente un usuario de un volumen existente.
+- ports: 127.0.0.1 limita el acceso al propio equipo; Adminer usa 8080 y n8n 5678. PostgreSQL no publica el puerto.
+- volumes: pgdata conserva los datos de la biblioteca y n8ndata conserva los datos de n8n. El archivo 01-init.sql se monta como solo lectura y se ejecuta al inicializar un volumen vacío.
+- healthcheck: comprueba que PostgreSQL responde. depends_on con service_healthy ordena el arranque de los servicios dependientes.
+- NODE_FUNCTION_ALLOW_BUILTIN: permite crypto en el nodo Code del laboratorio. N8N_RUNNERS_ENABLED está desactivado en este ejemplo; para producción se debe revisar el modelo de aislamiento de la versión instalada.
+- Los servicios comparten la red predeterminada de Compose; postgres es un nombre DNS interno, no localhost.
+
+## 3. Comprobar volúmenes y variables
+```powershell
+docker volume ls
+docker compose exec -T postgres printenv POSTGRES_DB
+docker compose exec -T postgres printenv POSTGRES_USER
+docker compose exec -T n8n printenv GENERIC_TIMEZONE
+docker compose exec -T postgres psql -U biblioteca -d biblioteca -c "SELECT COUNT(*) FROM libros;"
+docker compose stop
+docker compose start
+docker compose ps
+docker compose exec -T postgres psql -U biblioteca -d biblioteca -c "SELECT COUNT(*) FROM libros;"
+```
+
+Si PostgreSQL aún está iniciando, espera el estado healthy antes de repetir la consulta. La cantidad debe permanecer igual; no uses down -v. stop conserva contenedores y volúmenes; down elimina contenedores y red de Compose, pero conserva volúmenes nombrados salvo que se solicite eliminarlos.
+
+## 4. Repaso aplicado de Dockerfile sin tocar n8n
+Descarga los dos archivos de ejemplo en una carpeta nueva llamada docker-repaso, fuera del laboratorio anterior. No sustituyen compose.yaml.
+
+```dockerfile
+FROM alpine:3.22
+WORKDIR /app
+COPY mensaje.txt .
+CMD ["cat", "/app/mensaje.txt"]
+```
+
+FROM define la base; WORKDIR el directorio de trabajo; COPY incorpora un archivo del contexto de construcción; CMD indica el comando por defecto. La etiqueta de Alpine es un ejemplo y requiere acceso al registro.
+
+```powershell
+docker build -t biblioteca-demo:1 .
+docker run --rm biblioteca-demo:1
+docker image ls biblioteca-demo
+```
+El contenedor imprime el mensaje y termina. --rm elimina ese contenedor temporal, no la imagen ni los volúmenes de la biblioteca.
+
+## 5. Variables de entorno y archivo .env
+Un archivo .env permite separar valores de configuración del Compose. El archivo .env.example documenta variables sin secretos reales. Ejemplo para analizar, no reemplazar hoy el Compose:
+
+```yaml
+environment:
+  GENERIC_TIMEZONE: ${TZ_LAB:-America/Santiago}
+ports:
+  - "127.0.0.1:${N8N_PORT:-5678}:5678"
+```
+
+El operador :- aplica un valor predeterminado si la variable falta o está vacía. La modificación efectiva del Compose se aborda en la siguiente sesión (10.4 a 10.6). Nunca publiques .env con contraseñas reales.
+
+## 6. Actividad de análisis
+Identifica qué servicio guarda los libros, qué volumen conserva los workflows, por qué n8n usa postgres como host y qué sucedería al eliminar el volumen pgdata. Explica la diferencia entre un respaldo lógico y un volumen persistente. Un volumen no reemplaza una copia de seguridad independiente.
+
+## Descargas
+- [Dockerfile](contenido/construccion-agentes-ia-automatizacion/recursos/docker-repaso/Dockerfile)
+- [mensaje.txt](contenido/construccion-agentes-ia-automatizacion/recursos/docker-repaso/mensaje.txt)
+- [env.example](contenido/construccion-agentes-ia-automatizacion/recursos/docker-repaso/env.example)
+
+## Capturas reales y evidencias
+Pendientes de ejecución. Registrar: 01 docker compose ps, 02 imágenes, 03 Compose resuelto con secretos ocultos, 04 volúmenes, 05 variables no sensibles, 06 consulta inicial, 07 stop/start, 08 consulta posterior, 09 Dockerfile, 10 build, 11 salida del contenedor, 12 imagen creada. Incorporar aquí capturas ampliables reales.
