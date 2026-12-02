@@ -11,6 +11,14 @@
     {
       "key": "libroId",
       "value": ""
+    },
+    {
+      "key": "patchUrl",
+      "value": ""
+    },
+    {
+      "key": "deleteUrl",
+      "value": ""
     }
   ],
   "item": [
@@ -77,7 +85,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/webhook/biblioteca/crud/libros/{{libroId}}",
+        "url": "{{patchUrl}}/{{libroId}}",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"titulo\": \"Libro actualizado\"\n}",
@@ -157,7 +165,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/webhook/biblioteca/crud/libros/{{libroId}}"
+        "url": "{{deleteUrl}}/{{libroId}}"
       },
       "event": [
         {
@@ -181,7 +189,7 @@
             "value": "application/json"
           }
         ],
-        "url": "{{baseUrl}}/webhook/biblioteca/crud/libros/{{libroId}}",
+        "url": "{{patchUrl}}/{{libroId}}",
         "body": {
           "mode": "raw",
           "raw": "{\n  \"titulo\": \"No existe\"\n}",
@@ -198,7 +206,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+              "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));",
+              "pm.test(\"404 de la aplicación, no del webhook\", () => pm.expect(pm.response.json().mensaje).to.eql(\"Libro no encontrado\"));"
             ]
           }
         }
@@ -209,7 +218,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/webhook/biblioteca/crud/libros/1"
+        "url": "{{deleteUrl}}/1"
       },
       "event": [
         {
@@ -228,7 +237,7 @@
       "request": {
         "method": "DELETE",
         "header": [],
-        "url": "{{baseUrl}}/webhook/biblioteca/crud/libros/abc"
+        "url": "{{deleteUrl}}/abc"
       },
       "event": [
         {

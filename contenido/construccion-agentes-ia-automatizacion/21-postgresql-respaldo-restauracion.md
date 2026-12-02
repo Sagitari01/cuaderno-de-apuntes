@@ -49,6 +49,9 @@ Si quieres conservar un libro de la demostración CRUD, ejecuta la solicitud de 
 El esquema contiene las definiciones de tablas, tipos, claves primarias, claves foráneas y secuencias. Los datos son las filas. El respaldo completo incluye ambos. pg_dump produce un respaldo lógico consistente de una base; no incluye toda la configuración del servidor ni los workflows de n8n.
 
 ## 3. Crear los archivos de respaldo
+
+**Incidencia real del laboratorio:** Adminer 4.17.1 exportó SQL incompatible con PostgreSQL 16 (DEFAULT GENERATED ALWAYS AS IDENTITY y WITH (oids = false)); además, insertar IDs explícitos en columnas identity ALWAYS requiere un tratamiento específico. No ejecutes esa exportación, especialmente porque contiene DROP TABLE. Utiliza pg_dump, que genera un respaldo compatible con el servidor. Adminer se usa para comprobar visualmente los datos y relaciones.
+
 Ejecuta desde PowerShell (también funciona en una terminal compatible con Docker). Generamos los archivos dentro del contenedor y después los copiamos al equipo, evitando problemas de codificación o redirección binaria de PowerShell.
 
 ```powershell
@@ -149,4 +152,5 @@ Crea una credencial PostgreSQL adicional en n8n para biblioteca_restaurada, dupl
 Entrega o evidencia de práctica: tres archivos de respaldo (solo datos ficticios), comparación de ambas bases restauradas con la original y explicación breve de las diferencias entre esquema, datos y respaldo completo. Se considera logrado cuando ambas restauraciones terminan sin errores, coinciden las filas y se demuestra la integridad de las relaciones. No es suficiente una captura de la terminal sin verificar las tablas.
 
 ## Capturas reales y evidencias
-Pendientes de ejecución. Registrar: 01 estado inicial, 02 filas de libros y préstamos, 03 comandos pg_dump, 04 archivos generados, 05 schema.sql, 06 data.sql, 07 creación de base separada, 08 pg_restore, 09 tablas restauradas, 10 consulta JOIN comparada, 11 restauración SQL, 12 validación de secuencia. Colocar aquí las imágenes reales ampliables; no simular resultados.
+
+Validación del 2 de diciembre: pg_dump generó los tres archivos; pg_restore reconstruyó biblioteca_restaurada con tres libros, dos préstamos, claves primarias y foránea. JOIN devolvió dos filas y una inserción transaccional generó ID 5 con ROLLBACK. La migración SQL en biblioteca_migrada terminó sin errores (COPY 3, COPY 2, setval 4 y 2). Pendiente: comprobación gráfica específica en biblioteca_migrada y captura de archivos de respaldo. Las capturas gráficas disponibles se recogieron y están pendientes de incorporar al repositorio.

@@ -83,6 +83,10 @@ En Options → Query Parameters, usar ={{ [$json.id] }}. Los valores se envían 
 WITH permite nombrar el resultado de una operación. RETURNING recupera la fila afectada. CASE elige un código HTTP según el resultado. row_to_json convierte la fila en un objeto JSON. En UPDATE, COALESCE conserva el valor anterior si el parámetro es null. La clave foránea impide borrar un libro que tenga préstamos; el control NOT EXISTS permite anticipar ese conflicto. Una carrera concurrente podría producir un error de restricción que aquí se trata como 500; producción requiere manejo específico de SQLSTATE.
 
 ## 6. Probar en Postman
+
+### Configurar rutas dinámicas (obligatorio)
+En la versión de n8n probada, las rutas con :id incluyen un UUID propio del webhook. Abre Webhook Modificar y Webhook Eliminar, selecciona Production URL y copia cada URL completa. En las variables de la colección, define patchUrl y deleteUrl con la URL respectiva **sin el segmento final /:id**. No copies el UUID de otro participante. Las solicitudes 03 y 07 usan patchUrl; 06, 08 y 09 usan deleteUrl. GET y POST mantienen baseUrl. Si aparece "webhook is not registered", revisa la URL publicada; si aparece "Libro no encontrado", la petición sí llegó al flujo. Guarda las variables antes de ejecutar.
+
 Importa la colección. Conserva baseUrl como http://localhost:5678 o adapta el puerto si lo cambiaste ayer. Ejecuta en orden: la creación guarda automáticamente libroId, que se reutiliza para modificar y eliminar exclusivamente el libro de prueba. No ejecutes las solicitudes de modificación o eliminación antes de crear. La prueba 409 supone que el libro inicial 1 conserva su préstamo; compruébalo antes. Si hay datos distintos, elige un libro con préstamos. Comprueba los cambios en Adminer. Los 400, 404 y 409 esperados son pruebas exitosas de control de errores.
 
 ## 7. Desafío
@@ -93,4 +97,5 @@ Implementa una ruta para registrar un préstamo y otra para marcarlo como devuel
 - [Colección Postman](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-crud-postgresql/biblioteca-crud.postman_collection.json)
 
 ## Capturas reales y evidencias
-Pendientes de ejecución real en Docker, n8n, Adminer y Postman. No se incluyen imágenes simuladas. Registrar estado inicial, importación, credenciales enmascaradas, notas del workflow, cada operación, pruebas negativas y estado final. Los resultados de la tabla son esperados, no comprobados aún.
+
+Validación realizada el 2 de diciembre de 2026: las diez solicitudes devolvieron los códigos esperados después de corregir las URLs dinámicas. Se creó el ID 4, se modificó conservando el autor, se eliminó y se recuperaron los tres libros iniciales. La prueba de eliminación del libro con préstamo devolvió 409. La colección se ajustó para usar variables configurables por instalación; esta revisión del archivo aún no se ha reimportado. Las capturas gráficas originales están recogidas y pendientes de incorporar al repositorio.
