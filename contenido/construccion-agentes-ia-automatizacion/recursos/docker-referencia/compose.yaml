@@ -1,0 +1,6 @@
+services:
+  demo:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: biblioteca-demo:1

@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: biblioteca
+      POSTGRES_USER: biblioteca
+      POSTGRES_PASSWORD: biblioteca_lab_2026
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: [CMD-SHELL, 'pg_isready -U biblioteca -d biblioteca']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  adminer:
+    image: adminer:4
+    ports:
+      - "127.0.0.1:${ADMINER_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    restart: "${N8N_RESTART_POLICY:-no}"
+    ports: ['127.0.0.1:5678:5678']
+    environment:
+      NODE_FUNCTION_ALLOW_BUILTIN: crypto
+      N8N_RUNNERS_ENABLED: 'false'
+      GENERIC_TIMEZONE: America/Santiago
+      TZ: America/Santiago
+    volumes:
+      - n8ndata:/home/node/.n8n
+    depends_on:
+      postgres:
+        condition: service_healthy
+volumes:
+  pgdata:
+  n8ndata:

@@ -178,6 +178,13 @@
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/22-docker-imagenes-volumenes.md",
               "nuevo": true
+            },
+            {
+              "id": "docker-compose-avanzado",
+              "titulo": "Docker Compose avanzado: servicios, redes y base de datos de n8n",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/24-docker-compose-avanzado.md",
+              "nuevo": true
             }
           ]
         },
@@ -198,6 +205,13 @@
               "titulo": "SQL básico y avanzado con PostgreSQL y Supabase",
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/23-sql-postgresql-supabase.md",
+              "nuevo": true
+            },
+            {
+              "id": "docker-referencia",
+              "titulo": "Docker Compose y Dockerfile: sintaxis, instrucciones y valores clave",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/25-docker-referencia.md",
               "nuevo": true
             }
           ]
