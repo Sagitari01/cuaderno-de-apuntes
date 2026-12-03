@@ -117,11 +117,11 @@ docker run --rm hello-world
 
 El mensaje Hello from Docker confirma que el motor puede descargar y ejecutar un contenedor. Si falla, revisa los requisitos del equipo y los permisos antes de continuar.
 
-**Sobre las imágenes:** las capturas de esta guía proceden de la ejecución real del laboratorio. Se han recortado o cubierto datos personales, credenciales y detalles de conexión cuando fue necesario. Conservan su resolución disponible; los elementos cubiertos no representan comandos que debas introducir. Postman dispone de instrucciones escritas y su propia colección descargable.
+**Sobre las imágenes:** las capturas de este apunte proceden de la ejecución real del laboratorio. Se han recortado o cubierto datos personales, credenciales y detalles de conexión cuando fue necesario. Conservan su resolución disponible; los elementos cubiertos no representan comandos que debas introducir. Postman dispone de instrucciones escritas y su propia colección descargable.
 
 ## 3. Prepara Docker sin modificar tus otros laboratorios
 
-Descarga los archivos al final de esta guía y guárdalos juntos en una carpeta nueva `biblioteca-webhooks`. La instancia es independiente de las prácticas anteriores: usa n8n 2.44.6, un volumen propio y otros puertos.
+Descarga los archivos al final de este apunte y guárdalos juntos en una carpeta nueva `biblioteca-webhooks`. La instancia es independiente de las prácticas anteriores: usa n8n 2.44.6, un volumen propio y otros puertos.
 
 
 
@@ -485,7 +485,7 @@ En la comparación incluye requisitos, persistencia de URL y límites; indica cu
 
 ## 11. Resultados de validación práctica
 
-Prueba del **27/11/2026** en Windows 10 (compilación 19045), con WSL 3.0.5.0 (WSL 2 predeterminado), Docker Desktop 4.100.1, Docker Engine 29.9.3, Compose 5.7.1, n8n 2.44.6, Nginx 1.28-alpine y cloudflared 2026.11.2. El entorno se instaló desde cero. Registro de referencia obtenido con PowerShell y curl.exe. Los dos recorridos de la guía utilizan el mismo contrato HTTP.
+Prueba del **27/11/2026** en Windows 10 (compilación 19045), con WSL 3.0.5.0 (WSL 2 predeterminado), Docker Desktop 4.100.1, Docker Engine 29.9.3, Compose 5.7.1, n8n 2.44.6, Nginx 1.28-alpine y cloudflared 2026.11.2. El entorno se instaló desde cero. Registro de referencia obtenido con PowerShell y curl.exe. Los dos recorridos del apunte utilizan el mismo contrato HTTP.
 
 | Prueba | Resultado observado |
 | --- | --- |

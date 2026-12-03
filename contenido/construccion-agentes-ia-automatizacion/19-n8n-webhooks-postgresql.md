@@ -1,6 +1,6 @@
 # Webhooks firmados y PostgreSQL con n8n
 
-**Guía 19 · Semana 4 · 30 de noviembre de 2026**
+**Apunte 19 · Semana 4 · 30 de noviembre de 2026**
 
 ## Objetivos
 - Levantar PostgreSQL, Adminer y n8n en una red Docker.

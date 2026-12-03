@@ -1,13 +1,13 @@
 # Respaldo, migración y restauración de PostgreSQL
 
-**Guía 21 · Semana 4 · 2 de diciembre de 2026**
+**Apunte 21 · Semana 4 · 2 de diciembre de 2026**
 
 ## Problema y objetivos
-Un workflow puede funcionar correctamente y aun así perder su información si se elimina un volumen, falla una migración o se comete un error. Hoy respaldaremos la biblioteca de las guías 19 y 20, separaremos esquema y datos y comprobaremos la restauración en otra base. No es necesario instalar PostgreSQL fuera de Docker.
+Un workflow puede funcionar correctamente y aun así perder su información si se elimina un volumen, falla una migración o se comete un error. Hoy respaldaremos la biblioteca de los apuntes 19 y 20, separaremos esquema y datos y comprobaremos la restauración en otra base. No es necesario instalar PostgreSQL fuera de Docker.
 
 ## Qué aprenderás y cómo comprobarlo
 
-Al terminar podrás distinguir estructura y registros, generar tres tipos de respaldo, restaurar sin tocar la base original y demostrar que la copia funciona. Conocimientos previos: abrir PowerShell, levantar Compose y ejecutar SELECT (guías 19 y 20).
+Al terminar podrás distinguir estructura y registros, generar tres tipos de respaldo, restaurar sin tocar la base original y demostrar que la copia funciona. Conocimientos previos: abrir PowerShell, levantar Compose y ejecutar SELECT (apuntes 19 y 20).
 
 | Concepto | Ejemplo en la biblioteca |
 |---|---|
@@ -43,7 +43,7 @@ Conserva los volúmenes. Si terminaste la colección CRUD, el libro temporal hab
 
 ### Preparar un dato reconocible
 
-Si quieres conservar un libro de la demostración CRUD, ejecuta la solicitud de creación de la guía 20 una vez terminadas sus pruebas y anota su ID. No ejecutes después las solicitudes de borrado sobre ese ID. El registro servirá para distinguir una restauración real de una base recién inicializada. Durante los tres pg_dump no ejecutes operaciones de escritura: cada respaldo tiene su propia instantánea y queremos comparar el mismo estado.
+Si quieres conservar un libro de la demostración CRUD, ejecuta la solicitud de creación del apunte 20 una vez terminadas sus pruebas y anota su ID. No ejecutes después las solicitudes de borrado sobre ese ID. El registro servirá para distinguir una restauración real de una base recién inicializada. Durante los tres pg_dump no ejecutes operaciones de escritura: cada respaldo tiene su propia instantánea y queremos comparar el mismo estado.
 
 ## 2. Diferenciar esquema y datos
 El esquema contiene las definiciones de tablas, tipos, claves primarias, claves foráneas y secuencias. Los datos son las filas. El respaldo completo incluye ambos. pg_dump produce un respaldo lógico consistente de una base; no incluye toda la configuración del servidor ni los workflows de n8n.

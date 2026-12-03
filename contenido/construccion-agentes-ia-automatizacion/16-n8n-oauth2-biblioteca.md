@@ -1,8 +1,8 @@
 # OAuth 2.0 en n8n: consentimiento, permisos y tokens
 
-Una biblioteca ficticia necesita permitir que n8n consulte el catálogo **sin compartir la contraseña de una persona**. En esta guía aprenderás a solicitar una autorización, aceptar o rechazar el consentimiento, consultar con permisos limitados, renovar un token y revocar el acceso.
+Una biblioteca ficticia necesita permitir que n8n consulte el catálogo **sin compartir la contraseña de una persona**. En este apunte aprenderás a solicitar una autorización, aceptar o rechazar el consentimiento, consultar con permisos limitados, renovar un token y revocar el acceso.
 
-**Continúa la [Guía 15: API Key, Basic Auth y JWT](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion)**, pero ofrece un **paquete avanzado completo** que puedes instalar de manera independiente. El escenario de biblioteca es el mismo; no necesitas construirlo desde cero si ya tienes la guía anterior funcionando.
+**Continúa desde el [Apunte 15: API Key, Basic Auth y JWT](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion)**, pero ofrece un **paquete avanzado completo** que puedes instalar de manera independiente. El escenario de biblioteca es el mismo; no necesitas construirlo desde cero si ya tienes el apunte anterior funcionando.
 
 **Objetivos de aprendizaje.** Al terminar podrás distinguir autenticación y autorización, explicar Authorization Code, configurar una credencial OAuth2 API, identificar la diferencia entre 401 y 403 y probar renovación y revocación.
 
@@ -20,11 +20,11 @@ El servidor OAuth de esta práctica es un **simulador local para enseñanza**, n
 
 ### 2.1 Instalación desde cero
 
-1. Descarga al final de esta guía el **ZIP avanzado** y descomprímelo.
+1. Descarga al final de este apunte el **ZIP avanzado** y descomprímelo.
 2. Dentro de la carpeta del paquete abre una terminal y ejecuta `docker compose up -d`.
 3. Comprueba `http://localhost:8091/salud` y abre **n8n en `http://localhost:5680`**, no en `127.0.0.1`.
 4. Importa `biblioteca-acceso-seguro-workflow.json` en un workflow nuevo. El archivo trae los cuatro métodos de autenticación y 28 nodos con notas; **no trae los secretos** del gestor de credenciales.
-5. Configura API Key, Basic Auth y JWT según el README o la [Guía 15](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion). Después crea las dos credenciales OAuth de la sección 3.5.
+5. Configura API Key, Basic Auth y JWT según el README o el [Apunte 15](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion). Después crea las dos credenciales OAuth de la sección 3.5.
 6. Antes de publicar, confirma que no hay otro workflow publicado con el mismo webhook `/webhook/acceso-seguro`. Despublica el antiguo si corresponde; guarda y publica este.
 
 **No ejecutes simultáneamente los paquetes básico y avanzado con sus puertos predeterminados:** ambos son ediciones del mismo laboratorio. El ZIP avanzado ya incluye el catálogo y los tres métodos anteriores.
@@ -54,7 +54,7 @@ En una instalación desde cero, la importación conserva los nodos y las notas, 
 
 ## 3. OAuth 2.0: autorización con consentimiento
 
-En la guía anterior aprendimos a utilizar API Key, Basic Auth y JWT. OAuth 2.0 resuelve otro problema: **una persona autoriza a una aplicación** a acceder a sus datos, con permisos limitados, sin darle su contraseña y pudiendo quitar el permiso cuando quiera.
+En el apunte anterior aprendimos a utilizar API Key, Basic Auth y JWT. OAuth 2.0 resuelve otro problema: **una persona autoriza a una aplicación** a acceder a sus datos, con permisos limitados, sin darle su contraseña y pudiendo quitar el permiso cuando quiera.
 
 Las capturas de esta sección se tomaron en una instalación de prueba paralela, con n8n en el puerto `5710` y el simulador en el `5711`. Con los valores por defecto del paquete verás `5680` y `8091`. Todo lo demás es igual.
 
@@ -320,13 +320,13 @@ Estos errores salen de la pantalla de consentimiento y del canje de tokens. Tien
 | `invalid_grant` | Al canjear o renovar (`400`) | El código o el refresh token no sirve: venció, ya se usó, no coincide con la `redirect_uri` o fue revocado |
 | «redirect_uri no registrada» | En la pantalla del simulador, sin redirigir | La dirección de vuelta no es exactamente la registrada |
 
-### 5.2 Guía para resolver errores frecuentes
+### 5.2 Cómo resolver errores frecuentes
 
 | Síntoma | Causa probable | Qué hacer |
 | --- | --- | --- |
 | El webhook responde 404 | El workflow no está publicado, o usas la Test URL | Publícalo y usa `/webhook/acceso-seguro` |
 | Un nodo muestra una credencial sin seleccionar | Falta crearla o elegirla en el nodo | Crea las cinco credenciales. En los dos nodos OAuth hay dos credenciales del mismo tipo: elige cada una por su nombre |
-| La ruta JWT responde 500 | La credencial `Login JWT` tiene un JSON mal escrito | Revisa que sea el JSON de la Guía 15, sección 7.3, con comillas dobles |
+| La ruta JWT responde 500 | La credencial `Login JWT` tiene un JSON mal escrito | Revisa que sea el JSON del apunte 15, sección 7.3, con comillas dobles |
 | `ECONNREFUSED` en un nodo | n8n no encuentra el simulador | Usa `http://catalogo:8080` y el `compose.yaml` del paquete |
 | **Connect** no abre la pantalla de consentimiento | La Authorization URL apunta a `catalogo` o a un puerto equivocado | Usa `http://localhost:8091/oauth/autorizar`: la abre tu navegador |
 | La pantalla dice «redirect_uri no registrada» | Abriste n8n con otra dirección o cambiaste `N8N_PUERTO` sin recrear el simulador | Entra por `http://localhost:5680` y ejecuta `docker compose up -d` |
@@ -396,7 +396,7 @@ Archivos individuales:
 <p><a class="btn btn-secondary" href="contenido/construccion-agentes-ia-automatizacion/recursos/n8n-oauth2-biblioteca/datos-prueba.zip" download="datos-prueba.zip">Datos de prueba</a></p>
 <p><a class="btn btn-secondary" href="contenido/construccion-agentes-ia-automatizacion/recursos/n8n-oauth2-biblioteca/README.md" download="README.md">README de instalación y actualización</a></p>
 
-**Material previo:** [Guía 15 — API Key, Basic Auth y JWT](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion). Cada guía mantiene su propio paquete descargable.
+**Material previo:** [Apunte 15 — API Key, Basic Auth y JWT](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion). Cada apunte mantiene su propio paquete descargable.
 
 ### Documentación
 

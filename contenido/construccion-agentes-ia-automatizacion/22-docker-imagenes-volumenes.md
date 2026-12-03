@@ -1,13 +1,13 @@
 # Docker aplicado: imágenes, Dockerfile, volúmenes y variables
 
-**Guía 22 · Semana 4 · 2 de diciembre de 2026**
+**Apunte 22 · Semana 4 · 2 de diciembre de 2026**
 
 ## Problema y objetivos
 El laboratorio funciona porque varios servicios colaboran. Ahora comprenderemos cómo se crean y conservan los contenedores, qué configura Compose y cómo comprobar que los datos sobreviven al reinicio. No cambiaremos el Compose activo ni eliminaremos sus volúmenes.
 
 ## Qué aprenderás y cómo comprobarlo
 
-Al terminar podrás distinguir imagen y contenedor, identificar la persistencia de cada servicio, interpretar variables y construir una imagen mínima sin modificar el laboratorio. Requisitos: haber completado la conexión de la guía 19; se recomienda terminar el respaldo de la guía 21 antes de detener servicios.
+Al terminar podrás distinguir imagen y contenedor, identificar la persistencia de cada servicio, interpretar variables y construir una imagen mínima sin modificar el laboratorio. Requisitos: haber completado la conexión de el apunte 19; se recomienda terminar el respaldo de el apunte 21 antes de detener servicios.
 
 | Elemento | Analogía | Ejemplo real |
 |---|---|---|

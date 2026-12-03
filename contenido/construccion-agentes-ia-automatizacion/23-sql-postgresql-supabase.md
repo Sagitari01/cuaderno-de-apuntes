@@ -1,11 +1,11 @@
 # SQL desde cero hasta consultas avanzadas con PostgreSQL y Supabase
 
-**Material extra · Complemento de las guías 19–22**
+**Material extra · Complemento de los apuntes 19–22**
 
 ## 1. Problema y objetivos
 Hasta ahora Postman envía peticiones HTTP, n8n valida y decide, y PostgreSQL conserva la información. ¿Qué hace realmente el nodo SQL? Aprenderemos a consultar, crear, actualizar y eliminar datos; relacionar tablas; agrupar; controlar transacciones y entender las consultas parametrizadas del workflow. Al final veremos cómo llevar el mismo modelo a Supabase sin confundir su API con SQL.
 
-No reinstales nada. Abre Adminer (http://localhost:8080), selecciona PostgreSQL, servidor postgres, usuario biblioteca y la base biblioteca. En el menú izquierdo pulsa **Comando SQL**. En cada ejemplo copia la consulta, pulsa Ejecutar y analiza la salida. Las lecturas pueden hacerse en biblioteca; los ejemplos de escritura se ejecutan en biblioteca_restaurada o biblioteca_migrada, o en una copia de práctica. Si estás en otro equipo, crea y restaura la copia según la guía 21 antes de escribir.
+No reinstales nada. Abre Adminer (http://localhost:8080), selecciona PostgreSQL, servidor postgres, usuario biblioteca y la base biblioteca. En el menú izquierdo pulsa **Comando SQL**. En cada ejemplo copia la consulta, pulsa Ejecutar y analiza la salida. Las lecturas pueden hacerse en biblioteca; los ejemplos de escritura se ejecutan en biblioteca_restaurada o biblioteca_migrada, o en una copia de práctica. Si estás en otro equipo, crea y restaura la copia según el apunte 21 antes de escribir.
 
 ## 2. Modelo relacional que ya tenemos
 
@@ -269,4 +269,4 @@ El esquema y los datos ficticios son portables entre PostgreSQL compatibles. No 
 - https://supabase.com/docs/guides/deployment/database-migrations
 
 ## Evidencias de aprendizaje
-Las consultas CRUD, JOIN y la inserción con ROLLBACK provienen del laboratorio real del 2 de diciembre. Los ejercicios adicionales y la adaptación a Supabase son material complementario, no pruebas ejecutadas en un proyecto remoto. Consultar las capturas de las guías 20 y 21 para observar los resultados reales.
+Las consultas CRUD, JOIN y la inserción con ROLLBACK provienen del laboratorio real del 2 de diciembre. Los ejercicios adicionales y la adaptación a Supabase son material complementario, no pruebas ejecutadas en un proyecto remoto. Consultar las capturas de los apuntes 20 y 21 para observar los resultados reales.

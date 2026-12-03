@@ -259,11 +259,11 @@ Groq y Make tienen **cuotas independientes**. Tener llamadas disponibles en Groq
 ## 10. Buenas prácticas para estudiantes
 ### Estado final del escenario de práctica
 
-Al terminar las verificaciones, conserva el escenario **guardado e inactivo** para evitar ejecuciones inesperadas mientras estudias la guía.
+Al terminar las verificaciones, conserva el escenario **guardado e inactivo** para evitar ejecuciones inesperadas mientras estudias el apunte.
 
 - **Seguridad:** no publiques claves de API, tokens, contraseñas ni capturas que los muestren.
 - **Privacidad:** trabaja únicamente con solicitudes ficticias. No envíes datos bancarios ni información real de clientes.
-- **Reproducibilidad:** usa el modelo seleccionado en la guía y comprueba su disponibilidad y cuotas.
+- **Reproducibilidad:** usa el modelo seleccionado en el apunte y comprueba su disponibilidad y cuotas.
 - **Calidad:** valida formato, tipos, valores y destino final; un JSON válido no implica clasificación correcta.
 - **Evitar duplicados:** `Add a Row` inserta otra fila si vuelves a procesar el mismo ID. Para uso real, comprueba la existencia de ese ID antes de escribir.
 - **Cierre seguro:** deja la **programación automática desactivada** después de las pruebas.

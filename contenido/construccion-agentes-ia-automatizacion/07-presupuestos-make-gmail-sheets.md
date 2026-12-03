@@ -8,7 +8,7 @@ En este ejemplo, un centro cultural recibe presupuestos de reparación en PDF po
 
 <figure class="lamina-apunte" style="max-width:1120px;margin:16px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/presupuestos-00-flujo-completo.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain;border:1px solid #d4d4db;border-radius:12px" src="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/presupuestos-00-flujo-completo.png" alt="Flujo completo del procesamiento de presupuestos: seis módulos en fila, un Router con tres rutas, una escritura en Google Sheets y un aviso por Gmail en cada ruta, y abajo cómo se implementan los reintentos y los avisos de error"></a><figcaption style="font-size:.92em;color:var(--color-text-secondary,#666);margin-top:8px">El escenario terminado. Los números morados siguen el orden en que lo construirás, y el recuadro naranja de abajo resume cómo se implementan los reintentos y los avisos de error <em>(Pulsa para ampliar)</em>.</figcaption></figure>
 
-Lo armarás de izquierda a derecha. Cada parte de esta guía te dice **dónde trabajas** (Gmail, Google Sheets o Make), **qué haces** y **qué debes ver** antes de pasar a la siguiente.
+Lo armarás de izquierda a derecha. Cada parte de este apunte te dice **dónde trabajas** (Gmail, Google Sheets o Make), **qué haces** y **qué debes ver** antes de pasar a la siguiente.
 
 Así se ve el mismo escenario ya construido en Make. Compáralo con el diagrama: los círculos naranjas con flechas son los **Retry** y las ramas de abajo y a la derecha son los avisos de error con **Skip**.
 
@@ -27,7 +27,7 @@ Así se ve el mismo escenario ya construido en Make. Compáralo con el diagrama:
 
 ## Cómo moverte en Make
 
-Estos seis gestos se repiten en toda la guía.
+Estos seis gestos se repiten en todo el apunte.
 
 1. **Crear un escenario:** en el menú de la izquierda pulsa **Scenarios** y luego **Create scenario** (arriba a la derecha).
 2. **Agregar el primer módulo:** pulsa el **+** grande del centro del lienzo, busca la aplicación y elige el módulo.
@@ -39,7 +39,7 @@ Estos seis gestos se repiten en toda la guía.
 ## Antes de empezar
 
 - **Cuentas.** Necesitas una cuenta de Make, un buzón de Gmail de pruebas, Google Drive y una clave de API de Groq.
-- **Conexiones.** Make te pide autorizar cada cuenta de Google la primera vez que agregas su módulo. Para Groq, sigue el apartado «3. Conectar Groq de manera segura» de la guía «Automatizaciones con inteligencia artificial: Groq, Parse JSON y Make» y pega la clave solo en el campo de credenciales.
+- **Conexiones.** Make te pide autorizar cada cuenta de Google la primera vez que agregas su módulo. Para Groq, sigue el apartado «3. Conectar Groq de manera segura» del apunte «Automatizaciones con inteligencia artificial: Groq, Parse JSON y Make» y pega la clave solo en el campo de credenciales.
 - **Conceptos.** Si necesitas repasar para qué sirven el Router, el fallback, Retry y Skip, lee antes «De un correo a un registro confiable con Make».
 
 ## Parte A · Prepara los archivos
@@ -327,7 +327,7 @@ Haz lo mismo sobre cada **Add a Row**: manejador **Gmail → Send an Email** y d
 
 Así, en la prueba, el aviso de REP-313 llegó con el caso, la pestaña, el código `T-113` y el monto `21300`.
 
-**Debes ver:** el diagrama de la parte superior de esta guía: tres marcas **Retry** y un aviso con **Skip** bajo Parse JSON y bajo cada Sheets. Pulsa **Save**.
+**Debes ver:** el diagrama de la parte superior de este apunte: tres marcas **Retry** y un aviso con **Skip** bajo Parse JSON y bajo cada Sheets. Pulsa **Save**.
 
 <figure class="lamina-apunte" style="max-width:1120px;margin:16px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/presupuestos-22-make-escenario-final-inactivo.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain;border:1px solid #d4d4db;border-radius:12px" src="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/presupuestos-22-make-escenario-final-inactivo.png" alt="Diagrama final del escenario con programación inactiva"></a><figcaption style="font-size:.92em;color:var(--color-text-secondary,#666);margin-top:8px">Diagrama final del escenario con programación inactiva <em>(Pulsa para ampliar)</em>.</figcaption></figure>
 

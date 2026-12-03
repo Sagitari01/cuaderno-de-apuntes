@@ -1,6 +1,6 @@
 # CRUD con PostgreSQL y n8n
 
-**Guía 20 · Semana 4 · 1 de diciembre de 2026**
+**Apunte 20 · Semana 4 · 1 de diciembre de 2026**
 
 ## Problema
 Ayer consultamos libros y préstamos y verificamos una firma HMAC. Hoy necesitamos mantener el catálogo: crear, consultar, modificar y eliminar libros sin romper las relaciones existentes. No se modifica el esquema de ayer.
@@ -16,7 +16,7 @@ docker compose ps
 No copies el Compose a otra carpeta ni uses down -v: el nombre del proyecto y los volúmenes permiten conservar las tablas y los workflows. Adminer: http://localhost:8080; n8n: http://localhost:5678. Usa la conexión PostgreSQL anterior (host postgres, puerto 5432, base biblioteca). Comprueba SELECT * FROM libros; y SELECT * FROM prestamos; en Adminer.
 
 ## 2. Importar el workflow
-Descarga el JSON al final de esta guía. En n8n crea un workflow e importa el archivo mediante Import from File. Abre cada uno de los cuatro nodos PostgreSQL y selecciona la credencial anterior. Las credenciales no se exportan. Guarda y publica/activa. Las rutas nuevas tienen el prefijo biblioteca/crud y no reemplazan las de ayer. Mantén el entorno local; no publiques estas rutas mediante túneles, porque no tienen autenticación. El HMAC de ayer firmaba solo mensaje y no protege las operaciones CRUD.
+Descarga el JSON al final de este apunte. En n8n crea un workflow e importa el archivo mediante Import from File. Abre cada uno de los cuatro nodos PostgreSQL y selecciona la credencial anterior. Las credenciales no se exportan. Guarda y publica/activa. Las rutas nuevas tienen el prefijo biblioteca/crud y no reemplazan las de ayer. Mantén el entorno local; no publiques estas rutas mediante túneles, porque no tienen autenticación. El HMAC de ayer firmaba solo mensaje y no protege las operaciones CRUD.
 
 ## 3. Operaciones
 | Método | Ruta de producción | SQL | Respuesta |

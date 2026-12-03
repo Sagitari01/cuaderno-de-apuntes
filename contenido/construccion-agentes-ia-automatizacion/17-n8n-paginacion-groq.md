@@ -1,8 +1,8 @@
 # Paginación, procesamiento por lotes y clasificación con Groq en n8n
 
-**Guía 17 · Semana 3 · 26 de noviembre de 2026**
+**Apunte 17 · Semana 3 · 26 de noviembre de 2026**
 
-Continuamos con la [Biblioteca de la guía de OAuth 2.0](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-oauth2-biblioteca). Hoy consultaremos su catálogo público mediante paginación y clasificaremos los títulos con Groq. No instalaremos otra instancia de n8n, ni agregaremos una base de datos o una hoja de cálculo.
+Continuamos con la [Biblioteca del apunte de OAuth 2.0](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-oauth2-biblioteca). Hoy consultaremos su catálogo público mediante paginación y clasificaremos los títulos con Groq. No instalaremos otra instancia de n8n, ni agregaremos una base de datos o una hoja de cálculo.
 
 **Objetivos:** comprender la paginación del lado del servidor, distinguir páginas de lotes, controlar la frecuencia de solicitudes, configurar reintentos y convertir texto generado por IA en datos JSON.
 
@@ -29,11 +29,11 @@ La responsabilidad del servidor es definir los parámetros, devolver una parte d
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-paginacion-groq/g17-01-catalogo-sin-paginacion.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Consulta pública original: el catálogo devuelve los seis libros juntos."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-paginacion-groq/g17-01-catalogo-sin-paginacion.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura 1" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Consulta pública original: el catálogo devuelve los seis libros juntos.</figcaption></figure>
 
-Nuestro simulador original entregaba los seis libros juntos. Para esta guía añadimos soporte opcional para `pagina` y `limite`. Las rutas anteriores permanecen disponibles. Sin esos parámetros la respuesta mantiene su forma original.
+Nuestro simulador original entregaba los seis libros juntos. Para este apunte añadimos soporte opcional para `pagina` y `limite`. Las rutas anteriores permanecen disponibles. Sin esos parámetros la respuesta mantiene su forma original.
 
 ## 3. Preparación del entorno existente
 
-Reutiliza el paquete avanzado de la guía 16. Si aún no lo tienes, sigue primero esa guía. Abre PowerShell en la carpeta de `compose.yaml` y `simulador_catalogo_seguro.py`. Comprueba el catálogo en <http://localhost:8091/catalogo/publico>.
+Reutiliza el paquete avanzado del apunte 16. Si aún no lo tienes, sigue primero ese apunte. Abre PowerShell en la carpeta de `compose.yaml` y `simulador_catalogo_seguro.py`. Comprueba el catálogo en <http://localhost:8091/catalogo/publico>.
 
 Descarga el actualizador al final del apunte y colócalo en la misma carpeta. No necesitas instalar Python en Windows: aprovecharemos el servicio de Docker.
 
@@ -42,7 +42,7 @@ docker compose run --rm --no-deps -v "${PWD}:/trabajo" -w /trabajo catalogo pyth
 docker compose restart catalogo
 ```
 
-El script guarda el original como `simulador_catalogo_seguro.py.g17.bak`, verifica la sintaxis antes de escribir y no modifica versiones incompatibles. No elimines el volumen de n8n. Reiniciar el catálogo puede invalidar las autorizaciones OAuth que mantenía en memoria; vuelve a conectar las credenciales de la guía anterior si las necesitas.
+El script guarda el original como `simulador_catalogo_seguro.py.g17.bak`, verifica la sintaxis antes de escribir y no modifica versiones incompatibles. No elimines el volumen de n8n. Reiniciar el catálogo puede invalidar las autorizaciones OAuth que mantenía en memoria; vuelve a conectar las credenciales del apunte anterior si las necesitas.
 
 Abre <http://localhost:8091/catalogo/publico?pagina=1&limite=2>. La respuesta debe contener los dos primeros títulos:
 
