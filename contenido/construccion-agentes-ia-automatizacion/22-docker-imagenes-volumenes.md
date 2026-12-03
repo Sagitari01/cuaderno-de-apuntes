@@ -17,16 +17,7 @@ Al terminar podrás distinguir imagen y contenedor, identificar la persistencia 
 | Volumen | Almacenamiento independiente del contenedor | pgdata |
 | Compose | Plano de varios servicios | compose.yaml |
 
-```text
-Equipo local
-  navegador → 127.0.0.1:8080 → adminer ─┐
-  navegador → 127.0.0.1:5678 → n8n ─────┤ red interna Compose
-                                      ▼
-                                  postgres
-                                      │
-                                    pgdata
-                           n8n ─── n8ndata
-```
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-arquitectura-local.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Arquitectura local: Adminer y n8n acceden a PostgreSQL por la red interna de Compose."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-arquitectura-local.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar diagrama" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Arquitectura local: Adminer y n8n acceden a PostgreSQL por la red interna de Compose.</figcaption></figure>
 
 Adminer es una interfaz de administración, no el motor de base de datos. El puerto 5432 de PostgreSQL se utiliza dentro de la red; no hace falta publicarlo para que n8n pueda conectarse.
 
@@ -104,6 +95,9 @@ volumes:
 No confundas las variables de configuración del proceso con los archivos persistentes. Un contenedor nuevo puede leer el volumen existente, pero no todos los cambios de configuración se aplican automáticamente a datos ya inicializados.
 
 ## 3. Comprobar volúmenes y variables
+
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-volumenes-persistencia.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Volúmenes nombrados y archivo de inicialización. El archivo se monta en solo lectura durante la vida del contenedor y se ejecuta al inicializar una base vacía."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-volumenes-persistencia.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar diagrama" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Volúmenes nombrados y archivo de inicialización. El archivo se monta en solo lectura durante la vida del contenedor y se ejecuta al inicializar una base vacía.</figcaption></figure>
+
 ```powershell
 docker volume ls
 docker compose exec -T postgres printenv POSTGRES_DB
@@ -139,11 +133,16 @@ docker image ls biblioteca-demo
 ```
 El contenedor imprime el mensaje y termina. Al asignar un nombre y no usar --rm, queda disponible en Docker Desktop → Containers → biblioteca-demo-prueba → Logs. Si ya existe, usa docker start -a biblioteca-demo-prueba para repetir la ejecución. Exited (0) significa salida correcta.
 
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-flujo-docker.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Del Dockerfile a una imagen y a un contenedor que ejecuta su comando."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-flujo-docker.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar diagrama" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Del Dockerfile a una imagen y a un contenedor que ejecuta su comando.</figcaption></figure>
+
 ### Cómo saber que funcionó
 
 El build debe finalizar sin errores y asignar la etiqueta biblioteca-demo:1. El run debe imprimir: Biblioteca: imagen construida correctamente. Si la imagen base no está descargada, Docker necesitará Internet para obtenerla. No hace falta instalar Docker otra vez ni abrir otro servidor. Comprueba que el archivo se llama exactamente Dockerfile (sin .txt) y que mensaje.txt está en la misma carpeta.
 
 ## 5. Variables de entorno y archivo .env
+
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-variables-de-entorno.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Configuración del laboratorio local. La contraseña es ficticia; no utilizar estos valores en producción."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-imagenes-volumenes/diagrama-variables-de-entorno.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar diagrama" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Configuración del laboratorio local. La contraseña es ficticia; no utilizar estos valores en producción.</figcaption></figure>
+
 Un archivo .env permite separar valores de configuración del Compose. El archivo env.example documenta variables sin secretos reales. Ejemplo para analizar, no reemplazar hoy el Compose:
 
 ```yaml

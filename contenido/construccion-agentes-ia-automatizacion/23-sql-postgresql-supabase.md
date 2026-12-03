@@ -1,6 +1,6 @@
 # SQL desde cero hasta consultas avanzadas con PostgreSQL y Supabase
 
-**Guía 23 · Semana 4 · Complemento de las guías 19–22**
+**Material extra · Complemento de las guías 19–22**
 
 ## 1. Problema y objetivos
 Hasta ahora Postman envía peticiones HTTP, n8n valida y decide, y PostgreSQL conserva la información. ¿Qué hace realmente el nodo SQL? Aprenderemos a consultar, crear, actualizar y eliminar datos; relacionar tablas; agrupar; controlar transacciones y entender las consultas parametrizadas del workflow. Al final veremos cómo llevar el mismo modelo a Supabase sin confundir su API con SQL.
