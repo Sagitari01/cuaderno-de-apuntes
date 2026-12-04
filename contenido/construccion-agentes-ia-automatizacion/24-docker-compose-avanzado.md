@@ -11,6 +11,7 @@ Requisitos: Docker Desktop, el proyecto Biblioteca de los apuntes anteriores, Ad
 ## 2. Arquitectura y servicios
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-arquitectura.webp" alt="Arquitectura final del laboratorio. La red real observada se llama biblioteca-lab_default." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-arquitectura.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Arquitectura final del laboratorio. La red real observada se llama biblioteca-lab_default.</figcaption></figure>
+
 | Servicio | Responsabilidad | Acceso |
 |---|---|---|
 | postgres | Datos de libros y préstamos | postgres:5432 desde la red de Compose |
@@ -42,6 +43,7 @@ Adminer y n8n esperan que PostgreSQL pase su healthcheck al iniciar con Compose.
 ## 4. Dos bases de datos, dos responsabilidades
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-persistencia.webp" alt="Modelo conceptual de persistencia. En la prueba real solo se recrearon Adminer y n8n; PostgreSQL conservó su contenedor." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-persistencia.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Modelo conceptual de persistencia. En la prueba real solo se recrearon Adminer y n8n; PostgreSQL conservó su contenedor.</figcaption></figure>
+
 | | SQLite interna de n8n | PostgreSQL de Biblioteca |
 |---|---|---|
 | Guarda | Workflows, credenciales cifradas, ejecuciones y configuración de la instancia | Tablas libros y prestamos |
@@ -55,6 +57,7 @@ En instalaciones propias, n8n permite usar PostgreSQL como base interna configur
 ## 5. Configuración por variables
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-variables.webp" alt="Mapa conceptual de variables y puertos. El YAML de la ilustración es abreviado: conserva 127.0.0.1 en los ejemplos copiables." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-variables.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Mapa conceptual de variables y puertos. El YAML de la ilustración es abreviado: conserva 127.0.0.1 en los ejemplos copiables.</figcaption></figure>
+
 `.env` suministra valores de interpolación a Compose; `.env.example` documenta las variables sin secretos; `environment` inyecta variables al proceso dentro del contenedor; `env_file` es otra forma de inyectarlas. No son equivalentes.
 
 `${ADMINER_PORT:-8080}` significa usar 8080 si la variable está ausente o vacía. `127.0.0.1:8081:8080` publica el puerto 8080 del contenedor en el puerto 8081 del equipo local. No publicamos el servicio hacia toda la red.
@@ -112,6 +115,7 @@ Usamos `--pull never` porque las imágenes ya estaban disponibles. Un `restart` 
 **Paso 6.** En localhost:5678 revisa los workflows; ejecuta GET Listar libros en Postman usando la colección ya configurada.
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-crud.webp" alt="Flujo de integración simplificado. GET devolvió 200 OK; otras operaciones tienen códigos de respuesta propios." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-compose-avanzado/diagrama-crud.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Flujo de integración simplificado. GET devolvió 200 OK; otras operaciones tienen códigos de respuesta propios.</figcaption></figure>
+
 ## 7. Resultados reales del 3 de diciembre de 2026
 
 | Evidencia | Resultado observado |

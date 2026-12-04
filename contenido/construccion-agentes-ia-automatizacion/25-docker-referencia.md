@@ -16,6 +16,7 @@ Este apunte sirve como diccionario de consulta para comprender y escribir archiv
 La Compose Specification es el formato vigente; `version` ya no es necesario. El nombre preferido es `compose.yaml`, aunque los nombres compatibles `compose.yml` y `docker-compose.yml` siguen funcionando. `name` permite fijar el nombre del proyecto; cambiarlo puede hacer que Compose use otros volúmenes.
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-compose.webp" alt="Mapa de claves, no archivo ejecutable: se omiten credenciales y el healthcheck. Un servicio puede tener más de un contenedor, e image y build pueden coexistir." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-compose.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Mapa de claves, no archivo ejecutable: se omiten credenciales y el healthcheck. Un servicio puede tener más de un contenedor, e image y build pueden coexistir.</figcaption></figure>
+
 ## 2. Cómo leer YAML
 
 Usa espacios, no tabulaciones. La indentación indica qué clave pertenece a otra. Dos espacios por nivel es una convención útil. `#` comenta; `-` crea una entrada de lista; `clave: valor` crea una entrada de mapa. Usa comillas para puertos y valores que deban ser cadenas (por ejemplo, "no" y "false"). No dupliques claves.
@@ -32,6 +33,7 @@ services:
 En este ejemplo, `web` es el nombre del servicio, `nginx:alpine` una imagen con etiqueta, y el navegador local accede al puerto 8088. El proceso escucha en el 80 del contenedor. La etiqueta `alpine` no fija un digest inmutable. Usa `docker compose config --quiet` para validar.
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-sintaxis.webp" alt="Resumen visual de sintaxis. El fragmento es ilustrativo, no una aplicación completa: app y db deben compartir la misma red si necesitan comunicarse." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-sintaxis.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Resumen visual de sintaxis. El fragmento es ilustrativo, no una aplicación completa: app y db deben compartir la misma red si necesitan comunicarse.</figcaption></figure>
+
 ## 3. Diccionario de claves de Compose
 
 | Clave | Tipo y valores frecuentes | Qué controla |
@@ -82,6 +84,7 @@ Montajes: `datos:/datos` usa un volumen gestionado; `./config:/app/config:ro` mo
 ## 5. Construir imágenes: el contexto y las capas
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-build.webp" alt="Ejemplo probado en el laboratorio previo: Dockerfile, build, imagen y contenedor." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-build.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Ejemplo probado en el laboratorio previo: Dockerfile, build, imagen y contenedor.</figcaption></figure>
+
 El contexto es el conjunto de archivos accesibles a la construcción. El punto de `docker build -t biblioteca-demo:1 .` indica el directorio actual. Una imagen contiene capas de sistema de archivos y metadatos; instrucciones como CMD cambian metadatos, no necesariamente crean una capa de archivos. El constructor puede reutilizar resultados anteriores; cuando cambia una instrucción o sus entradas, las siguientes pueden requerir reconstrucción.
 
 Un tag es una referencia que puede cambiar; un digest identifica contenido concreto. Usa bases mantenidas y actualízalas de manera controlada. Una imagen es distinta de un contenedor: este puede estar en ejecución, detenido o finalizado.
@@ -89,6 +92,7 @@ Un tag es una referencia que puede cambiar; un digest identifica contenido concr
 ## 6. Diccionario de instrucciones Dockerfile
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-dockerfile.webp" alt="Ejemplo visual de una app Node; requiere código y package.json, y la versión de la base es ilustrativa. ENTRYPOINT puede sobrescribirse y EXPOSE no publica puertos." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-dockerfile.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Ejemplo visual de una app Node; requiere código y package.json, y la versión de la base es ilustrativa. ENTRYPOINT puede sobrescribirse y EXPOSE no publica puertos.</figcaption></figure>
+
 | Instrucción | Ejemplo | Función |
 |---|---|---|
 | FROM | FROM alpine:3.22 | Imagen base o inicio de etapa |
