@@ -127,7 +127,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
 
   <sc-if value="{{ isCurso }}">
     <div class="desk-caption"><a href="#/">Mis cuadernos</a><span>/</span><span>{{ cursoCodigo }}</span><span class="desk-caption-end">Leer · conectar · practicar</span></div>
-    <div class="course-book" data-collapsed="{{ indiceOculto }}">
+    <div class="course-book" data-collapsed="{{ indiceOculto }}" data-recursos="{{ recursosAttr }}">
       <aside id="indice-cuaderno" class="notebook-index" style="display:{{ sbDisplay }}">
         <div class="index-top"><span class="eyebrow">ÍNDICE</span><sc-if value="{{ showSidebarCollapse }}"><button class="index-toggle" onClick="{{ toggleSidebar }}" aria-label="Contraer menú lateral">Ocultar</button></sc-if></div>
         <a class="index-title" onClick="{{ cerrarMenu }}" href="{{ cursoHref }}">{{ cursoTitulo }}</a>
@@ -414,7 +414,7 @@ class Component extends DCLogic {
 
     return {
       sitioTitulo: data?.sitio?.titulo || 'Cuaderno de apuntes', sitioSub: data?.sitio?.subtitulo || '',
-      esPortada: home, hayRecursos: !!recursos, isRecursos,
+      esPortada: home, hayRecursos: !!recursos, isRecursos, recursosAttr: isRecursos ? 'true' : 'false',
       recursosResumen: recursos ? recursos.semanas.length + ' secciones · ' + plano(recursos).length + ' recursos' : '',
       sectionHelp: isRecursos ? 'Abre una ficha por tema o filtra por tecnología y nivel. Todas las primeras fichas están pensadas para empezar.' : 'Cada sección reúne los apuntes de una etapa del curso.',
       recursoTech, recursoNivel, tecnologias, recursosFiltrados, recursosVacios: recursosFiltrados.length === 0,
