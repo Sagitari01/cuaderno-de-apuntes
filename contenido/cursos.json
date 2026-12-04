@@ -185,6 +185,20 @@
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/24-docker-compose-avanzado.md",
               "nuevo": true
+            },
+            {
+              "id": "n8n-logs-recuperacion",
+              "titulo": "n8n y Docker: logs, diagnóstico y recuperación de workflows",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/26-n8n-logs-recuperacion.md",
+              "nuevo": true
+            },
+            {
+              "id": "prompting-estructurado",
+              "titulo": "Prompting estructurado: zero-shot, few-shot y descomposición de tareas",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/27-prompting-estructurado.md",
+              "nuevo": true
             }
           ]
         },
