@@ -119,6 +119,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
             </a>
           </sc-for>
         </div>
+        <sc-if value="{{ hayRecursos }}"><section class="home-extras" aria-labelledby="extras-titulo"><h2 id="extras-titulo">Más allá de la clase</h2><p class="intro-text">Pequeños descubrimientos para seguir aprendiendo.</p><a href="#/recursos" class="course-folder extras-folder"><span class="folder-label">RECURSOS</span><span class="eyebrow">{{ recursosResumen }}</span><h3>Tu caja de herramientas</h3><p>Trucos, atajos, videoteca, prácticas y soluciones explicadas desde cero.</p><span class="folder-open">Abrir recursos de aprendizaje <span aria-hidden="true">↗</span></span></a></section></sc-if>
         <div class="home-footnote"><span class="hand-note">Siempre hay una página más.</span><p>{{ sitioSub }}</p></div>
       </div>
     </main>
@@ -159,7 +160,8 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
               <div class="course-meta">{{ cursoResumen }}</div>
               <sc-if value="{{ hasCont }}"><a class="start-note" href="{{ cont.href }}"><span class="eyebrow">EMPIEZA POR AQUÍ</span><strong>{{ cont.titulo }}</strong><span class="start-action">Abrir primer apunte</span></a></sc-if>
               <h2>Los separadores de tu cuaderno</h2>
-              <p class="section-help">Cada sección reúne los apuntes de una etapa del curso.</p>
+              <p class="section-help">{{ sectionHelp }}</p>
+              <sc-if value="{{ isRecursos }}"><section class="extras-filtros" aria-label="Explorar recursos"><h2>Encuentra lo que necesitas</h2><div class="extras-filter-row"><label>Tecnología<select value="{{ recursoTech }}" onChange="{{ onRecursoTech }}"><option value="">Todas</option><sc-for list="{{ tecnologias }}" as="t"><option value="{{ t }}">{{ t }}</option></sc-for></select></label><label>Nivel<select value="{{ recursoNivel }}" onChange="{{ onRecursoNivel }}"><option value="">Todos</option><option value="Principiante">Principiante</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select></label></div><p class="section-help" aria-live="polite">{{ recursoCount }}</p><div class="extras-list"><sc-for list="{{ recursosFiltrados }}" as="r"><a href="{{ r.href }}"><span class="eyebrow">{{ r.categoria }} · {{ r.nivel }}</span><strong>{{ r.titulo }}</strong><small>{{ r.tecnologiasTxt }}</small></a></sc-for></div><sc-if value="{{ recursosVacios }}"><p>No hay recursos con estos filtros. Prueba otra tecnología o nivel.</p></sc-if></section></sc-if>
               <div class="section-list"><sc-for list="{{ semanas }}" as="s"><a class="section-row" href="{{ s.href }}"><span class="section-number">{{ s.num }}</span><span><strong>{{ s.titulo }}</strong><span>{{ s.tema }}</span></span><small>{{ s.countTxt }}</small></a></sc-for></div>
             </section>
           </sc-if>
@@ -186,11 +188,12 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, error: null, md: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false };
+  state = { data: null, error: null, md: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false, recursoTech: '', recursoNivel: '' };
   mdRef = React.createRef();
 
   leer() {
     const p = (location.hash || '').replace(/^#\/?/, '').split('/').map(decodeURIComponent);
+    if (p[0] === 'recursos') return { curso: 'recursos', mat: p[1] || null };
     return p[0] === 'c' ? { curso: p[1] || null, mat: p[2] || null } : { curso: null, mat: null };
   }
   componentDidMount() {
@@ -203,7 +206,7 @@ class Component extends DCLogic {
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then(data => {
         this.setState({ data });
-        data.cursos.forEach(c => c.semanas.forEach(s => s.materiales.forEach(m => {
+        [...data.cursos, ...(data.recursos ? [data.recursos] : [])].forEach(c => c.semanas.forEach(s => s.materiales.forEach(m => {
           fetch('contenido/' + m.archivo + '?v=' + Date.now(), { cache: 'no-store' })
             .then(r => r.ok ? r.text() : 'No pude cargar `' + m.archivo + '`.')
             .catch(() => 'No pude cargar `' + m.archivo + '`.')
@@ -222,7 +225,7 @@ class Component extends DCLogic {
 
   matActual() {
     const { data, route } = this.state;
-    const c = data && data.cursos.find(x => x.id === route.curso);
+    const c = data && (route.curso === 'recursos' ? data.recursos : data.cursos.find(x => x.id === route.curso));
     if (!c || !route.mat) return null;
     for (const s of c.semanas) for (const m of s.materiales) if (m.id === route.mat) return m;
     return null;
@@ -278,7 +281,7 @@ class Component extends DCLogic {
   }
   esquinas() { return '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'; }
   mejorar(el) {
-    el.querySelectorAll('a[href]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+    el.querySelectorAll('a[href]').forEach(a => { if (this.state.route.curso === 'recursos' && a.getAttribute('href').startsWith('#/')) return; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
     el.querySelectorAll('pre > code.language-ejercicio, pre > code.language-nota').forEach(code => {
       const ej = code.classList.contains('language-ejercicio');
       const d = document.createElement('div');
@@ -347,12 +350,12 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const { data, error, route, md, q, dark, w, menu, sidebarCollapsed } = this.state;
+    const { data, error, route, md, q, dark, w, menu, sidebarCollapsed, recursoTech, recursoNivel } = this.state;
     const narrow = w < 860;
     const cursos = data ? data.cursos : [];
     const pad = n => String(n).padStart(2, '0');
     const tipos = { lectura: 'Lectura', codigo: 'Código', ejercicio: 'Ejercicio', enlaces: 'Enlaces', quiz: 'Quiz' };
-    const href = (c, m) => '#/c/' + c + (m ? '/' + m : '');
+    const href = (c, m) => (c === 'recursos' ? '#/recursos' : '#/c/' + c) + (m ? '/' + m : '');
     const semanasTxt = c => {
       const n = c.semanas.filter(s => s.tipo !== 'extra').length;
       return n + (n === 1 ? ' semana' : ' semanas');
@@ -366,7 +369,9 @@ class Component extends DCLogic {
         matsTxt: f.length + (f.length === 1 ? ' material' : ' materiales')
       };
     });
-    const curso = cursos.find(c => c.id === route.curso) || null;
+    const recursos = data?.recursos || null;
+    const isRecursos = route.curso === 'recursos' && !!recursos;
+    const curso = isRecursos ? recursos : (cursos.find(c => c.id === route.curso) || null);
     const flat = curso ? plano(curso) : [];
     const idx = flat.findIndex(m => m.id === route.mat);
     const mat = idx >= 0 ? flat[idx] : null;
@@ -387,18 +392,20 @@ class Component extends DCLogic {
     }) : [];
 
     const contM = flat[0] || {};
+    const tecnologias = isRecursos ? [...new Set(flat.flatMap(m => m.tecnologias || []))].sort((a,b)=>a.localeCompare(b,'es')) : [];
+    const recursosFiltrados = isRecursos ? flat.filter(m => (!recursoTech || m.tecnologias?.includes(recursoTech)) && (!recursoNivel || m.nivel === recursoNivel)).map(m=>({...m,categoria:curso.semanas[m.si].titulo,tecnologiasTxt:(m.tecnologias||[]).join(' · ')})) : [];
 
     const norm = s => s.toLowerCase().replace(/[áàäâ]/g, 'a').replace(/[éèëê]/g, 'e').replace(/[íìïî]/g, 'i').replace(/[óòöô]/g, 'o').replace(/[úùüû]/g, 'u');
     const limpiar = s => s.replace(/```\w*/g, ' ').replace(/[#*_`>|]/g, ' ').replace(/^\s*[?+-]\s/gm, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
     const nq = norm(q.trim());
     const resultados = [];
     if (nq.length >= 2) {
-      for (const c of (curso ? [curso] : cursos)) for (const m of plano(c)) {
+      busqueda: for (const c of (curso ? [curso] : [...cursos, ...(recursos ? [recursos] : [])])) for (const m of plano(c)) {
         const txt = limpiar(md[m.archivo] || ''); let snip;
-        if (norm(m.titulo).includes(nq)) snip = txt.slice(0, 100) + (txt.length > 100 ? '…' : '');
+        if (norm(m.titulo + ' ' + (m.tecnologias || []).join(' ') + ' ' + (m.nivel || '')).includes(nq)) snip = txt.slice(0, 100) + (txt.length > 100 ? '…' : '');
         else { const i = norm(txt).indexOf(nq); if (i < 0) continue; snip = (i > 40 ? '…' : '') + txt.slice(Math.max(0, i - 40), i + 80) + '…'; }
         resultados.push({ titulo: m.titulo, curso: c.titulo, tipo: m.tipoLabel, snip, href: m.href });
-        if (resultados.length >= 8) break;
+        if (resultados.length >= 8) break busqueda;
       }
     }
     const isCurso = !!curso;
@@ -407,7 +414,12 @@ class Component extends DCLogic {
 
     return {
       sitioTitulo: data?.sitio?.titulo || 'Cuaderno de apuntes', sitioSub: data?.sitio?.subtitulo || '',
-      esPortada: home,
+      esPortada: home, hayRecursos: !!recursos, isRecursos,
+      recursosResumen: recursos ? recursos.semanas.length + ' secciones · ' + plano(recursos).length + ' recursos' : '',
+      sectionHelp: isRecursos ? 'Abre una ficha por tema o filtra por tecnología y nivel. Todas las primeras fichas están pensadas para empezar.' : 'Cada sección reúne los apuntes de una etapa del curso.',
+      recursoTech, recursoNivel, tecnologias, recursosFiltrados, recursosVacios: recursosFiltrados.length === 0,
+      recursoCount: recursosFiltrados.length + (recursosFiltrados.length === 1 ? ' recurso encontrado' : ' recursos encontrados'),
+      onRecursoTech: e => this.setState({ recursoTech:e.target.value }), onRecursoNivel: e => this.setState({ recursoNivel:e.target.value }),
       indiceOculto: sidebarCollapsed && !narrow ? 'true' : 'false', menuAbierto: menu,
       overviewCurrent: isCurso && !route.mat ? 'page' : undefined,
       paginaSeccion: mat ? curso.semanas[mat.si].titulo : 'Vista general',
@@ -415,7 +427,7 @@ class Component extends DCLogic {
       enfocarLectura: e => { e.preventDefault(); const el = document.getElementById('lectura'); if (el) { el.focus(); el.scrollIntoView({ block: 'start' }); } },
       cargando: !data && !error, hayError: !!error, error, sinCursos,
       q, onQ: e => this.setState({ q: e.target.value }),
-      placeholder: curso ? 'Buscar en este curso' : 'Buscar en todos los cursos',
+      placeholder: isRecursos ? 'Buscar recursos' : curso ? 'Buscar en este curso' : 'Buscar apuntes y recursos',
       showResults: nq.length >= 2, resultados, sinResultados: nq.length >= 2 && resultados.length === 0,
       dark, light: !dark,
       toggleDark: () => { const d = !dark; localStorage.setItem('guias:tema', d ? 'oscuro' : 'claro'); this.setState({ dark: d }); },
@@ -426,7 +438,7 @@ class Component extends DCLogic {
       toggleSidebar: () => this.setState({ sidebarCollapsed: !sidebarCollapsed }),
       cards, isCurso,
       cursoHref: curso ? href(curso.id) : '#/', cursoTitulo: curso?.titulo || '', cursoCodigo: curso?.codigo || '', cursoDesc: curso?.descripcion || '',
-      cursoResumen: curso ? semanasTxt(curso) + ' · ' + flat.length + ' materiales' : '',
+      cursoResumen: curso ? (isRecursos ? curso.semanas.length + ' secciones · ' + flat.length + ' recursos' : semanasTxt(curso) + ' · ' + flat.length + ' materiales') : '',
       semanas,
       sbDisplay: narrow ? (menu ? 'flex' : 'none') : (sidebarCollapsed ? 'none' : 'flex'),
       isOverview: isCurso && !route.mat, isMaterial: !!mat, noEncontrado: isCurso && !!route.mat && !mat,
