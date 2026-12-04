@@ -1,0 +1,81 @@
+{
+  "name": "Biblioteca | Semana 4 | Diagnóstico y recuperación",
+  "nodes": [
+    {
+      "id": "91fe99dc-103a-4af1-af9e-9d9409a730e1",
+      "name": "Nota del laboratorio",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -200,
+        -210
+      ],
+      "parameters": {
+        "content": "## 1. Diagnóstico y recuperación\n**Objetivo:** comprobar la consulta, exportar un respaldo, provocar un error de lectura y restaurar el workflow.\nSelecciona la credencial PostgreSQL de Biblioteca. No modifiques los workflows publicados.",
+        "width": 700,
+        "height": 440,
+        "color": 5
+      }
+    },
+    {
+      "id": "ad251dbf-68a1-400f-8430-0ced537090c1",
+      "name": "Iniciar prueba",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -100,
+        40
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "48d83bdd-5baa-42ce-b634-bdc4e28d4e64",
+      "name": "Consultar libros",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        220,
+        40
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT id, titulo, autor\nFROM libros\nORDER BY id;",
+        "options": {}
+      }
+    },
+    {
+      "id": "d5a3c711-b527-4739-be76-76e10e430c13",
+      "name": "Nota de respaldo",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        540,
+        -210
+      ],
+      "parameters": {
+        "content": "## 2. Respaldo y falla controlada\n1. Ejecuta y verifica los libros.\n2. Guarda y descarga el JSON desde el menú del editor.\n3. Cambia solo FROM libros por FROM libros_demo_inexistente.\n4. Ejecuta y revisa el error y los logs de postgres.\n5. Importa el respaldo en un workflow nuevo y comprueba la recuperación.\n\n**Solo lectura:** no se modifican registros ni volúmenes.",
+        "width": 460,
+        "height": 440,
+        "color": 7
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar prueba": {
+      "main": [
+        [
+          {
+            "node": "Consultar libros",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

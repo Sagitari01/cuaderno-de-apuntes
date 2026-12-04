@@ -17,15 +17,7 @@ Al terminar podrás distinguir estructura y registros, generar tres tipos de res
 | Restauración | Reconstrucción de una base a partir de una copia |
 | Migración | Traslado de estructura y datos a otro destino |
 
-```text
-n8n / Postman → biblioteca (original)
-                    │ pg_dump
-                    ▼
-         schema.sql + data.sql / biblioteca.dump
-                    │ psql / pg_restore
-                    ▼
-         biblioteca_migrada / biblioteca_restaurada
-```
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/postgresql-respaldo-restauracion/diagrama-respaldo-logico.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Respaldo lógico: pg_dump crea una copia que se restaura con psql o pg_restore en una base independiente."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/postgresql-respaldo-restauracion/diagrama-respaldo-logico.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Respaldo lógico: pg_dump crea una copia que se restaura con psql o pg_restore en una base independiente.</figcaption></figure>
 
 Las dos bases de destino se crean dentro del mismo servidor PostgreSQL. No son nuevos contenedores. Esta práctica demuestra restauración lógica, pero una copia en el mismo equipo no protege de la pérdida del disco.
 
