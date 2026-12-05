@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-05",
+  "type": "Pruebas lógicas sintéticas ejecutadas sobre la función antes de subirla; no son pruebas de inferencia",
+  "results": [
+    {
+      "name": "4 GiB Windows sin RAM disponible",
+      "passed": true
+    },
+    {
+      "name": "8 GiB sin GPU",
+      "passed": true
+    },
+    {
+      "name": "16 GiB, GPU 8 confirmada",
+      "passed": true
+    },
+    {
+      "name": "GPU 24 no confirmada",
+      "passed": true
+    },
+    {
+      "name": "Disco cero",
+      "passed": true
+    },
+    {
+      "name": "Mac 16 unificada",
+      "passed": true
+    },
+    {
+      "name": "Agentes 8 GiB",
+      "passed": true
+    },
+    {
+      "name": "Visión",
+      "passed": true
+    },
+    {
+      "name": "Contexto 64K",
+      "passed": true
+    },
+    {
+      "name": "Docker reduce presupuesto",
+      "passed": true
+    },
+    {
+      "name": "RAM libre 1",
+      "passed": true
+    },
+    {
+      "name": "VRAM libre cero",
+      "passed": true
+    },
+    {
+      "name": "RAM 128",
+      "passed": true
+    },
+    {
+      "name": "Integrada sin suma",
+      "passed": true
+    },
+    {
+      "name": "Más contexto aumenta KV",
+      "passed": true
+    },
+    {
+      "name": "GPU 4 vs 6",
+      "passed": true
+    },
+    {
+      "name": "RAM contradictoria",
+      "passed": true
+    },
+    {
+      "name": "VRAM contradictoria",
+      "passed": true
+    },
+    {
+      "name": "Apple con Windows",
+      "passed": true
+    }
+  ]
+}
