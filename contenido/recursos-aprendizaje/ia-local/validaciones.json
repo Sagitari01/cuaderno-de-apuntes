@@ -84,5 +84,18 @@
     "passed": 22,
     "failed": 0,
     "date": "2026-12-05"
+  },
+  "phase2": {
+    "date": "2026-12-05",
+    "passed": 32,
+    "failed": 0,
+    "method": "Reejecución del motor y las aserciones de prueba recuperadas de GitHub en JavaScript aislado. Compilación sintáctica del módulo HTML sin ejecutar DOM; referencias de IDs presentes. No prueba en navegador ni inferencia.",
+    "inventory": {
+      "models": 223,
+      "cpu": 23,
+      "gpu": 44,
+      "activeGeneration": 33,
+      "embeddings": 7
+    }
   }
 }
