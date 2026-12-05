@@ -318,5 +318,419 @@
         }
       ]
     }
-  ]
+  ],
+  "recursos": {
+    "id": "recursos",
+    "codigo": "EXTRA",
+    "titulo": "Más allá de la clase",
+    "descripcion": "Trucos, atajos, cursos gratuitos de YouTube, prácticas y recursos para aprender a tu ritmo. Empieza desde cero o encuentra una respuesta rápida.",
+    "semanas": [
+      {
+        "titulo": "Empieza aquí",
+        "tema": "Rutas para comenzar sin experiencia y avanzar a tu ritmo",
+        "materiales": [
+          {
+            "id": "empieza-por-aqui",
+            "titulo": "Empieza por aquí: tu primera ruta de aprendizaje",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/empieza-por-aqui.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "n8n",
+              "APIs",
+              "IA",
+              "Docker"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "ruta-intermedia",
+            "titulo": "Ruta intermedia: automatiza con menos errores",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ruta-intermedia.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "n8n",
+              "PostgreSQL",
+              "Groq"
+            ],
+            "nivel": "Intermedio"
+          },
+          {
+            "id": "ruta-avanzada",
+            "titulo": "Ruta avanzada: agentes, seguridad y mantenimiento",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ruta-avanzada.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n",
+              "Docker",
+              "PostgreSQL",
+              "IA"
+            ],
+            "nivel": "Avanzado"
+          }
+        ]
+      },
+      {
+        "titulo": "Trucos",
+        "tema": "Pequeños cambios para probar mejor y ahorrar recursos",
+        "materiales": [
+          {
+            "id": "n8n-datos-fijados",
+            "titulo": "n8n: fija datos y repite pruebas sin llamar otra vez a la IA",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/n8n-datos-fijados.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n",
+              "IA"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "make-reutilizar-datos",
+            "titulo": "Make: vuelve a probar sin reenviar el evento",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/make-reutilizar-datos.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "docker-validar-compose",
+            "titulo": "Docker: revisa el Compose antes de levantar servicios",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/docker-validar-compose.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Docker",
+              "Docker Compose"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "postman-consola",
+            "titulo": "Postman: mira lo que realmente enviaste",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/postman-consola.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Postman",
+              "APIs"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "make-filtrar-antes",
+            "titulo": "Make: filtra antes de consumir créditos",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/make-filtrar-antes.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "make-webhook-o-sondeo",
+            "titulo": "Make: ¿webhook o consulta programada?",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/make-webhook-o-sondeo.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "Webhooks"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "groq-formato-validacion",
+            "titulo": "Groq: separa formato JSON y significado",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/groq-formato-validacion.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Groq",
+              "IA",
+              "Prompt Engineering"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "postgres-evitar-duplicados",
+            "titulo": "PostgreSQL: registra un evento una sola vez",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/postgres-evitar-duplicados.md",
+            "nuevo": false,
+            "tecnologias": [
+              "PostgreSQL",
+              "SQL",
+              "Webhooks"
+            ],
+            "nivel": "Intermedio"
+          },
+          {
+            "id": "supabase-respaldo",
+            "titulo": "Supabase: no confundas base en la nube con respaldo",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/supabase-respaldo.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Supabase",
+              "PostgreSQL"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "docker-red-dns",
+            "titulo": "Docker Compose: usa el nombre del servicio",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/docker-red-dns.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Docker",
+              "Docker Compose",
+              "PostgreSQL",
+              "n8n"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Atajos",
+        "tema": "Referencias rápidas por aplicación y sistema",
+        "materiales": [
+          {
+            "id": "atajos-make",
+            "titulo": "Atajos de teclado esenciales de Make",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/atajos-make.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "atajos-n8n",
+            "titulo": "Atajos de teclado esenciales de n8n",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/atajos-n8n.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "atajos-vscode",
+            "titulo": "VS Code: edita JSON y YAML más rápido",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/atajos-vscode.md",
+            "nuevo": false,
+            "tecnologias": [
+              "VS Code",
+              "JSON",
+              "Docker Compose"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "atajos-postman",
+            "titulo": "Postman: encuentra y configura tus atajos",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/atajos-postman.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Postman"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Videoteca",
+        "tema": "Cursos gratuitos en YouTube, seleccionados por tema",
+        "materiales": [
+          {
+            "id": "videoteca-inicial",
+            "titulo": "Videoteca: cursos gratuitos para empezar",
+            "tipo": "enlaces",
+            "archivo": "recursos-aprendizaje/videoteca-inicial.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "Docker",
+              "Git"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "videoteca-n8n-sql",
+            "titulo": "Videoteca: n8n y SQL desde cero",
+            "tipo": "enlaces",
+            "archivo": "recursos-aprendizaje/videoteca-n8n-sql.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n",
+              "SQL",
+              "PostgreSQL"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Practica",
+        "tema": "Simuladores y ejercicios interactivos",
+        "materiales": [
+          {
+            "id": "git-branching",
+            "titulo": "Aprende jugando: ramas de Git",
+            "tipo": "ejercicio",
+            "archivo": "recursos-aprendizaje/git-branching.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Git"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "sql-playground",
+            "titulo": "Practica SQL en el navegador",
+            "tipo": "ejercicio",
+            "archivo": "recursos-aprendizaje/sql-playground.md",
+            "nuevo": false,
+            "tecnologias": [
+              "PostgreSQL",
+              "SQL"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "regex-ids",
+            "titulo": "Aprende jugando: encuentra identificadores con Regex101",
+            "tipo": "ejercicio",
+            "archivo": "recursos-aprendizaje/regex-ids.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Expresiones regulares",
+              "JSON"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Herramientas",
+        "tema": "Recursos útiles y condiciones de acceso",
+        "materiales": [
+          {
+            "id": "herramientas-gratuitas",
+            "titulo": "Herramientas para practicar y controlar tu consumo",
+            "tipo": "enlaces",
+            "archivo": "recursos-aprendizaje/herramientas-gratuitas.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "n8n",
+              "Groq",
+              "Supabase",
+              "Docker"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Errores",
+        "tema": "Guía de diagnóstico: observa antes de cambiar",
+        "materiales": [
+          {
+            "id": "errores-http",
+            "titulo": "HTTP: entiende los errores 400, 401, 403, 404, 429 y 500",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/errores-http.md",
+            "nuevo": false,
+            "tecnologias": [
+              "APIs",
+              "Postman",
+              "n8n"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "errores-docker-sql",
+            "titulo": "Docker y PostgreSQL: localiza el origen de una falla",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/errores-docker-sql.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Docker",
+              "Docker Compose",
+              "PostgreSQL",
+              "n8n"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "errores-datos-flujos",
+            "titulo": "Diagnóstico: JSON, datos ausentes y ejecuciones duplicadas",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/errores-datos-flujos.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n",
+              "Make",
+              "JSON",
+              "IA"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "errores-webhook-produccion",
+            "titulo": "Diagnóstico: webhooks, producción y credenciales",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/errores-webhook-produccion.md",
+            "nuevo": false,
+            "tecnologias": [
+              "n8n",
+              "Webhooks",
+              "APIs"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      },
+      {
+        "titulo": "Diccionario",
+        "tema": "Conceptos técnicos explicados con ejemplos",
+        "materiales": [
+          {
+            "id": "diccionario-inicial",
+            "titulo": "Diccionario de automatización e IA desde cero",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/diccionario-inicial.md",
+            "nuevo": false,
+            "tecnologias": [
+              "Make",
+              "n8n",
+              "IA",
+              "APIs",
+              "PostgreSQL",
+              "Docker",
+              "Git"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
+      }
+    ]
+  }
 }
