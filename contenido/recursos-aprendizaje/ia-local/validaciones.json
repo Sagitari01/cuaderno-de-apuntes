@@ -78,5 +78,11 @@
       "name": "Apple con Windows",
       "passed": true
     }
-  ]
+  ],
+  "finalCheck": {
+    "type": "Reejecución del código publicado y las 22 aserciones del archivo de pruebas en un entorno JavaScript aislado; no se ejecutó Node.js ni un navegador real.",
+    "passed": 22,
+    "failed": 0,
+    "date": "2026-12-05"
+  }
 }
