@@ -14,6 +14,16 @@ No tienes que verlo completo de una sola vez. Detén la reproducción después d
 
 Los títulos y enlaces se contrastaron con resultados indexados o repositorios del autor el 04-12-2026. La reproducción directa y el permiso para insertar los tres videos no pudieron comprobarse, por eso se ofrecen enlaces externos y no se incorporan reproductores todavía. No se requieren inscripciones a cursos de pago para acceder a estos videos publicados; herramientas de los ejercicios pueden tener otros requisitos.
 
+## Si un video no carga: recursos de los autores y proyectos
+
+| Recurso | Qué hacer | Acceso |
+|---|---|---|
+| [Make Academy](https://academy.make.com/) | Busca fundamentos y completa una automatización pequeña. | Formación gratuita según su sitio; puede requerir registro. |
+| [Docker Learn](https://docs.docker.com/learn/) | Elige la ruta de contenedores, persistencia y Compose. | Guías oficiales; algunas en inglés. |
+| [Pro Git en español](https://git-scm.com/book/es/v2) | Lee fundamentos y practica una rama. | Libro de acceso abierto. |
+
+Estas tres páginas se pudieron consultar documentalmente; no se verificó la inscripción ni la ejecución de sus prácticas. Los videos anteriores continúan como enlaces, no como reproductores verificados.
+
 ## Tu ejercicio
 
 Elige un video relacionado con lo que estás estudiando. Escribe en tu cuaderno tres conceptos, una prueba que hiciste y una pregunta pendiente. Prioriza los capítulos de fundamentos.
