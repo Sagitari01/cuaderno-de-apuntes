@@ -34,7 +34,7 @@ Ejemplo didáctico: con 28 capas, 4 cabezas KV y dimensión 128, 4096 tokens gen
 
 [Abre el formulario de compatibilidad](contenido/recursos-aprendizaje/ia-local/index.html).
 
-La primera versión usa 23 etiquetas de Ollama, estima memoria y descarta candidatos por tarea, contexto o capacidad. Sus reservas son hipótesis de diseño, no requisitos mínimos oficiales. No estima tokens por segundo ni presupone que cualquier tarjeta gráfica es compatible.
+La primera versión usa 33 variantes de generación de Ollama, estima memoria y descarta candidatos por tarea, contexto o capacidad. Sus reservas son hipótesis de diseño, no requisitos mínimos oficiales. No estima tokens por segundo ni presupone que cualquier tarjeta gráfica es compatible. El autocompletado usa un inventario de 23 registros de CPU y 44 de GPU procedente de Gemini, con familias agrupadas y campos incompletos. Verifica los datos reales de tu equipo.
 
 **Actividad:** compara un PC ficticio de 8 GiB sin GPU y otro de 16 GiB con 8 GiB de VRAM confirmada. Mantén el mismo objetivo; después cambia de 4K a 8K. Anota qué cambia y por qué.
 
