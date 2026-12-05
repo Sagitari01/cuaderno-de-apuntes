@@ -1,7 +1,7 @@
 {
-  "version": 4,
+  "version": 5,
   "fecha": "2026-12-05",
-  "estado": "33 recursos (28 anteriores + 5 de IA local); recomendador inicial en revisión",
+  "estado": "35 recursos (28 anteriores + 7 de IA local); recomendador 0.2 en revisión",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -551,6 +551,43 @@
         "https://docs.ollama.com/capabilities/tool-calling",
         "https://docs.ollama.com/api/chat",
         "https://docs.ollama.com/faq"
+      ]
+    },
+    {
+      "id": "ia-local-rag",
+      "titulo": "Embeddings y RAG: consulta tus documentos sin entrenar otro modelo",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-rag.md",
+      "tecnologias": [
+        "IA",
+        "Ollama",
+        "RAG",
+        "n8n"
+      ],
+      "nivel": "Intermedio",
+      "categoria": "IA local y agentes",
+      "fuentes": [
+        "https://docs.ollama.com/capabilities/embeddings",
+        "https://ollama.com/library/qwen3-embedding/tags",
+        "https://ollama.com/library/bge-m3/tags"
+      ]
+    },
+    {
+      "id": "ia-local-catalogo",
+      "titulo": "Catálogo de modelos locales: etiquetas, cuantizaciones y capacidades",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-catalogo.md",
+      "tecnologias": [
+        "IA",
+        "Ollama"
+      ],
+      "nivel": "Intermedio",
+      "categoria": "IA local y agentes",
+      "fuentes": [
+        "https://ollama.com/library",
+        "https://ollama.com/library/qwen2.5-coder/tags",
+        "https://ollama.com/library/phi4-mini/tags",
+        "https://ollama.com/library/qwen3/tags"
       ]
     }
   ]
