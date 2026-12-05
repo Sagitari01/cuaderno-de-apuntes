@@ -14,6 +14,16 @@ La existencia de los cuatro videos se contrastó con resultados indexados de You
 
 **Práctica:** identifica en un video el disparador y dos nodos; en otro, una consulta SELECT con WHERE.
 
+## Alternativas de estudio sin depender de un video
+
+| Recurso | Práctica sugerida |
+|---|---|
+| [n8n Academy](https://learn.n8n.io/) | Busca N8N101 para primeros workflows y N8N102 para integraciones. Consulta los requisitos de acceso. |
+| [Tutorial oficial de PostgreSQL 16](https://www.postgresql.org/docs/16/tutorial.html) | Lee consultas y uniones; utiliza la misma versión mayor que el laboratorio de biblioteca. |
+| [Postgres Playground](https://www.crunchydata.com/developers/tutorials) | Resuelve una consulta SELECT y luego un JOIN con los datos de ejemplo. |
+
+Son referencias documentales consultadas; algunas están en inglés. No se comprobó la reproducción de YouTube ni el acceso a cursos tras iniciar sesión.
+
 ## Fuentes y alcance
 
 - [Documentación o recurso](https://www.youtube.com/watch?v=-oAWWA_xHIs)
