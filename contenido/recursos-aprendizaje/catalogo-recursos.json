@@ -1,7 +1,7 @@
 {
-  "version": 3,
-  "fecha": "2026-12-04",
-  "estado": "28 recursos con rutas visuales y videoteca de enlaces externos; revisión visual y vigencia de enlaces pendientes",
+  "version": 4,
+  "fecha": "2026-12-05",
+  "estado": "33 recursos (28 anteriores + 5 de IA local); recomendador inicial en revisión",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -460,6 +460,98 @@
       "tipo": "lectura",
       "archivo": "recursos-aprendizaje/ruta-avanzada.md",
       "fuentes": []
+    },
+    {
+      "id": "ia-local-inicio",
+      "titulo": "IA local desde cero: del chatbot al agente",
+      "categoria": "IA local y agentes",
+      "tecnologias": [
+        "IA",
+        "Ollama"
+      ],
+      "nivel": "Principiante",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-inicio.md",
+      "fuentes": [
+        "https://docs.ollama.com/faq",
+        "https://docs.ollama.com/capabilities/tool-calling"
+      ]
+    },
+    {
+      "id": "ia-local-hardware",
+      "titulo": "Conoce tu computador: memoria, GPU y elección del modelo",
+      "categoria": "IA local y agentes",
+      "tecnologias": [
+        "IA",
+        "Ollama",
+        "Docker"
+      ],
+      "nivel": "Principiante",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-hardware.md",
+      "fuentes": [
+        "https://docs.ollama.com/gpu",
+        "https://docs.ollama.com/context-length",
+        "https://ollama.com/library"
+      ]
+    },
+    {
+      "id": "ia-local-instalacion",
+      "titulo": "Instala Ollama: primeros modelos y diagnóstico",
+      "categoria": "IA local y agentes",
+      "tecnologias": [
+        "IA",
+        "Ollama"
+      ],
+      "nivel": "Principiante",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-instalacion.md",
+      "fuentes": [
+        "https://docs.ollama.com/windows",
+        "https://docs.ollama.com/macos",
+        "https://docs.ollama.com/linux",
+        "https://docs.ollama.com/cli",
+        "https://docs.ollama.com/faq"
+      ]
+    },
+    {
+      "id": "ia-local-api",
+      "titulo": "Ollama mediante API: una respuesta JSON para automatizar",
+      "categoria": "IA local y agentes",
+      "tecnologias": [
+        "IA",
+        "Ollama",
+        "APIs",
+        "Postman"
+      ],
+      "nivel": "Intermedio",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-api.md",
+      "fuentes": [
+        "https://docs.ollama.com/api/chat",
+        "https://docs.ollama.com/capabilities/structured-outputs"
+      ]
+    },
+    {
+      "id": "ia-local-agentes",
+      "titulo": "De Ollama a n8n: tu primer agente local controlado",
+      "categoria": "IA local y agentes",
+      "tecnologias": [
+        "IA",
+        "Ollama",
+        "n8n",
+        "Docker",
+        "PostgreSQL"
+      ],
+      "nivel": "Intermedio",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/ia-local-agentes.md",
+      "fuentes": [
+        "https://docs.n8n.io/integrations/builtin/credentials/ollama/",
+        "https://docs.ollama.com/capabilities/tool-calling",
+        "https://docs.ollama.com/api/chat",
+        "https://docs.ollama.com/faq"
+      ]
     }
   ]
 }
