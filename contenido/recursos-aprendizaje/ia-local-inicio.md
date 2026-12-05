@@ -27,6 +27,8 @@ Un token es una unidad de texto procesada por el modelo. Los parámetros son val
 3. [Instala Ollama y ejecuta tu primer modelo](#/recursos/ia-local-instalacion).
 4. [Consume la API y solicita JSON](#/recursos/ia-local-api).
 5. [Integra el modelo con n8n y construye un agente controlado](#/recursos/ia-local-agentes).
+6. [Embeddings y RAG](#/recursos/ia-local-rag).
+7. [Catálogo de modelos y variantes](#/recursos/ia-local-catalogo).
 
 ## Practica antes de instalar
 
