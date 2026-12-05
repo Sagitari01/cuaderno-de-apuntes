@@ -800,6 +800,32 @@
               "PostgreSQL"
             ],
             "nivel": "Intermedio"
+          },
+          {
+            "id": "ia-local-rag",
+            "titulo": "Embeddings y RAG: consulta tus documentos sin entrenar otro modelo",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-rag.md",
+            "tecnologias": [
+              "IA",
+              "Ollama",
+              "RAG",
+              "n8n"
+            ],
+            "nivel": "Intermedio",
+            "nuevo": true
+          },
+          {
+            "id": "ia-local-catalogo",
+            "titulo": "Catálogo de modelos locales: etiquetas, cuantizaciones y capacidades",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-catalogo.md",
+            "tecnologias": [
+              "IA",
+              "Ollama"
+            ],
+            "nivel": "Intermedio",
+            "nuevo": true
           }
         ]
       }
