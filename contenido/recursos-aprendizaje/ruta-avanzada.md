@@ -17,6 +17,21 @@ RAG significa recuperar información relevante de una fuente antes de generar un
 
 **Proyecto sugerido:** asistente de biblioteca de solo lectura con logs, datos ficticios y recuperación documentada.
 
+
+## Evidencias de autonomía
+
+| Riesgo | Decisión de diseño | Evidencia que debes conservar |
+|---|---|---|
+| Petición sin autorización | Rechazar antes de actuar | Resultado de una solicitud ficticia inválida. |
+| Caída del servicio | Revisar logs y respaldos | Registro de diagnóstico y plan de recuperación. |
+| IA interpreta mal | Validar fuera del modelo | Entrada ambigua y respuesta esperada. |
+
+No necesitas un túnel público ni permisos de escritura para estudiar esta ruta. Comienza con servicios locales y datos inventados. Distingue siempre una ilustración conceptual de una prueba real.
+
+[Volver a intermedio](#/recursos/ruta-intermedia) · [Revisar formato y significado](#/recursos/groq-formato-validacion)
+
+![Mapa de las tres etapas de aprendizaje](contenido/recursos-aprendizaje/imagenes/mapa-rutas.svg)
+
 ## Fuentes y alcance
 
 
