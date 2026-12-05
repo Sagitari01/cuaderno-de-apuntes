@@ -12,7 +12,7 @@ No tienes que verlo completo de una sola vez. Detén la reproducción después d
 | Docker | [Aprende Docker desde cero — HolaMundo](https://www.youtube.com/watch?v=4Dko5W96WHg) | Diferenciar imagen, contenedor, volumen y red | Referencia del creador; utiliza Compose v2 (docker compose). |
 | Git | [Git y GitHub desde cero — MoureDev](https://www.youtube.com/watch?v=3GymExBkKjE) | Crear commits y ramas | Curso en español, alrededor de cinco horas. |
 
-Los títulos y enlaces se contrastaron con resultados indexados o repositorios del autor el 04-12-2026. La reproducción directa y el permiso para insertar los tres videos no pudieron comprobarse, por eso se ofrecen enlaces externos y no se incorporan reproductores todavía. No se requieren inscripciones a cursos de pago para acceder a estos videos publicados; herramientas de los ejercicios pueden tener otros requisitos.
+La videoteca funciona exclusivamente como un directorio de enlaces externos: abre cada título para acceder al video en YouTube. No se incluyen reproductores ni videos incrustados en el Cuaderno. La disponibilidad del contenido puede cambiar. Los títulos y enlaces se contrastaron con resultados indexados o repositorios del autor el 04-12-2026. Las herramientas utilizadas en las prácticas pueden tener requisitos propios.
 
 ## Si un video no carga: recursos de los autores y proyectos
 
@@ -22,7 +22,7 @@ Los títulos y enlaces se contrastaron con resultados indexados o repositorios d
 | [Docker Learn](https://docs.docker.com/learn/) | Elige la ruta de contenedores, persistencia y Compose. | Guías oficiales; algunas en inglés. |
 | [Pro Git en español](https://git-scm.com/book/es/v2) | Lee fundamentos y practica una rama. | Libro de acceso abierto. |
 
-Estas tres páginas se pudieron consultar documentalmente; no se verificó la inscripción ni la ejecución de sus prácticas. Los videos anteriores continúan como enlaces, no como reproductores verificados.
+Estas referencias complementarias se ofrecen también como enlaces externos; consulta sus condiciones de acceso.
 
 ## Tu ejercicio
 
