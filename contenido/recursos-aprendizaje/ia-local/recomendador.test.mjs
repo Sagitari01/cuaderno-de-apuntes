@@ -27,3 +27,18 @@ const cases=[
 for(const [name,patch,check] of cases){assert.ok(check(recommend(models,{...p,...patch})),name);console.log("OK",name);}
 for(const [name,patch] of [["RAM contradictoria",{freeRam:17}],["VRAM contradictoria",{gpu:"dedicated",vram:4,freeVram:8}],["Apple con Windows",{gpu:"apple"}]]){assert.throws(()=>recommend(models,{...p,...patch}),undefined,name);console.log("OK",name);}
 console.log(cases.length+3+" comprobaciones superadas");
+
+const moreCases=[
+["RAG reserva RAM",{ram:16,task:"rag"},r=>r.rag?.ramReserve===2.5&&r.ramBudget===recommend(models,p).ramBudget-2.5],
+["RAG RAM limitada",{ram:6,task:"rag"},r=>!r.primary],
+["RAG disco limitado",{disk:2,task:"rag"},r=>!r.primary],
+["RAG no recomienda embedding como generador",{ram:32,task:"rag"},r=>r.primary&&r.candidates.every(x=>x.tasks.includes("chat")&&!x.tag.includes("embedding"))],
+["RAG Apple reserva memoria unificada",{ram:16,os:"mac",gpu:"apple",confirmed:true,task:"rag"},r=>r.unifiedBudget<=16*.65-2.5],
+["RAG GPU dedicada conserva RAM",{ram:6,gpu:"dedicated",vram:24,confirmed:true,task:"rag"},r=>!r.primary],
+["Phi Q8 restringido a 4K",{ram:64,ctx:8192},r=>!r.candidates.some(m=>m.tag==="phi4-mini:3.8b-q8_0")],
+["Coder pequeño disponible",{ram:8,task:"code",ctx:2048},r=>r.candidates.some(x=>x.tag==="qwen2.5-coder:0.5b")],
+["Variantes cuantizadas con presupuesto consistente",{ram:16,priority:"speed"},r=>r.candidates.every(x=>x.estimate<=x.budget)],
+["RAG almacenamiento conjunto",{task:"rag",disk:20},r=>r.candidates.every(x=>x.diskNeed>=x.downloadGB*1.2+1+r.rag.diskReserve-1e-9)]
+];
+for(const [name,patch,check] of moreCases){assert.ok(check(recommend(models,{...p,...patch})),name);console.log("OK",name);}
+console.log("Total acumulado: "+(cases.length+3+moreCases.length)+" comprobaciones");
