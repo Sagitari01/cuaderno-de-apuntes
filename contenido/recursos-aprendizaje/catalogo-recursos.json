@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "fecha": "2026-12-04",
-  "estado": "segunda colección pedagógica; ampliación gradual y verificación documental",
+  "estado": "28 recursos con rutas visuales y alternativas documentales; revisión visual y reproducción de videos pendientes",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -122,7 +122,10 @@
       "fuentes": [
         "https://www.youtube.com/watch?v=uKnO_Z2P3PQ",
         "https://www.youtube.com/watch?v=4Dko5W96WHg",
-        "https://www.youtube.com/watch?v=3GymExBkKjE"
+        "https://www.youtube.com/watch?v=3GymExBkKjE",
+        "https://academy.make.com/",
+        "https://docs.docker.com/learn/",
+        "https://git-scm.com/book/es/v2"
       ]
     },
     {
@@ -371,7 +374,10 @@
         "https://www.youtube.com/watch?v=-oAWWA_xHIs",
         "https://www.youtube.com/watch?v=ME8_MRgiYbg",
         "https://www.youtube.com/watch?v=6JBsoPOwPew",
-        "https://www.youtube.com/watch?v=OuJerKzV5T0"
+        "https://www.youtube.com/watch?v=OuJerKzV5T0",
+        "https://learn.n8n.io/",
+        "https://www.postgresql.org/docs/16/tutorial.html",
+        "https://www.crunchydata.com/developers/tutorials"
       ]
     },
     {
