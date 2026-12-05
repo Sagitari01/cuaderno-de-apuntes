@@ -33,5 +33,5 @@ export function recommend(models,p){
  const target=p.priority==="speed"?2:p.priority==="capacity"?Infinity:p.task==="agents"?8:4;
  const within=pool.filter(m=>m.b<=target);
  const primary=within.at(-1)||pool[0]||null;
- return {ramBudget,gpuBudget,unifiedBudget,primary,light:sorted.find(m=>m.tag!==primary?.tag)||null,larger:[...sorted].reverse().find(m=>m.b>(primary?.b??Infinity))||null,candidates:sorted,discarded,warnings:[...(p.confirmed?[]:["Aceleración no confirmada: no se presume soporte GPU."]),...(shared?["La memoria compartida no se suma a RAM."]:[]),...(p.docker?["Reserva adicional de 2 GiB para Docker/n8n es una hipótesis conservadora, no medición."]:[]),"Estimación orientativa con caché FP16; no mide velocidad ni certifica compatibilidad del motor."]};
+ return {ramBudget,gpuBudget,unifiedBudget,primary,light:sorted.find(m=>primary&&m.b<primary.b&&m.estimate<primary.estimate)||null,larger:[...sorted].reverse().find(m=>m.b>(primary?.b??Infinity))||null,candidates:sorted,discarded,warnings:[...(p.confirmed?[]:["Aceleración no confirmada: no se presume soporte GPU."]),...(shared?["La memoria compartida no se suma a RAM."]:[]),...(p.docker?["Reserva adicional de 2 GiB para Docker/n8n es una hipótesis conservadora, no medición."]:[]),"Estimación orientativa con caché FP16; no mide velocidad ni certifica compatibilidad del motor."]};
 }
