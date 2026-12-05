@@ -10,7 +10,7 @@
 - [Aprende SQL - Curso desde cero con MySQL, PostgreSQL, Backend y Docker](https://www.youtube.com/watch?v=6JBsoPOwPew) — Sergie Code; empieza por consultas simples y distingue los motores.
 - [Curso COMPLETO de SQL y BASES DE DATOS Desde Cero para PRINCIPIANTES](https://www.youtube.com/watch?v=OuJerKzV5T0) — fundamentos relacionales, MySQL y PostgreSQL.
 
-La existencia de los cuatro videos se contrastó con resultados indexados de YouTube el 4-12-2026. No se reprodujeron íntegramente ni se confirmó permiso de embed, duración o gratuidad de todos los servicios utilizados en sus prácticas. Se enlazan como candidatos de estudio; no se exige comprar cursos ni contratar herramientas.
+La videoteca funciona exclusivamente como un directorio de enlaces externos: abre cada título para acceder al video en YouTube. No se incluyen reproductores ni videos incrustados en el Cuaderno. La disponibilidad del contenido puede cambiar. Los enlaces se contrastaron con resultados indexados de YouTube el 4-12-2026; las herramientas utilizadas pueden tener requisitos propios.
 
 **Práctica:** identifica en un video el disparador y dos nodos; en otro, una consulta SELECT con WHERE.
 
@@ -22,7 +22,7 @@ La existencia de los cuatro videos se contrastó con resultados indexados de You
 | [Tutorial oficial de PostgreSQL 16](https://www.postgresql.org/docs/16/tutorial.html) | Lee consultas y uniones; utiliza la misma versión mayor que el laboratorio de biblioteca. |
 | [Postgres Playground](https://www.crunchydata.com/developers/tutorials) | Resuelve una consulta SELECT y luego un JOIN con los datos de ejemplo. |
 
-Son referencias documentales consultadas; algunas están en inglés. No se comprobó la reproducción de YouTube ni el acceso a cursos tras iniciar sesión.
+Son referencias documentales complementarias; algunas están en inglés y pueden requerir registro.
 
 ## Fuentes y alcance
 
