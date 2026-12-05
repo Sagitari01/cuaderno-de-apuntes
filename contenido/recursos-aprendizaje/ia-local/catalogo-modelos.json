@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "date": "2026-12-05",
-  "status": "MVP; tamaños/etiquetas contrastados en páginas oficiales de familias; atributos arquitectónicos, licencias y cuantizaciones de investigación fase 2 pendientes de auditoría individual. Las tareas son una selección pedagógica, no puntuaciones de calidad.",
+  "status": "MVP 0.2; 33 variantes de generación. 6 nuevas variantes con arquitectura contrastada contra config.json de su desarrollador; 4 variantes Qwen3 con tamaños oficiales y arquitectura heredada de la fase 2. La selección por tarea no es puntuación de calidad. Revisión individual de atributos de versiones previas pendiente.",
   "models": [
     {
       "tag": "qwen2.5:0.5b",
@@ -262,9 +262,10 @@
         "agents"
       ],
       "source": "https://ollama.com/library/qwen3:30b",
-      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
-      "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "MoE (pesos totales)"
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen3-30B-A3B/raw/main/config.json (arquitectura base; etiqueta Ollama puede usar revisión posterior)",
+      "sizeEvidence": "https://ollama.com/library/qwen3/tags",
+      "attention": "MoE (pesos totales)",
+      "activeB": 3
     },
     {
       "tag": "qwen3:32b",
@@ -456,6 +457,205 @@
       "source": "https://ollama.com/library/qwen2.5-coder:14b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
+      "attention": "GQA"
+    },
+    {
+      "tag": "qwen2.5-coder:0.5b",
+      "b": 0.5,
+      "downloadGB": 0.398,
+      "layers": 24,
+      "kvHeads": 2,
+      "headDim": 64,
+      "maxContext": 32768,
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "tasks": [
+        "code"
+      ],
+      "source": "https://ollama.com/library/qwen2.5-coder:0.5b",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen2.5-coder/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "qwen2.5-coder:7b",
+      "b": 7,
+      "downloadGB": 4.7,
+      "layers": 28,
+      "kvHeads": 4,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "tasks": [
+        "code"
+      ],
+      "source": "https://ollama.com/library/qwen2.5-coder:7b",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen2.5-coder/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "qwen2.5-coder:32b",
+      "b": 32,
+      "downloadGB": 20,
+      "layers": 64,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "Q4_K_M",
+      "license": "Apache-2.0",
+      "tasks": [
+        "code"
+      ],
+      "source": "https://ollama.com/library/qwen2.5-coder:32b",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen2.5-coder/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "phi4-mini:3.8b-q4_K_M",
+      "b": 3.8,
+      "downloadGB": 2.5,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 131072,
+      "quantization": "Q4_K_M",
+      "license": "MIT",
+      "tasks": [
+        "chat",
+        "automation",
+        "code",
+        "agents"
+      ],
+      "source": "https://ollama.com/library/phi4-mini:3.8b-q4_K_M",
+      "architectureEvidence": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/phi4-mini/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "phi4-mini:3.8b-q8_0",
+      "b": 3.8,
+      "downloadGB": 4.1,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 4096,
+      "quantization": "Q8_0",
+      "license": "MIT",
+      "tasks": [
+        "chat",
+        "automation",
+        "code",
+        "agents"
+      ],
+      "source": "https://ollama.com/library/phi4-mini:3.8b-q8_0",
+      "architectureEvidence": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/phi4-mini/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "phi4-mini:3.8b-fp16",
+      "b": 3.8,
+      "downloadGB": 7.7,
+      "layers": 32,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 4096,
+      "quantization": "FP16",
+      "license": "MIT",
+      "tasks": [
+        "chat",
+        "automation",
+        "code",
+        "agents"
+      ],
+      "source": "https://ollama.com/library/phi4-mini:3.8b-fp16",
+      "architectureEvidence": "https://huggingface.co/microsoft/Phi-4-mini-instruct/raw/main/config.json",
+      "sizeEvidence": "https://ollama.com/library/phi4-mini/tags",
+      "attention": "GQA",
+      "verifiedArchitecture": true
+    },
+    {
+      "tag": "qwen3:0.6b-q8_0",
+      "b": 0.6,
+      "downloadGB": 0.832,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "Q8_0",
+      "license": "Apache-2.0",
+      "tasks": [
+        "chat",
+        "automation"
+      ],
+      "source": "https://ollama.com/library/qwen3:0.6b-q8_0",
+      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen3/tags",
+      "attention": "GQA"
+    },
+    {
+      "tag": "qwen3:0.6b-fp16",
+      "b": 0.6,
+      "downloadGB": 1.5,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "FP16",
+      "license": "Apache-2.0",
+      "tasks": [
+        "chat",
+        "automation"
+      ],
+      "source": "https://ollama.com/library/qwen3:0.6b-fp16",
+      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen3/tags",
+      "attention": "GQA"
+    },
+    {
+      "tag": "qwen3:1.7b-q8_0",
+      "b": 1.7,
+      "downloadGB": 2.2,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "Q8_0",
+      "license": "Apache-2.0",
+      "tasks": [
+        "chat",
+        "automation"
+      ],
+      "source": "https://ollama.com/library/qwen3:1.7b-q8_0",
+      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen3/tags",
+      "attention": "GQA"
+    },
+    {
+      "tag": "qwen3:1.7b-fp16",
+      "b": 1.7,
+      "downloadGB": 4.1,
+      "layers": 28,
+      "kvHeads": 8,
+      "headDim": 128,
+      "maxContext": 32768,
+      "quantization": "FP16",
+      "license": "Apache-2.0",
+      "tasks": [
+        "chat",
+        "automation"
+      ],
+      "source": "https://ollama.com/library/qwen3:1.7b-fp16",
+      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "sizeEvidence": "https://ollama.com/library/qwen3/tags",
       "attention": "GQA"
     }
   ],
