@@ -25,6 +25,15 @@ No necesitas saber programar. Empieza por entender qué desencadena un flujo, qu
 
 
 
+
+## El mapa de las tres rutas
+
+![Mapa de aprendizaje con tres etapas: principiante, intermedio y avanzado](contenido/recursos-aprendizaje/imagenes/mapa-rutas.svg)
+
+[Ampliar mapa](contenido/recursos-aprendizaje/imagenes/mapa-rutas.svg)
+
+Cuando puedas explicar una entrada, una condición y una salida, pasa a la [ruta intermedia](#/recursos/ruta-intermedia). Si ya sabes validar y diagnosticar, continúa con la [ruta avanzada](#/recursos/ruta-avanzada).
+
 ## Tu primer desafío
 
 Imagina una biblioteca. Escribe tres datos de un préstamo: título, lector ficticio y estado. Decide qué debe ocurrir si el título falta. No conectes todavía una base ni envíes correos: primero diseña y comprueba las reglas.
