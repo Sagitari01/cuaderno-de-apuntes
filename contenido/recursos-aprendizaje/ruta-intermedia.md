@@ -15,6 +15,21 @@ Debes reconocer entradas, nodos, filtros y resultados. Tiempo orientativo de pr�
 
 **Proyecto sugerido:** clasificar solicitudes ficticias de una biblioteca y producir un registro validado. Puedes simular respuestas de IA sin consumir una API. Si usas Groq o Make, revisa cuotas y evita datos reales.
 
+
+## Antes de avanzar: una prueba con datos ficticios
+
+| Entrada | Resultado esperado | Qué observar |
+|---|---|---|
+| Solicitud con título | Validar y continuar | El título no se pierde. |
+| Solicitud sin título | Pedir aclaración | No consultar ni inventar datos. |
+| Evento repetido | No duplicar el registro | Identificador único y regla de repetición. |
+
+No necesitas ejecutar una API para diseñar estos casos. Guarda la entrada y el resultado esperado, compara con la salida cuando practiques y anota una discrepancia.
+
+[Volver a principiante](#/recursos/empieza-por-aqui) · [Continuar a avanzado](#/recursos/ruta-avanzada)
+
+![Mapa de las tres etapas de aprendizaje](contenido/recursos-aprendizaje/imagenes/mapa-rutas.svg)
+
 ## Fuentes y alcance
 
 
