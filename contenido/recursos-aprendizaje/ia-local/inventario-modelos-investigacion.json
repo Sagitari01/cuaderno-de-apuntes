@@ -1,0 +1,3781 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "status": "Inventario de investigación, NO es catálogo apto para recomendar. Cada registro requiere comprobar etiqueta, tamaño, licencia, arquitectura y capacidades. No alimentar el motor automáticamente.",
+  "models": [
+    {
+      "name": "All-MiniLM 22M",
+      "tag": "all-minilm:22m",
+      "sourceIdentifier": "ollama.com/library/all-minilm",
+      "downloadGB": 0.046,
+      "quantization": "default",
+      "architecture": "BERT MiniLM (384d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "All-MiniLM 33M",
+      "tag": "all-minilm:33m",
+      "sourceIdentifier": "ollama.com/library/all-minilm",
+      "downloadGB": 0.067,
+      "quantization": "default",
+      "architecture": "BERT MiniLM (384d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "IBM Granite Embedding 30M",
+      "tag": "granite-embedding:30m",
+      "sourceIdentifier": "ollama.com/library/granite-embedding",
+      "downloadGB": 0.063,
+      "quantization": "default",
+      "architecture": "Biencoder denso",
+      "capabilities": [
+        "embedding",
+        "solo_ingles"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "IBM Granite Embedding 278M Multilingüe",
+      "tag": "granite-embedding:278m",
+      "sourceIdentifier": "ollama.com/library/granite-embedding",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Biencoder denso",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Nomic Embed Text v1.5 (137M FP16)",
+      "tag": "nomic-embed-text:137m-v1.5-fp16",
+      "sourceIdentifier": "ollama.com/library/nomic-embed-text",
+      "downloadGB": 0.274,
+      "quantization": "FP16",
+      "architecture": "Nomic BERT (768d Matryoshka)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://devtoolboxapp.com/compare/local-models/embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Nomic Embed Text v1.5 (etiqueta v1.5)",
+      "tag": "nomic-embed-text:v1.5",
+      "sourceIdentifier": "ollama.com/library/nomic-embed-text",
+      "downloadGB": 0.274,
+      "quantization": "default",
+      "architecture": "Nomic BERT (768d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Nomic Embed Text 137M",
+      "tag": "nomic-embed-text:137m",
+      "sourceIdentifier": "ollama.com/library/nomic-embed-text",
+      "downloadGB": 0.274,
+      "quantization": "default",
+      "architecture": "Nomic BERT (768d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Nomic Embed Text v2 MoE",
+      "tag": "nomic-embed-text-v2-moe",
+      "sourceIdentifier": "ollama.com/library/nomic-embed-text-v2-moe",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "MoE embedding (768d Matryoshka)",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "MXBAI Embed Large 335M",
+      "tag": "mxbai-embed-large:335m",
+      "sourceIdentifier": "ollama.com/library/mxbai-embed-large",
+      "downloadGB": 0.67,
+      "quantization": "default",
+      "architecture": "BERT-large (1024d Matryoshka)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "MXBAI Embed Large v1",
+      "tag": "mxbai-embed-large:v1",
+      "sourceIdentifier": "ollama.com/library/mxbai-embed-large",
+      "downloadGB": 0.67,
+      "quantization": "default",
+      "architecture": "BERT-large (1024d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://devtoolboxapp.com/compare/local-models/embedding"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "BGE Large 335M",
+      "tag": "bge-large:335m",
+      "sourceIdentifier": "ollama.com/library/bge-large",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "BAAI embedding",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "BGE-M3 567M",
+      "tag": "bge-m3:567m",
+      "sourceIdentifier": "ollama.com/library/bge-m3",
+      "downloadGB": 1.2,
+      "quantization": "default",
+      "architecture": "BAAI multi-vector / denso / disperso (1024d)",
+      "capabilities": [
+        "embedding",
+        "multilingue",
+        "busqueda_hibrida"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://localaimaster.com/blog/best-ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 22M",
+      "tag": "snowflake-arctic-embed:22m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Arctic Embed v1",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 33M",
+      "tag": "snowflake-arctic-embed:33m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Arctic Embed v1",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 110M",
+      "tag": "snowflake-arctic-embed:110m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Arctic Embed v1",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 137M",
+      "tag": "snowflake-arctic-embed:137m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Arctic Embed v1",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 335M",
+      "tag": "snowflake-arctic-embed:335m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Arctic Embed v1",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Snowflake Arctic Embed 2 (568M)",
+      "tag": "snowflake-arctic-embed2:568m",
+      "sourceIdentifier": "ollama.com/library/snowflake-arctic-embed2",
+      "downloadGB": 1.2,
+      "quantization": "default",
+      "architecture": "Arctic Embed 2 (Matryoshka a 256d)",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://localaimaster.com/blog/best-ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Paraphrase Multilingual 278M",
+      "tag": "paraphrase-multilingual:278m",
+      "sourceIdentifier": "ollama.com/library/paraphrase-multilingual",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Sentence-Transformers",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "EmbeddingGemma 300M",
+      "tag": "embeddinggemma:300m",
+      "sourceIdentifier": "ollama.com/library/embeddinggemma",
+      "downloadGB": 0.622,
+      "quantization": "default",
+      "architecture": "Gemma embedding (768d)",
+      "capabilities": [
+        "embedding"
+      ],
+      "sources": [
+        "https://localaimaster.com/blog/best-ollama-embedding-models",
+        "https://tecadmin.net/models/embedding-models/?amp"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "EmbeddingGemma 2 270M",
+      "tag": "embeddinggemma-2:270m",
+      "sourceIdentifier": "ollama.com/library/embeddinggemma-2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 4 multimodal embedding",
+      "capabilities": [
+        "embedding",
+        "vision",
+        "audio"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "EmbeddingGemma 2 440M",
+      "tag": "embeddinggemma-2:440m",
+      "sourceIdentifier": "ollama.com/library/embeddinggemma-2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 4 multimodal embedding",
+      "capabilities": [
+        "embedding",
+        "vision",
+        "audio"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "EmbeddingGemma 2 570M",
+      "tag": "embeddinggemma-2:570m",
+      "sourceIdentifier": "ollama.com/library/embeddinggemma-2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 4 multimodal embedding",
+      "capabilities": [
+        "embedding",
+        "vision",
+        "audio"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "EmbeddingGemma 2 740M",
+      "tag": "embeddinggemma-2:740m",
+      "sourceIdentifier": "ollama.com/library/embeddinggemma-2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 4 multimodal embedding",
+      "capabilities": [
+        "embedding",
+        "vision",
+        "audio"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 Embedding 0.6B",
+      "tag": "qwen3-embedding:0.6b",
+      "sourceIdentifier": "ollama.com/library/qwen3-embedding",
+      "downloadGB": 0.639,
+      "quantization": "default",
+      "architecture": "Qwen3 embedding (32-1024d)",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://localaimaster.com/blog/best-ollama-embedding-models"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 Embedding 4B",
+      "tag": "qwen3-embedding:4b",
+      "sourceIdentifier": "ollama.com/library/qwen3-embedding",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3 embedding",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models",
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 Embedding 8B",
+      "tag": "qwen3-embedding:8b",
+      "sourceIdentifier": "ollama.com/library/qwen3-embedding",
+      "downloadGB": 4.7,
+      "quantization": "default (4.7 GB; existe variante FP16 de 15 GB)",
+      "architecture": "Qwen3 embedding (4096d)",
+      "capabilities": [
+        "embedding",
+        "multilingue"
+      ],
+      "sources": [
+        "https://www.morphllm.com/ollama-embedding-models"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "SmolLM2 135M",
+      "tag": "smollm2:135m",
+      "sourceIdentifier": "ollama.com/library/smollm2",
+      "downloadGB": 0.271,
+      "quantization": "default",
+      "architecture": "SmolLM2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://ollama.com/library/smollm2"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 270M",
+      "tag": "gemma3:270m",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 3 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3",
+        "https://developers.googleblog.com/introducing-gemma3/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "SmolLM2 360M",
+      "tag": "smollm2:360m",
+      "sourceIdentifier": "ollama.com/library/smollm2",
+      "downloadGB": 0.726,
+      "quantization": "default",
+      "architecture": "SmolLM2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://ollama.com/library/smollm2"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 0.5B Instruct",
+      "tag": "qwen2.5:0.5b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 0.398,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://qwen.ai/blog?id=qwen2.5-llm"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 0.6B (Q4_K_M)",
+      "tag": "qwen3:0.6b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 0.523,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3",
+        "https://shop.zimaspace.com/pages/qwen3-0-6b-hardware-requirements",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (default)",
+      "tag": "qwen3.5:0.8b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": "1.2-1.3",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (MLX NVFP4)",
+      "tag": "qwen3.5:0.8b-nvfp4",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (MLX)",
+      "tag": "qwen3.5:0.8b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1.2,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (MLX MXFP8)",
+      "tag": "qwen3.5:0.8b-mxfp8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1.2,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (MLX BF16)",
+      "tag": "qwen3.5:0.8b-mlx-bf16",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1.7,
+      "quantization": "BF16 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 0.8B (BF16)",
+      "tag": "qwen3.5:0.8b-bf16",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1.8,
+      "quantization": "BF16",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 1B Instruct (Q4_K_M)",
+      "tag": "gemma3:1b",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": 0.806,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 3 denso",
+      "capabilities": [
+        "texto",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3/tags",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 1B Instruct QAT",
+      "tag": "gemma3:1b-it-qat",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "QAT (4-bit)",
+      "architecture": "Gemma 3 denso",
+      "capabilities": [
+        "texto",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 1B Instruct (Q8_0)",
+      "tag": "gemma3:1b-it-q8_0",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "Q8_0",
+      "architecture": "Gemma 3 denso",
+      "capabilities": [
+        "texto",
+        "multilingue"
+      ],
+      "sources": [
+        "https://modelfit.io/models/gemma/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.2 1B Instruct (Q8_0 por defecto)",
+      "tag": "llama3.2:1b",
+      "sourceIdentifier": "ollama.com/library/llama3.2",
+      "downloadGB": 1.3,
+      "quantization": "Q8_0",
+      "architecture": "Llama 3.2 denso (vocab 128K)",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://nandanpriyadarshi.medium.com/ollama-small-model-shootout-on-cpu-1b-vs-1-7b-vs-3b-speed-and-answer-quality-bd45486a6b3e",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 1.5B Instruct",
+      "tag": "qwen2.5:1.5b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 0.986,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "multilingue",
+        "espanol_destacado"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://arxiv.org/html/2507.00999v1"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 Coder 1.5B",
+      "tag": "qwen2.5-coder:1.5b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5-coder",
+      "downloadGB": 0.986,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "codigo"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 Distill Qwen 1.5B",
+      "tag": "deepseek-r1:1.5b",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 1.1,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "SmolLM2 1.7B Instruct",
+      "tag": "smollm2:1.7b",
+      "sourceIdentifier": "ollama.com/library/smollm2",
+      "downloadGB": 1.8,
+      "quantization": "default",
+      "architecture": "SmolLM2 denso (vocab 49K)",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://ollama.com/library/smollm2",
+        "https://github.com/quantumaikr/quant.cpp/issues/68"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 1.7B (Q4_K_M)",
+      "tag": "qwen3:1.7b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 1.4,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3",
+        "https://nandanpriyadarshi.medium.com/ollama-small-model-shootout-on-cpu-1b-vs-1-7b-vs-3b-speed-and-answer-quality-bd45486a6b3e"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Liquid LFM3 1.7B",
+      "tag": "lfm3:1.7b",
+      "sourceIdentifier": "ollama.com/library/lfm3",
+      "downloadGB": "1.1-1.7",
+      "quantization": "default (4-bit ~1 GB)",
+      "architecture": "Liquid Foundation Model 3",
+      "capabilities": [
+        "texto",
+        "seguimiento_instrucciones"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/",
+        "https://llm-stats.com/benchmarks"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "IBM Granite 3.2 2B",
+      "tag": "granite3.2:2b",
+      "sourceIdentifier": "ollama.com/library/granite3.2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Granite 3.2",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://community.ibm.com/community/user/discussion/granite-40-h-350m-raspberry-pi-5-8gb-ram-preliminary-benchmark"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Qwen3-VL 2B",
+      "tag": "qwen3-vl:2b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3-VL multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (default)",
+      "tag": "qwen3.5:2b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": "2.7-3.1",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (Q4_K_M)",
+      "tag": "qwen3.5:2b-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 1.9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MTP Q4_K_M)",
+      "tag": "qwen3.5:2b-mtp-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 2.6,
+      "quantization": "Q4_K_M + MTP",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MTP Q8_0)",
+      "tag": "qwen3.5:2b-mtp-q8_0",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": null,
+      "quantization": "Q8_0 + MTP",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MLX NVFP4)",
+      "tag": "qwen3.5:2b-nvfp4",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 2.5,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MLX)",
+      "tag": "qwen3.5:2b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 3.1,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MLX MXFP8)",
+      "tag": "qwen3.5:2b-mxfp8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 3.1,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (MLX BF16)",
+      "tag": "qwen3.5:2b-mlx-bf16",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 4.4,
+      "quantization": "BF16 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 2B (BF16)",
+      "tag": "qwen3.5:2b-bf16",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 4.6,
+      "quantization": "BF16",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 4 E2B",
+      "tag": "gemma4:e2b",
+      "sourceIdentifier": "ollama.com/library/gemma4",
+      "downloadGB": 4.6,
+      "quantization": "default",
+      "architecture": "Gemma 4 PLE (Per-Layer Embeddings)",
+      "capabilities": [
+        "texto",
+        "vision",
+        "audio",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/",
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5 3B Instruct",
+      "tag": "qwen2.5:3b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 1.9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://qwen.ai/blog?id=qwen2.5-llm"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 Coder 3B",
+      "tag": "qwen2.5-coder:3b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5-coder",
+      "downloadGB": 1.9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "codigo"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Llama 3.2 3B Instruct",
+      "tag": "llama3.2:3b",
+      "sourceIdentifier": "ollama.com/library/llama3.2",
+      "downloadGB": 2,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://nandanpriyadarshi.medium.com/ollama-small-model-shootout-on-cpu-1b-vs-1-7b-vs-3b-speed-and-answer-quality-bd45486a6b3e",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Cogito 3B",
+      "tag": "cogito:3b",
+      "sourceIdentifier": "ollama.com/library/cogito",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Cogito",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://willitllm.com/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Phi-4 Mini 3.8B",
+      "tag": "phi4-mini:3.8b",
+      "sourceIdentifier": "ollama.com/library/phi4-mini",
+      "downloadGB": 2.5,
+      "quantization": "default",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "razonamiento"
+      ],
+      "sources": [
+        "https://ollama.com/library/phi4-mini/tags",
+        "https://www.actian.com/blog/developer/phi-4-mini-vs-gemma-4-vs-qwen3-best-llm-for-raspberry-pi-5/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Phi-4 Mini Reasoning 3.8B",
+      "tag": "phi4-mini-reasoning:3.8b",
+      "sourceIdentifier": "ollama.com/library/phi4-mini-reasoning",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "thinking"
+      ],
+      "sources": [
+        "https://rentgpupower.com/open-models",
+        "https://willitllm.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3 4B",
+      "tag": "qwen3:4b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 2.5,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3-VL 4B",
+      "tag": "qwen3-vl:4b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3-VL multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 4B (default)",
+      "tag": "qwen3.5:4b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": "3.3-4.0",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.5 híbrida DeltaNet (vocab 248K)",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags",
+        "https://github.com/quantumaikr/quant.cpp/issues/68"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 4B (MLX)",
+      "tag": "qwen3.5:4b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 4,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 4B (MLX NVFP4)",
+      "tag": "qwen3.5:4b-nvfp4",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 4,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 4B Instruct (Q4_K_M)",
+      "tag": "gemma3:4b",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": 3.4,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 3 multimodal (vocab 262K)",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3/tags",
+        "https://huggingface.co/unsloth/gemma-3-4b-it/blob/bf46152c47f5dd20b896357cb51abc4c03b8ee8c/config.json"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 4B Instruct QAT",
+      "tag": "gemma3:4b-it-qat",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "QAT (4-bit)",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 4B Instruct (Q8_0)",
+      "tag": "gemma3:4b-it-q8_0",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "Q8_0",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://modelfit.io/models/gemma/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 4 E4B",
+      "tag": "gemma4:e4b",
+      "sourceIdentifier": "ollama.com/library/gemma4",
+      "downloadGB": "4.0-6.6",
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 4 PLE",
+      "capabilities": [
+        "texto",
+        "vision",
+        "audio",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/models/gemma/",
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/",
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5 7B Instruct",
+      "tag": "qwen2.5:7b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 4.7,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://qwen.ai/blog?id=qwen2.5-llm"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 Coder 7B",
+      "tag": "qwen2.5-coder:7b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5-coder",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "codigo"
+      ],
+      "sources": [
+        "https://forums.developer.nvidia.com/t/profiling-an-ollama-wall-time-outlier-and-comparing-rtx-3060-ti-4060-ti-fairly/390323"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "DeepSeek-R1 7B (etiqueta general)",
+      "tag": "deepseek-r1:7b",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 4.7,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 Distill Qwen 7B (Q4_K_M explícito)",
+      "tag": "deepseek-r1:7b-qwen-distill-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 4.6,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://publicaihub.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.1 8B Instruct",
+      "tag": "llama3.1:8b",
+      "sourceIdentifier": "ollama.com/library/llama3.1",
+      "downloadGB": 4.9,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.1 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/llama3.1"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 8B (etiqueta general)",
+      "tag": "deepseek-r1:8b",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 5.2,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.1 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 Distill Llama 8B (Q4_K_M explícito)",
+      "tag": "deepseek-r1:8b-llama-distill-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 4.9,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.1 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://publicaihub.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3 8B",
+      "tag": "qwen3:8b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 5.2,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3-VL 8B",
+      "tag": "qwen3-vl:8b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": 6.2,
+      "quantization": "default",
+      "architecture": "Qwen3-VL multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (default)",
+      "tag": "qwen3.5:9b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": "6.6-7.6",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (Q4_K_M)",
+      "tag": "qwen3.5:9b-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 6.6,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (MTP Q4_K_M)",
+      "tag": "qwen3.5:9b-mtp-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 9,
+      "quantization": "Q4_K_M + MTP",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (MLX NVFP4)",
+      "tag": "qwen3.5:9b-nvfp4",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 7.2,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (MLX)",
+      "tag": "qwen3.5:9b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 8.9,
+      "quantization": "MLX default",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 9B (MLX BF16)",
+      "tag": "qwen3.5:9b-mlx-bf16",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 19,
+      "quantization": "BF16 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 12B Instruct (Q4_K_M)",
+      "tag": "gemma3:12b",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": 8.2,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 12B Instruct QAT",
+      "tag": "gemma3:12b-it-qat",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": null,
+      "quantization": "QAT (4-bit)",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3",
+        "https://github.com/ollama/ollama/issues/11949"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 4 12B",
+      "tag": "gemma4:12b",
+      "sourceIdentifier": "ollama.com/library/gemma4",
+      "downloadGB": "7.7-8.0",
+      "quantization": "multi-build",
+      "architecture": "Gemma 4",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/",
+        "https://willitllm.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "StableLM 2 12B",
+      "tag": "stablelm2:12b",
+      "sourceIdentifier": "ollama.com/library/stablelm2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "StableLM 2",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://willitllm.com/",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx3060ti"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "TranslateGemma 12B",
+      "tag": "translategemma:12b",
+      "sourceIdentifier": "ollama.com/library/translategemma",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma traducción (ene 2026)",
+      "capabilities": [
+        "texto",
+        "traduccion"
+      ],
+      "sources": [
+        "https://gemma.ai/models/releases/",
+        "https://willitllm.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5 14B Instruct",
+      "tag": "qwen2.5:14b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://apxml.com/models/qwen2-5-14b"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 14B (etiqueta general)",
+      "tag": "deepseek-r1:14b",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.evmlord.dev/resources/ai/catalog.txt",
+        "https://gpuos.si/models"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "DeepSeek-R1 Distill Qwen 14B (Q4_K_M explícito)",
+      "tag": "deepseek-r1:14b-qwen-distill-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": 9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://publicaihub.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Phi-4 14B",
+      "tag": "phi4:14b",
+      "sourceIdentifier": "ollama.com/library/phi4",
+      "downloadGB": 9.1,
+      "quantization": "Q4_K_M",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "razonamiento"
+      ],
+      "sources": [
+        "https://ollama.com/library/phi4",
+        "https://www.developersdigest.tech/local-models/phi-4"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 14B",
+      "tag": "qwen3:14b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 9.3,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "GPT-OSS 20B (MXFP4 MoE)",
+      "tag": "gpt-oss:20b",
+      "sourceIdentifier": "ollama.com/library/gpt-oss",
+      "downloadGB": 12.1,
+      "quantization": "MXFP4",
+      "architecture": "MoE MXFP4 (11.27 GiB en llama-bench)",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/blob/master/benches/mac-m2-ultra/mac-m2-ultra.md",
+        "https://bishalkshah.com.np/blog/ollama-vs-lm-studio"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 4 26B-A4B (MoE)",
+      "tag": "gemma4:26b",
+      "sourceIdentifier": "ollama.com/library/gemma4",
+      "downloadGB": "16.0-19.0",
+      "quantization": "multi-build",
+      "architecture": "Gemma 4 MoE",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/",
+        "https://artificialanalysis.ai/models/comparisons/gemma-4-12b-vs-qwen3-5-9b"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 3 27B Instruct (Q4_K_M)",
+      "tag": "gemma3:27b",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": 17,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3",
+        "https://www.evmlord.dev/resources/ai/catalog.txt"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 27B Instruct QAT",
+      "tag": "gemma3:27b-it-qat",
+      "sourceIdentifier": "ollama.com/library/gemma3",
+      "downloadGB": 14,
+      "quantization": "QAT (4-bit)",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/gemma3",
+        "https://docs.clore.ai/guides/guides_v2-es/modelos-de-lenguaje/gemma3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B (default)",
+      "tag": "qwen3.5:27b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": "17.0-20.0",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B (INT4)",
+      "tag": "qwen3.5:27b-int4",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 16,
+      "quantization": "INT4",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B (INT8)",
+      "tag": "qwen3.5:27b-int8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 30,
+      "quantization": "INT8",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B (MLX)",
+      "tag": "qwen3.5:27b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 20,
+      "quantization": "MLX default",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B (MLX MXFP8)",
+      "tag": "qwen3.5:27b-mxfp8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 30,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 27B Coding (MLX MXFP8)",
+      "tag": "qwen3.5:27b-coding-mxfp8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 30,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 híbrida DeltaNet",
+      "capabilities": [
+        "codigo",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.8 27B (Q4_K_M)",
+      "tag": "qwen3.8:27b",
+      "sourceIdentifier": "ollama.com/library/qwen3.8",
+      "downloadGB": 18,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3.8 híbrida",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.8/tags",
+        "https://github.com/dogkeeper886/ollama37/issues/479"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.8 27B (Q8_0)",
+      "tag": "qwen3.8:27b-q8_0",
+      "sourceIdentifier": "ollama.com/library/qwen3.8",
+      "downloadGB": 30,
+      "quantization": "Q8_0",
+      "architecture": "Qwen3.8 híbrida",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.8 27B (MLX)",
+      "tag": "qwen3.8:27b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.8",
+      "downloadGB": null,
+      "quantization": "MLX",
+      "architecture": "Qwen3.8 híbrida",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://github.com/dogkeeper886/ollama37/issues/479"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 30B (etiqueta general)",
+      "tag": "qwen3:30b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 19,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 MoE",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 30B-A3B (etiqueta explícita MoE)",
+      "tag": "qwen3:30b-a3b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 19,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 MoE",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://insiderllm.com/guides/qwen3-complete-guide/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3-VL 30B",
+      "tag": "qwen3-vl:30b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3-VL MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags",
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 4 31B",
+      "tag": "gemma4:31b",
+      "sourceIdentifier": "ollama.com/library/gemma4",
+      "downloadGB": "19.0-20.0",
+      "quantization": "Q4_K_M (20 GB) / MLX NVFP4 (19 GB); existe Q8_0 34 GB",
+      "architecture": "Gemma 4 denso",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 32B Instruct",
+      "tag": "qwen2.5:32b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 20,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://qwen.ai/blog?id=qwen2.5-llm"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 32B",
+      "tag": "qwen3:32b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 20,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3-VL 32B",
+      "tag": "qwen3-vl:32b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3-VL multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 35B-A3B",
+      "tag": "qwen3.5:35b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 22,
+      "quantization": "default",
+      "architecture": "Qwen3.5 MoE híbrido",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5",
+        "https://www.gptunnel.ru/en/blog/local-ai-on-pc"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 35B-A3B (MLX)",
+      "tag": "qwen3.5:35b-mlx",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 22,
+      "quantization": "MLX",
+      "architecture": "Qwen3.5 MoE híbrido",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 35B-A3B Coding (MLX MXFP8)",
+      "tag": "qwen3.5:35b-a3b-coding-mxfp8",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 37,
+      "quantization": "MXFP8 (MLX)",
+      "architecture": "Qwen3.5 MoE híbrido",
+      "capabilities": [
+        "codigo",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B",
+      "tag": "qwen3.6:35b",
+      "sourceIdentifier": "ollama.com/library/qwen3.6",
+      "downloadGB": "23.0-24.0",
+      "quantization": "multi-build",
+      "architecture": "Qwen3.6 MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "video",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B Vision (IQ3_S comunitaria 16 GB VRAM)",
+      "tag": "byczech/qwen3.6-mmproj-16G-UD-IQ3_S:35b",
+      "sourceIdentifier": "ollama.com/byczech/qwen3.6-mmproj-16G-UD-IQ3_S",
+      "downloadGB": null,
+      "quantization": "UD-IQ3_S",
+      "architecture": "Qwen3.6 MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/byczech/qwen3.6-mmproj-16G-UD-IQ3_S"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Ripple Preview 65B",
+      "tag": "ripple-preview:65b",
+      "sourceIdentifier": "ollama.com/library/ripple-preview",
+      "downloadGB": "39.0-46.0",
+      "quantization": "Q4_K_M (39 GB) / NVFP4 MLX (46 GB)",
+      "architecture": "Ripple (preview)",
+      "capabilities": [
+        "texto",
+        "contexto_largo"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.1 70B Instruct",
+      "tag": "llama3.1:70b",
+      "sourceIdentifier": "ollama.com/library/llama3.1",
+      "downloadGB": 43,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.1 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/llama3.1"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 72B Instruct",
+      "tag": "qwen2.5:72b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5",
+      "downloadGB": 47,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "multilingue"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen2.5",
+        "https://qwen.ai/blog?id=qwen2.5-llm"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.5 122B",
+      "tag": "qwen3.5:122b",
+      "sourceIdentifier": "ollama.com/library/qwen3.5",
+      "downloadGB": 81,
+      "quantization": "default",
+      "architecture": "Qwen3.5 MoE híbrido",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3.5"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3 235B (MoE)",
+      "tag": "qwen3:235b",
+      "sourceIdentifier": "ollama.com/library/qwen3",
+      "downloadGB": 142,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3 MoE",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3-VL 235B",
+      "tag": "qwen3-vl:235b",
+      "sourceIdentifier": "ollama.com/library/qwen3-vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen3-VL MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://ollama.com/library/qwen3-vl/tags"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Llama 3.1 405B Instruct",
+      "tag": "llama3.1:405b",
+      "sourceIdentifier": "ollama.com/library/llama3.1",
+      "downloadGB": 243,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.1 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://ollama.com/library/llama3.1"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "BSC Salamandra 2B (Español / Europeo)",
+      "tag": null,
+      "sourceIdentifier": "BSC-LT/salamandra-2b",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Denso multilingüe",
+      "capabilities": [
+        "texto",
+        "espanol_especializado"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2507.00999v1"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "BSC Salamandra 7B Instruct (Español / 35 idiomas UE)",
+      "tag": null,
+      "sourceIdentifier": "BSC-LT/salamandra-7b-instruct",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Denso multilingüe",
+      "capabilities": [
+        "texto",
+        "espanol_especializado"
+      ],
+      "sources": [
+        "https://tangoia.com/benchmarks",
+        "https://openreview.net/pdf?id=TGn9HrKvUu"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Cohere Aya Expanse 8B (Español QA / Multilingüe)",
+      "tag": null,
+      "sourceIdentifier": "CohereForAI/aya-expanse-8b",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Denso multilingüe",
+      "capabilities": [
+        "texto",
+        "espanol_destacado",
+        "multilingue"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2507.00999v1",
+        "https://tangoia.com/benchmarks"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Cohere Aya Expanse 32B",
+      "tag": null,
+      "sourceIdentifier": "CohereForAI/aya-expanse-32b",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Denso multilingüe",
+      "capabilities": [
+        "texto",
+        "multilingue",
+        "espanol_destacado"
+      ],
+      "sources": [
+        "https://quelleia.com/classement/",
+        "https://lifearchitect.ai/models-table/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "EuroLLM 9B (Español / Catalán)",
+      "tag": null,
+      "sourceIdentifier": "EuroLLM-9B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Denso europeo",
+      "capabilities": [
+        "texto",
+        "espanol_multilingue_ue"
+      ],
+      "sources": [
+        "https://www.themoonlight.io/zh/review/la-leaderboard-a-large-language-model-leaderboard-for-spanish-varieties-and-languages-of-spain-and-latin-america"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Mistral NeMo 12B",
+      "tag": null,
+      "sourceIdentifier": "ollama.com/library/mistral-nemo (verificar tag cuantización)",
+      "downloadGB": null,
+      "quantization": "Verificar tag",
+      "architecture": "Mistral denso (colab. NVIDIA)",
+      "capabilities": [
+        "texto",
+        "codigo"
+      ],
+      "sources": [
+        "https://ollama.com/library/mistral-nemo"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Mistral Small 24B (Q4_K_M)",
+      "tag": null,
+      "sourceIdentifier": "Mistral Small 24B Q4_K_M",
+      "downloadGB": 14,
+      "quantization": "Q4_K_M",
+      "architecture": "Mistral denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Ministral 3 3B (Multimodal + Tools)",
+      "tag": null,
+      "sourceIdentifier": "Mistral Ministral 3 3B",
+      "downloadGB": null,
+      "quantization": "FP8 (cabe en 8 GB VRAM según Mistral)",
+      "architecture": "Ministral 3 + encoder visual 0.4B",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Ministral 3 8B (Multimodal + Tools)",
+      "tag": null,
+      "sourceIdentifier": "Mistral Ministral 3 8B",
+      "downloadGB": null,
+      "quantization": "FP8 (cabe en 12 GB VRAM según Mistral)",
+      "architecture": "Ministral 3 + encoder visual 0.4B",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "json"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Ministral 3 14B Instruct 2512 (Multimodal + Tools)",
+      "tag": null,
+      "sourceIdentifier": "Mistral Ministral 3 14B",
+      "downloadGB": null,
+      "quantization": "FP8 (cabe en 24 GB VRAM según Mistral)",
+      "architecture": "Ministral 3 + encoder visual 0.4B",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "json",
+        "matematicas"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/",
+        "https://llm-stats.com/benchmarks"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "IBM Granite 4.2 3B",
+      "tag": null,
+      "sourceIdentifier": "IBM Granite 4.2 3B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Granite 4.2 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "IBM Granite 4.2 8B",
+      "tag": null,
+      "sourceIdentifier": "IBM Granite 4.2 8B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Granite 4.2 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "agentes"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Liquid LFM2.5 8B-A1B MoE",
+      "tag": null,
+      "sourceIdentifier": "Liquid AI LFM2.5-8B-A1B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "LFM2.5 MoE híbrido",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/",
+        "https://ollama.com/library"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.3 70B (Q4_K_M)",
+      "tag": null,
+      "sourceIdentifier": "ollama.com/library/llama3.3 (verificar tag exacto)",
+      "downloadGB": 42.5,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.3 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-h100"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B (Unsloth UD-Q4_K_M GGUF)",
+      "tag": null,
+      "sourceIdentifier": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "downloadGB": 22.1,
+      "quantization": "UD-Q4_K_M",
+      "architecture": "Qwen3.6 MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "video",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B (MLX 4-bit)",
+      "tag": null,
+      "sourceIdentifier": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "downloadGB": 20.4,
+      "quantization": "4-bit MLX",
+      "architecture": "Qwen3.6 MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "video",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Phi-4 14B (MLX 4-bit)",
+      "tag": null,
+      "sourceIdentifier": "mlx-community/phi-4-4bit",
+      "downloadGB": 8.2,
+      "quantization": "4-bit MLX",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "razonamiento"
+      ],
+      "sources": [
+        "https://www.developersdigest.tech/local-models/phi-4"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "NVIDIA Nemotron 3.5 Lightning 30B-A3B (Q4_0 GGUF)",
+      "tag": null,
+      "sourceIdentifier": "ggml-org/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-Q4_0.gguf",
+      "downloadGB": null,
+      "quantization": "Q4_0",
+      "architecture": "Híbrida Mamba-2 + MoE",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://github.com/synchopate/llama-modchip/blob/main/apple-silicon/README.md"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3 0.6B (Q8_0)",
+      "tag": "qwen3:0.6b-q8_0",
+      "sourceIdentifier": "ollama.com/library/qwen3 (cuantización documentada 832 MB)",
+      "downloadGB": 0.832,
+      "quantization": "Q8_0",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://shop.zimaspace.com/pages/qwen3-0-6b-hardware-requirements"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3 0.6B (FP16)",
+      "tag": "qwen3:0.6b-fp16",
+      "sourceIdentifier": "ollama.com/library/qwen3 (cuantización documentada 1.5 GB)",
+      "downloadGB": 1.5,
+      "quantization": "FP16",
+      "architecture": "Qwen3 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://shop.zimaspace.com/pages/qwen3-0-6b-hardware-requirements"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 2 2B Instruct",
+      "tag": "gemma2:2b",
+      "sourceIdentifier": "ollama.com/library/gemma2",
+      "downloadGB": 1.8,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://modelfit.io/models/gemma/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5-32B Coder Instruct (Q4_K)",
+      "tag": "qwen2.5-coder:32b",
+      "sourceIdentifier": "ollama.com/library/qwen2.5-coder",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "codigo"
+      ],
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/issues/10444"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3.8 Flash Next (MLX NVFP4)",
+      "tag": "qwen3.8-flash-next:nvfp4",
+      "sourceIdentifier": "ollama.com/library/qwen3.8-flash-next",
+      "downloadGB": 105,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "Qwen3.8 Flash MoE",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen3.8 Flash Next (Q4_K_M)",
+      "tag": "qwen3.8-flash-next:q4_K_M",
+      "sourceIdentifier": "ollama.com/library/qwen3.8-flash-next",
+      "downloadGB": 120,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen3.8 Flash MoE",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "MiMo v2.6 9B (Q4_K_M)",
+      "tag": "mimo-v2.6:9b-q4_K_M",
+      "sourceIdentifier": "ollama.com/library/mimo-v2.6",
+      "downloadGB": 6.6,
+      "quantization": "Q4_K_M",
+      "architecture": "MiMo v2.6",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "MiMo v2.6 9B (MLX NVFP4)",
+      "tag": "mimo-v2.6:9b-nvfp4",
+      "sourceIdentifier": "ollama.com/library/mimo-v2.6",
+      "downloadGB": 8.7,
+      "quantization": "NVFP4 (MLX)",
+      "architecture": "MiMo v2.6",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 4 31B (Q8_0)",
+      "tag": "gemma4:31b-q8_0",
+      "sourceIdentifier": "ollama.com/library/gemma4 (build Q8_0 de 34 GB)",
+      "downloadGB": 34,
+      "quantization": "Q8_0",
+      "architecture": "Gemma 4 denso",
+      "capabilities": [
+        "texto",
+        "vision",
+        "tools"
+      ],
+      "sources": [
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 2 7B (referencia)",
+      "tag": "llama2:7b",
+      "sourceIdentifier": "ollama.com/library/llama2",
+      "downloadGB": null,
+      "quantization": "Q4_0 / Q4_K_M",
+      "architecture": "Llama 2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-gtx1660",
+        "https://github.com/ggml-org/llama.cpp/discussions/10879"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Mistral 7B v0.3",
+      "tag": "mistral:7b",
+      "sourceIdentifier": "ollama.com/library/mistral",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Mistral denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx3060ti",
+        "https://studyhub.net.in/techtools/best-ollama-models-in-2026-top-10-ranked-by-use-case-hardware/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.2 Vision (familia)",
+      "tag": "llama3.2-vision",
+      "sourceIdentifier": "ollama.com/library/llama3.2-vision",
+      "downloadGB": null,
+      "quantization": "default + mmproj",
+      "architecture": "Llama 3.2 Vision multimodal (~12 GB cargado en ollama ps)",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://github.com/ollama/ollama/issues/7509",
+        "https://git.evandro.dev.br/evandro/OllaHub/src/commit/a7cbd1a3b4d93e1282ad419e8227e7d357418044/data/models/qwen2.5vl.json"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Laya 421M Decision",
+      "tag": "laya",
+      "sourceIdentifier": "ollama.com/library/laya (7 tags)",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "ModernBERT-large",
+      "capabilities": [
+        "embedding",
+        "decision"
+      ],
+      "sources": [
+        "https://ollama.com/search?c=embedding"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Tiny Aya Global",
+      "tag": "tiny-aya-global",
+      "sourceIdentifier": "willitllm.com / ollama",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Cohere Tiny Aya",
+      "capabilities": [
+        "texto",
+        "multilingue"
+      ],
+      "sources": [
+        "https://willitllm.com/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Qwen2.5-VL (familia)",
+      "tag": "qwen2.5vl",
+      "sourceIdentifier": "ollama.com/library/qwen2.5vl",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Qwen2.5-VL multimodal (variante 32B bajo Apache 2.0)",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://git.evandro.dev.br/evandro/OllaHub/src/commit/a7cbd1a3b4d93e1282ad419e8227e7d357418044/data/models/qwen2.5vl.json",
+        "https://makiai.com/en/what-it-is-and-how-to-install-and-run-locally-the-llm-ai-qwen2-5/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5 Coder 14B",
+      "tag": "qwen2.5-coder:14b",
+      "sourceIdentifier": "publicaihub.com / ollama",
+      "downloadGB": 9,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "codigo"
+      ],
+      "sources": [
+        "https://publicaihub.com/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "DeepSeek-R1 32B",
+      "tag": "deepseek-r1:32b",
+      "sourceIdentifier": "ollama.com/library/deepseek-r1",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-a5000"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "DeepSeek-R1 70B",
+      "tag": "deepseek-r1:70b",
+      "sourceIdentifier": "canitrun.net / ollama",
+      "downloadGB": 43.5,
+      "quantization": "Q4_K_M",
+      "architecture": "Llama 3.3 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://canitrun.net/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Phi-2 (2.7B legado)",
+      "tag": "phi",
+      "sourceIdentifier": "ollama.com/library/phi",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Phi-2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.electromaker.io/project/view/running-a-chatgpt-like-llm-on-the-raspberry-pi-5"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Command-R (35B referencia)",
+      "tag": "command-r",
+      "sourceIdentifier": "ollama.com/library/command-r",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Cohere Command-R",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://github.com/ollama/ollama/issues/13337"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Gemma 2 9B Instruct",
+      "tag": "gemma2:9b",
+      "sourceIdentifier": "ACL 2025 LA Leaderboard / ollama",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 2 denso",
+      "capabilities": [
+        "texto",
+        "espanol_evaluado"
+      ],
+      "sources": [
+        "https://aclanthology.org/2025.acl-long.1561.pdf"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Gemma 2 27B Instruct",
+      "tag": "gemma2:27b",
+      "sourceIdentifier": "ollama.com/library/gemma2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Gemma 2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-a5000"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "LLaVA 1.6 Mistral 7B",
+      "tag": "llava:7b",
+      "sourceIdentifier": "bodegaone.ai / ollama",
+      "downloadGB": null,
+      "quantization": "default + mmproj",
+      "architecture": "Mistral 7B + mmproj",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://www.bodegaone.ai/resources/model-updates"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Moondream2",
+      "tag": "moondream",
+      "sourceIdentifier": "bodegaone.ai / ollama",
+      "downloadGB": null,
+      "quantization": "default + mmproj",
+      "architecture": "Moondream2 + mmproj",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://www.bodegaone.ai/resources/model-updates"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Granite 3.3 (familia)",
+      "tag": "granite3.3",
+      "sourceIdentifier": "OllaHub / arXiv:2608.06564 (8B evaluado)",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Granite 3.3",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2608.06564",
+        "https://git.evandro.dev.br/evandro/OllaHub/src/commit/a7cbd1a3b4d93e1282ad419e8227e7d357418044/data/models/qwen2.5vl.json"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "QwQ 32B",
+      "tag": "qwq:32b",
+      "sourceIdentifier": "Reddit LocalLLaMA / ollama",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Qwen2.5 32B razonamiento",
+      "capabilities": [
+        "texto",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1jcre0y/rtx_3060_vs_rtx_3090_llm_performance_on_7b_14b/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Phi-3 Mini (3.8B legado)",
+      "tag": "phi3:mini",
+      "sourceIdentifier": "ollama.com/library/phi3",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Phi-3 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://studyhub.net.in/techtools/best-ollama-models-in-2026-top-10-ranked-by-use-case-hardware/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "LLaVA 34B",
+      "tag": "llava:34b",
+      "sourceIdentifier": "ollama.com/library/llava",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "LLaVA 34B multimodal",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-a5000"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Falcon 2 11B",
+      "tag": "falcon2:11b",
+      "sourceIdentifier": "ollama.com/library/falcon2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Falcon 2",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx3060ti"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Llama 2 13B (referencia)",
+      "tag": "llama2:13b",
+      "sourceIdentifier": "ollama.com/library/llama2",
+      "downloadGB": null,
+      "quantization": "default",
+      "architecture": "Llama 2 denso",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-a5000"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "GPT-OSS 120B (MoE)",
+      "tag": "gpt-oss:120b",
+      "sourceIdentifier": "Reddit LocalLLaMA / ollama",
+      "downloadGB": null,
+      "quantization": "MXFP4",
+      "architecture": "MoE",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1olq14f/megathread_local_ai_hardware_november_2025/?tl=es-419"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Qwen2.5 0.5B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-0.5B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 1.5B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-1.5B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 3B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-3B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 7B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-7B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 14B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-14B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 32B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-32B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 72B Base (HF no instruct)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-72B",
+      "downloadGB": null,
+      "quantization": "BF16 (HF base)",
+      "architecture": "Qwen2 denso (base)",
+      "capabilities": [
+        "modelo_base_no_chat"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 0.5B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 1.5B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 3B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 7B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-7B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 14B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-14B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 32B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-32B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen2.5 72B Instruct (GGUF oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen2.5-72B-Instruct-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Qwen2 denso",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "tools"
+      ],
+      "sources": [
+        "https://huggingface.co/collections/Qwen/qwen25"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Qwen3.6 35B-A3B (BF16 oficial HF)",
+      "tag": null,
+      "sourceIdentifier": "Qwen/Qwen3.6-35B-A3B",
+      "downloadGB": 71.9,
+      "quantization": "BF16",
+      "architecture": "Qwen3.6 MoE multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "video",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "MiniCPM-V 4.6 (1.3B Visión)",
+      "tag": null,
+      "sourceIdentifier": "OpenBMB MiniCPM-V 4.6",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Basado en Qwen3.5-0.8B + visión",
+      "capabilities": [
+        "texto",
+        "vision"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Nemotron 3 Nano 4B",
+      "tag": null,
+      "sourceIdentifier": "NVIDIA Nemotron 3 Nano 4B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Edge (solo inglés)",
+      "capabilities": [
+        "texto",
+        "solo_ingles"
+      ],
+      "sources": [
+        "https://vdf.ai/blog/best-small-language-models/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "ShieldGemma 2 4B (Seguridad visual)",
+      "tag": null,
+      "sourceIdentifier": "Google ShieldGemma 2 (4B)",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Gemma 3 clasificador de seguridad",
+      "capabilities": [
+        "vision",
+        "clasificacion_seguridad"
+      ],
+      "sources": [
+        "https://developers.googleblog.com/introducing-gemma3/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "TranslateGemma 4B",
+      "tag": null,
+      "sourceIdentifier": "Google TranslateGemma 4B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Gemma traducción (ene 2026)",
+      "capabilities": [
+        "texto",
+        "traduccion"
+      ],
+      "sources": [
+        "https://gemma.ai/models/releases/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "TranslateGemma 27B",
+      "tag": null,
+      "sourceIdentifier": "Google TranslateGemma 27B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Gemma traducción (ene 2026)",
+      "capabilities": [
+        "texto",
+        "traduccion"
+      ],
+      "sources": [
+        "https://gemma.ai/models/releases/"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Tower Plus 9B (Traducción)",
+      "tag": null,
+      "sourceIdentifier": "Tower-Plus-9B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Modelo de traducción multilingüe",
+      "capabilities": [
+        "traduccion",
+        "multilingue"
+      ],
+      "sources": [
+        "https://aclanthology.org/2026.wmt-main.48.pdf"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Qwen2.5-Omni 7B",
+      "tag": null,
+      "sourceIdentifier": "Qwen2.5-Omni-7B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Qwen2.5-Omni multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "audio"
+      ],
+      "sources": [
+        "https://makiai.com/en/what-it-is-and-how-to-install-and-run-locally-the-llm-ai-qwen2-5/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Hammer 2.1 1.5B (Tool Calling)",
+      "tag": null,
+      "sourceIdentifier": "Hammer2.1-1.5B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "SLM especializado en tool calling",
+      "capabilities": [
+        "tools"
+      ],
+      "sources": [
+        "https://adam-dziedzic.com/static/assets/papers/AgentProv.pdf"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Hermes 3 Llama 3.2 3B",
+      "tag": null,
+      "sourceIdentifier": "Hermes-3-Llama-3.2-3B",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Llama 3.2 denso (fine-tune)",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://arxiv.org/html/2608.06564"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Llama 3.1 Nemotron Nano 8B v1",
+      "tag": null,
+      "sourceIdentifier": "nvidia/Llama-3.1-Nemotron-Nano-8B-v1",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Llama 3.1 denso",
+      "capabilities": [
+        "texto",
+        "tools",
+        "thinking"
+      ],
+      "sources": [
+        "https://proceedings.iclr.cc/paper_files/paper/2026/file/033f2b82bf0f35add31a88d76f041f58-Paper-Conference.pdf"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "Muse Glimmer 30B (Q4_K_M)",
+      "tag": null,
+      "sourceIdentifier": "muse-glimmer 30B Q4_K_M (llama-bench)",
+      "downloadGB": 15.87,
+      "quantization": "Q4_K_M",
+      "architecture": "Híbrida ventana corta (14.78 GiB)",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/issues/29782",
+        "https://ai-on-mac.com/hardware/en/matchmaker/"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "IBM Granite 3.0 3B-A800M Instruct (Q8_0)",
+      "tag": null,
+      "sourceIdentifier": "granite-3.0-3b-a800m-instruct-Q8_0 (OpenBenchmarking)",
+      "downloadGB": null,
+      "quantization": "Q8_0",
+      "architecture": "Granite 3.0 MoE",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://mail.openbenchmarking.org/vs/Processor/Intel+Core+Ultra+9+285K,AMD+Ryzen+9+9950X3D+16-Core"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "MiniCPM-V 2.6 (Q6_K_L + mmproj F16)",
+      "tag": null,
+      "sourceIdentifier": "MiniCPM-V-2_6-Q6_K_L.gguf + mmproj-MiniCPM-V-2_6-f16.gguf",
+      "downloadGB": null,
+      "quantization": "Q6_K_L + mmproj F16",
+      "architecture": "Multimodal OCR",
+      "capabilities": [
+        "texto",
+        "vision",
+        "ocr"
+      ],
+      "sources": [
+        "https://news.ycombinator.com/item?id=41649763"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Akal 1B GGUF",
+      "tag": null,
+      "sourceIdentifier": "akal-lm/Akal-1B-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF",
+      "architecture": "SLM 1B",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://huggingface.co/akal-lm/Akal-1B-GGUF?hardware=rtx-5070-mobile-12gb"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Qwen3 Coder 480B-A35B",
+      "tag": null,
+      "sourceIdentifier": "Qwen3-Coder-480B-A35B-Instruct",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF (~250 GB VRAM 4-bit)",
+      "architecture": "Qwen3 MoE programación",
+      "capabilities": [
+        "codigo",
+        "tools"
+      ],
+      "sources": [
+        "https://www.digitalapplied.com/blog/qwen-models-complete-guide",
+        "https://huggingface.co/papers?q=Qwen3%20readout"
+      ],
+      "evidenceReported": "B"
+    },
+    {
+      "name": "DeepSeek-R1 671B (Q4_K_M)",
+      "tag": null,
+      "sourceIdentifier": "DeepSeek-R1 671B Q4_K_M (canitrun.net)",
+      "downloadGB": 362,
+      "quantization": "Q4_K_M",
+      "architecture": "DeepSeek MoE",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://canitrun.net/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "IBM Granite 4.0 H 350M",
+      "tag": null,
+      "sourceIdentifier": "IBM Granite 4.0 H 350M (IBM Community)",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Granite 4.0 híbrido",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://community.ibm.com/community/user/discussion/granite-40-h-350m-raspberry-pi-5-8gb-ram-preliminary-benchmark"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Liquid LFM2.5 1.2B Thinking",
+      "tag": null,
+      "sourceIdentifier": "LFM2.5-1.2B-Thinking",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "LFM2.5 edge",
+      "capabilities": [
+        "texto",
+        "thinking"
+      ],
+      "sources": [
+        "https://blog.csdn.net/weixin_36303807/article/details/157599326"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "DeepSeek-R1 7B (Q8_0)",
+      "tag": null,
+      "sourceIdentifier": "DeepSeek-R1 7B Q8_0 (canitrun.net)",
+      "downloadGB": 9,
+      "quantization": "Q8_0",
+      "architecture": "Qwen2 denso (destilado R1)",
+      "capabilities": [
+        "texto",
+        "codigo",
+        "thinking"
+      ],
+      "sources": [
+        "https://canitrun.net/"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "MiniCPM5 15B-A2.5B",
+      "tag": null,
+      "sourceIdentifier": "MiniCPM5-15B-A2.5B (Artificial Analysis)",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "MiniCPM5 MoE",
+      "capabilities": [
+        "texto"
+      ],
+      "sources": [
+        "https://artificialanalysis.ai/models/comparisons/gemma-4-12b-vs-qwen3-5-9b"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "IBM Granite 4.2 30B",
+      "tag": null,
+      "sourceIdentifier": "Granite 4.2 30B (Artificial Analysis)",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Granite 4.2",
+      "capabilities": [
+        "texto",
+        "tools",
+        "agentes"
+      ],
+      "sources": [
+        "https://artificialanalysis.ai/models/comparisons/gemma-4-12b-vs-qwen3-5-9b"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Qwen4 35B-A3B",
+      "tag": null,
+      "sourceIdentifier": "Qwen4 35B A3B (Artificial Analysis)",
+      "downloadGB": null,
+      "quantization": "Verificar GGUF",
+      "architecture": "Qwen4 MoE",
+      "capabilities": [
+        "texto",
+        "thinking",
+        "agentes"
+      ],
+      "sources": [
+        "https://artificialanalysis.ai/models/comparisons/gemma-4-12b-vs-qwen3-5-9b"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Gemma 3 1B Instruct (GGUF ggml-org Q4_K_M)",
+      "tag": null,
+      "sourceIdentifier": "ggml-org/gemma-3-1b-it-GGUF/gemma-3-1b-it-Q4_K_M.gguf",
+      "downloadGB": null,
+      "quantization": "Q4_K_M",
+      "architecture": "Gemma 3 denso",
+      "capabilities": [
+        "texto",
+        "multilingue"
+      ],
+      "sources": [
+        "https://github.com/containers/ramalama/issues/1705"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Gemma 3 12B Instruct (GGUF ggml-org)",
+      "tag": null,
+      "sourceIdentifier": "ggml-org/gemma-3-12b-it-GGUF",
+      "downloadGB": null,
+      "quantization": "GGUF múltiple",
+      "architecture": "Gemma 3 multimodal",
+      "capabilities": [
+        "texto",
+        "vision",
+        "multilingue"
+      ],
+      "sources": [
+        "https://github.com/containers/ramalama/issues/1705"
+      ],
+      "evidenceReported": "A"
+    },
+    {
+      "name": "Phi-4 14B (Q8_0)",
+      "tag": null,
+      "sourceIdentifier": "Phi4 14B Q8_0 (gpuos.si)",
+      "downloadGB": null,
+      "quantization": "Q8_0",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "razonamiento"
+      ],
+      "sources": [
+        "https://gpuos.si/models"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "Phi-4 Mini 3.8B (F16)",
+      "tag": null,
+      "sourceIdentifier": "Phi4 Mini 3.8B F16 (gpuos.si)",
+      "downloadGB": null,
+      "quantization": "F16",
+      "architecture": "Phi-4 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://gpuos.si/models"
+      ],
+      "evidenceReported": "C"
+    },
+    {
+      "name": "SmolLM2 1.7B Instruct (F16)",
+      "tag": null,
+      "sourceIdentifier": "SmolLM2 1.7B Instruct F16 (gpuos.si)",
+      "downloadGB": null,
+      "quantization": "F16",
+      "architecture": "SmolLM2 denso",
+      "capabilities": [
+        "texto",
+        "tools"
+      ],
+      "sources": [
+        "https://gpuos.si/models"
+      ],
+      "evidenceReported": "C"
+    }
+  ]
+}
