@@ -1,4 +1,4 @@
-# IA local y agentes — versión inicial 0.1
+# IA local y agentes — versión 0.2
 
 Fecha: 05-12-2026. Estado: rama de revisión, no publicar en main sin validar interfaz y datos.
 
@@ -9,7 +9,7 @@ Desde la raíz del repositorio, ejecuta `python -m http.server 8000` y abre `htt
 ## Archivos
 
 - index.html: formulario y resultados, diseño adaptable claro/oscuro.
-- catalogo-modelos.json: 23 candidatos con etiquetas por tamaño; la etiqueta no fija un digest inmutable.
+- catalogo-modelos.json: 33 candidatos con etiquetas por tamaño; la etiqueta no fija un digest inmutable.
 - recomendador.mjs: motor determinista.
 - recomendador.test.mjs: pruebas sintéticas reproducibles con `node recomendador.test.mjs` desde esta carpeta.
 - validaciones.json: registro de pruebas realizadas al crear el motor.
@@ -20,4 +20,12 @@ Datos de partida: IA Local, Ollama y Hardware.md y Compatibilidad Hardware y Mod
 
 La fórmula KV de atención completa con FP16 estima 4 × capas × cabezas KV × dimensión × contexto bytes. Para Gemma3 se utiliza esa aproximación en lugar de asumir que el motor optimiza las ventanas locales. Los pesos se aproximan a partir del tamaño de descarga decimal convertido a GiB, más una reserva de ejecución de max(1,25 GiB, 20% del tamaño), 1,5 GiB adicionales en visión y margen del 15%. No son mediciones de runtime. Se reserva RAM para el sistema y un margen adicional si se usa Docker. La memoria libre indicada por el estudiante tiene prioridad, con reserva de seguridad. No se suman RAM y VRAM ni se promete rendimiento híbrido. La aceleración solo se considera si el usuario la confirma. La prioridad por tamaño no equivale a un ranking de calidad. El espacio de instalación del motor debe descontarse antes de introducir el espacio para modelos.
 
-Pendientes: validar atributos exactos por etiqueta y digest, ampliar modelos y arquitectura híbrida (GPT-OSS incluido), incorporar embeddings y RAG con presupuesto separado, compatibilidad CPU/GPU detallada y benchmarks reproducibles. Verificar interfaz móvil, teclado y tema oscuro en navegador real; contrastar cálculo contra ollama ps en equipos disponibles. Los ejemplos de los apuntes son propuestas, no ejecuciones realizadas. No se han modificado los laboratorios de Biblioteca ni la videoteca.
+Pendientes: validar atributos exactos por etiqueta y digest, ampliar modelos y arquitectura híbrida (GPT-OSS incluido), medir presupuesto de RAG, compatibilidad CPU/GPU detallada y benchmarks reproducibles. Verificar interfaz móvil, teclado y tema oscuro en navegador real; contrastar cálculo contra ollama ps en equipos disponibles. Los ejemplos de los apuntes son propuestas, no ejecuciones realizadas. No se han modificado los laboratorios de Biblioteca ni la videoteca.
+
+## Segunda iteración
+
+- Inventario separado: 223 registros de modelos, 23 CPU y 44 GPU extraídos de Gemini; no validados por SKU y no habilitados automáticamente.
+- 10 variantes nuevas contrastadas por etiqueta/tamaño, seis con config.json de autor consultado (Phi-4-mini y Qwen2.5-Coder). Cuatro nuevas cuantizaciones Qwen3 heredan parámetros de investigación aún no auditados individualmente.
+- 7 etiquetas de embeddings en catálogo separado; RAG experimental reserva 2,5 GiB de RAM y espacio adicional para qwen3-embedding:0.6b, fragmentos de 512 tokens y una solicitud. Supuesto de diseño sin medición. No suma RAM/VRAM ni garantiza coexistencia de modelos.
+- Autocompletado manual de CPU/GPU: sugerencias agrupadas del inventario. No asigna VRAM ni promete aceleración por nombre. Se exige confirmación del usuario.
+- 32 comprobaciones lógicas acumuladas superadas. Sintaxis del módulo del formulario y referencias de IDs comprobadas; sin navegador real ni pruebas Ollama.
