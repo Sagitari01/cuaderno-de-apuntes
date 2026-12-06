@@ -1,4 +1,5 @@
-<form id="form" class="ia-sheet"><h2>1. Datos de tu equipo</h2>
+<form id="form" class="ia-sheet" autocomplete="off"><h2>1. Datos de tu equipo</h2>
+<div class="ia-detect"><button type="button" id="detectPC" class="btn btn-secondary">Detectar mi computador</button> <button type="button" id="clearPC" class="btn btn-secondary">Limpiar datos</button><p class="muted">La detección es opcional. Lee información disponible en el navegador al pulsar el botón. No enviamos ni guardamos los datos del equipo. Confirma los valores antes de calcular.</p><div id="detectedPC" aria-live="polite" hidden></div></div>
 <fieldset><legend>Sistema y memoria</legend><div class="ia-grid">
 <label><span class="ia-field-title">Sistema operativo</span><select id="os"><option value="win">Windows</option><option value="linux">Linux</option><option value="mac">macOS</option></select></label>
 <label><span class="ia-field-title">Procesador (opcional)</span><input id="cpu" list="cpuOptions" placeholder="Ej. Ryzen 5 5600G"><small>Escribe o busca tu modelo. La velocidad depende del procesador y la memoria.</small></label>
