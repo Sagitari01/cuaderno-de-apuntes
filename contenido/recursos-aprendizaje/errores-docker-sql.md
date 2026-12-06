@@ -24,13 +24,13 @@ El nombre postgres debe coincidir con el servicio de tu archivo Compose. Los log
 
 
 
-<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/diagrama-recuperacion.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" alt="Ciclo observado de diagnóstico y recuperación en Biblioteca." loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/diagrama-recuperacion.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ciclo observado de diagnóstico y recuperación en Biblioteca.</figcaption></figure>
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/diagrama-recuperacion.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" alt="Ejemplo de diagnóstico y recuperación de una automatización." loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/diagrama-recuperacion.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ejemplo de diagnóstico y recuperación de una automatización.</figcaption></figure>
 
 
 
-**Caso real:** en Biblioteca se exportó el workflow, se cambió una tabla por una inexistente, se leyó el error en PostgreSQL y se restauró el JSON en un lienzo vacío. Se recuperaron los tres libros iniciales. El JSON del workflow no reemplaza el respaldo integral de la base ni de las credenciales.
+**Ejemplo de diagnóstico:** supón que una automatización consulta una tabla de inventario y falla porque la tabla no existe. Exporta el workflow antes de cambiarlo, reproduce el error en un entorno de práctica, revisa el mensaje de PostgreSQL, corrige la tabla y comprueba la respuesta. El JSON del workflow no reemplaza el respaldo integral de la base ni de las credenciales.
 
-[Ver capturas reales y laboratorio](#/c/construccion-agentes-ia-automatizacion/n8n-logs-recuperacion) · [Redes de Compose](https://docs.docker.com/compose/how-tos/networking/) · [Validación de Compose](https://docs.docker.com/reference/cli/docker/compose/config/).
+[Ampliar diagnóstico y recuperación](#/c/construccion-agentes-ia-automatizacion/n8n-logs-recuperacion) · [Redes de Compose](https://docs.docker.com/compose/how-tos/networking/) · [Validación de Compose](https://docs.docker.com/reference/cli/docker/compose/config/).
 
 ---
 
