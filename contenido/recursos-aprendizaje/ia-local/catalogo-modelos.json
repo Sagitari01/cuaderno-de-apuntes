@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-05",
-  "status": "MVP 0.2; 33 variantes de generación. 6 nuevas variantes con arquitectura contrastada contra config.json de su desarrollador; 4 variantes Qwen3 con tamaños oficiales y arquitectura heredada de la fase 2. La selección por tarea no es puntuación de calidad. Revisión individual de atributos de versiones previas pendiente.",
+  "status": "Beta 0.3: 33 variantes de generación; tamaños contrastados con Ollama, parámetros de parte del catálogo pendientes de auditoría individual. Contexto limitado de forma conservadora y tareas orientativas.",
   "models": [
     {
       "tag": "qwen2.5:0.5b",
@@ -159,9 +159,12 @@
         "automation"
       ],
       "source": "https://ollama.com/library/qwen3:0.6b",
-      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "verifiedArchitecture": true,
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:1.7b",
@@ -180,7 +183,9 @@
       "source": "https://ollama.com/library/qwen3:1.7b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:4b",
@@ -201,7 +206,9 @@
       "source": "https://ollama.com/library/qwen3:4b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "256K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:8b",
@@ -222,7 +229,9 @@
       "source": "https://ollama.com/library/qwen3:8b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:14b",
@@ -243,7 +252,9 @@
       "source": "https://ollama.com/library/qwen3:14b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:30b",
@@ -265,7 +276,9 @@
       "architectureEvidence": "https://huggingface.co/Qwen/Qwen3-30B-A3B/raw/main/config.json (arquitectura base; etiqueta Ollama puede usar revisión posterior)",
       "sizeEvidence": "https://ollama.com/library/qwen3/tags",
       "attention": "MoE (pesos totales)",
-      "activeB": 3
+      "activeB": 3,
+      "advertisedContext": "256K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:32b",
@@ -286,7 +299,9 @@
       "source": "https://ollama.com/library/qwen3:32b",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "Catálogo oficial Ollama consultado 2026-12-05; etiqueta por tamaño puede cambiar",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "llama3.2:1b",
@@ -597,9 +612,12 @@
         "automation"
       ],
       "source": "https://ollama.com/library/qwen3:0.6b-q8_0",
-      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/config.json",
       "sizeEvidence": "https://ollama.com/library/qwen3/tags",
-      "attention": "GQA"
+      "attention": "GQA",
+      "verifiedArchitecture": true,
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:0.6b-fp16",
@@ -616,9 +634,12 @@
         "automation"
       ],
       "source": "https://ollama.com/library/qwen3:0.6b-fp16",
-      "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
+      "architectureEvidence": "https://huggingface.co/Qwen/Qwen3-0.6B/blob/main/config.json",
       "sizeEvidence": "https://ollama.com/library/qwen3/tags",
-      "attention": "GQA"
+      "attention": "GQA",
+      "verifiedArchitecture": true,
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:1.7b-q8_0",
@@ -637,7 +658,9 @@
       "source": "https://ollama.com/library/qwen3:1.7b-q8_0",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "https://ollama.com/library/qwen3/tags",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     },
     {
       "tag": "qwen3:1.7b-fp16",
@@ -656,7 +679,9 @@
       "source": "https://ollama.com/library/qwen3:1.7b-fp16",
       "architectureEvidence": "Investigación Gemini fase 2; parámetros por contrastar con config.json",
       "sizeEvidence": "https://ollama.com/library/qwen3/tags",
-      "attention": "GQA"
+      "attention": "GQA",
+      "advertisedContext": "40K",
+      "contextNote": "Límite conservador del recomendador: 32K; no equivale al máximo publicado."
     }
   ],
   "excludedExamples": [
