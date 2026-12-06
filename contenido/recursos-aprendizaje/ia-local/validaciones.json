@@ -153,5 +153,25 @@
       "gpuEntries": 44,
       "scope": "Search suggestions only; no SKU-level performance audit"
     }
+  },
+  "cpuDetection": {
+    "date": "2026-12-06",
+    "tests": [
+      "Windows",
+      "macOS",
+      "Android no se confunde con Linux",
+      "Linux",
+      "datos ausentes",
+      "arquitectura y GPU",
+      "restricciones sin fallo",
+      "12 perfiles",
+      "CPU antigua",
+      "sin ficha no inventa",
+      "no persistencia ni envío de valores",
+      "sin VRAM ni RAM autofill",
+      "IDs disponibles"
+    ],
+    "logicPassed": 32,
+    "method": "JavaScript aislado con navigator y WebGL simulados; comprobación de sintaxis y referencias de campos. Sin prueba en navegador real ni en hardware físico."
   }
 }
