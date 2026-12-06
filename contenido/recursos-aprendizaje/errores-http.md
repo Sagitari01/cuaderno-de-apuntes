@@ -23,7 +23,7 @@ El código no confirma por sí mismo la causa. Lee el cuerpo de respuesta y las 
 
 ## Caso real del curso
 
-En la práctica Biblioteca, una petición al webhook falló antes de llegar a la consulta. Se comprobó método POST y URL de producción con workflow publicado. Luego la consulta funcionó. Consulta las evidencias en el [apunte de prompting](#/c/construccion-agentes-ia-automatizacion/prompting-estructurado).
+**Ejemplo de diagnóstico:** una solicitud POST a un webhook devuelve 404. Comprueba primero el método HTTP, la URL de producción y que el workflow esté publicado. Si el webhook no recibe la petición, no tiene sentido corregir todavía la consulta a la base de datos. Puedes ampliar en [diagnóstico de webhooks](#/recursos/errores-webhook-produccion).
 
 ```ejercicio
 En una copia de tu webhook de prueba, envía una ruta equivocada y después la correcta. Compara el código y el cuerpo. No publiques rutas abiertas a Internet.

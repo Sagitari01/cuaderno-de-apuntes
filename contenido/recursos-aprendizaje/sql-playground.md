@@ -8,7 +8,14 @@ En [Postgres Playground de Crunchy Data](https://www.crunchydata.com/developers/
 
 ## Aprende a preguntar a una base de datos
 
-Este ejemplo es independiente de la tabla que prepara el simulador:
+Imagina un catálogo de libros. Puedes crear esta tabla de ejemplo en una base de práctica (no en una base real) y después consultarla:
+
+```sql
+CREATE TEMP TABLE libros (titulo text, autor text);
+INSERT INTO libros VALUES ('La tregua', 'Mario Benedetti'), ('Sub terra', 'Baldomero Lillo');
+```
+
+Ejecuta en la misma sesión:
 
 ```sql
 SELECT titulo, autor
@@ -16,7 +23,7 @@ FROM libros
 ORDER BY titulo;
 ```
 
-SELECT elige columnas; FROM indica la tabla; ORDER BY ordena el resultado. Para ejecutarlo necesitas una tabla libros con esas columnas, como la del laboratorio Biblioteca. En el simulador utiliza los nombres de las tablas que aparezcan en su tutorial.
+SELECT elige columnas; FROM indica la tabla; ORDER BY ordena el resultado. Para ejecutarlo en tu propia base, crea primero una tabla de ejemplo llamada libros con las columnas titulo y autor. En el simulador utiliza los nombres de las tablas que aparezcan en su tutorial.
 
 **Desafío:** encuentra una tabla de ejemplo y consulta solamente dos columnas. Luego agrega un orden al resultado.
 

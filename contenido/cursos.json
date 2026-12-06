@@ -761,6 +761,18 @@
             "nivel": "Principiante"
           },
           {
+            "id": "ia-local-recomendador",
+            "titulo": "¿Qué IA puede ejecutar mi computador?",
+            "tipo": "ejercicio",
+            "archivo": "recursos-aprendizaje/ia-local-recomendador.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama"
+            ],
+            "nivel": "Principiante"
+          },
+          {
             "id": "ia-local-instalacion",
             "titulo": "Instala Ollama: primeros modelos y diagnóstico",
             "tipo": "lectura",
@@ -796,8 +808,7 @@
               "IA",
               "Ollama",
               "n8n",
-              "Docker",
-              "PostgreSQL"
+              "Docker"
             ],
             "nivel": "Intermedio"
           },

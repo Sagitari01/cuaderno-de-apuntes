@@ -4,7 +4,7 @@
 
 ## El problema
 
-La biblioteca quiere responder preguntas sobre sus reglas de préstamo. Un modelo general no conoce necesariamente el reglamento local. RAG (generación aumentada por recuperación) busca fragmentos pertinentes y los entrega como contexto al generador. No modifica los pesos ni garantiza que la respuesta sea verdadera.
+Una persona quiere consultar las políticas de un servicio de atención al usuario. Un modelo general no conoce necesariamente el reglamento local. RAG (generación aumentada por recuperación) busca fragmentos pertinentes y los entrega como contexto al generador. No modifica los pesos ni garantiza que la respuesta sea verdadera.
 
 | Componente | Función |
 |---|---|
@@ -35,8 +35,8 @@ Envía POST a http://localhost:11434/api/embed con Content-Type: application/jso
 {
   "model": "qwen3-embedding:0.6b",
   "input": [
-    "Los préstamos duran siete días.",
-    "El catálogo está disponible de lunes a viernes."
+    "El plazo de devolución de compras es de siete días.",
+    "El soporte atiende de lunes a viernes."
   ],
   "truncate": false,
   "keep_alive": 0
@@ -49,13 +49,13 @@ Genera el vector de una pregunta, recupera el fragmento más relevante utilizand
 
 ## Presupuesto de memoria
 
-El [recomendador](contenido/recursos-aprendizaje/ia-local/index.html) ofrece un modo RAG experimental: reserva 2,5 GiB de RAM para un embedding pequeño y espacio de descarga adicional. Es una hipótesis de diseño, no una medición. Usa fragmentos de hasta 512 tokens, una solicitud a la vez y, si la memoria es limitada, alterna los dos modelos. El índice y los documentos requieren recursos adicionales.
+El [recomendador](#/recursos/ia-local-recomendador) ofrece un modo RAG experimental: reserva 2,5 GiB de RAM para un embedding pequeño y espacio de descarga adicional. Es una hipótesis de diseño, no una medición. Usa fragmentos de hasta 512 tokens, una solicitud a la vez y, si la memoria es limitada, alterna los dos modelos. El índice y los documentos requieren recursos adicionales.
 
 ## Ejercicio propuesto
 
 Crea un reglamento ficticio con tres reglas. Formula una consulta cuya respuesta esté en el texto y otra sin evidencia. El resultado esperado es que la primera cite la regla y la segunda reconozca que no dispone de información. Comprueba el origen del texto recuperado, no solo la respuesta del modelo.
 
-El catálogo de libros y préstamos sigue siendo responsabilidad de PostgreSQL. RAG sirve para consultar documentos no estructurados; no reemplaza consultas deterministas a tablas.
+RAG sirve para consultar documentos no estructurados; no reemplaza consultas deterministas a tablas de datos.
 
 ## Fuentes y alcance
 

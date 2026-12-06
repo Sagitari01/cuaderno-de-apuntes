@@ -4,7 +4,7 @@
 
 ## 1. Elige un modelo antes de instalarlo
 
-Utiliza el [recomendador](contenido/recursos-aprendizaje/ia-local/index.html). Si no aparece un candidato, no descargues un modelo grande por probar. Revisa la memoria disponible, el contexto y la documentación de compatibilidad. Reserva además espacio para instalar Ollama (en Windows la documentación indica al menos 4 GB para la aplicación).
+Utiliza el [recomendador](#/recursos/ia-local-recomendador). Si no aparece un candidato, no descargues un modelo grande por probar. Revisa la memoria disponible, el contexto y la documentación de compatibilidad. Reserva además espacio para instalar Ollama (en Windows la documentación indica al menos 4 GB para la aplicación).
 
 ## 2. Instala el motor
 
@@ -27,7 +27,7 @@ ollama list
 ollama run qwen2.5:0.5b
 ```
 
-La descarga necesita conexión y espacio. Después, dentro de la conversación, escribe «Clasifica una solicitud de biblioteca como consulta o préstamo». Sal con `/bye`. En otra terminal, mientras el modelo esté cargado, revisa:
+La descarga necesita conexión y espacio. Después, dentro de la conversación, escribe «Clasifica el mensaje «No puedo iniciar sesión» como acceso, pedido u otro». Sal con `/bye`. En otra terminal, mientras el modelo esté cargado, revisa:
 
 ```bash
 ollama ps
@@ -60,4 +60,4 @@ Ollama escucha por defecto en 127.0.0.1:11434. No expongas el servicio a Interne
 - [https://docs.ollama.com/cli](https://docs.ollama.com/cli)
 - [https://docs.ollama.com/faq](https://docs.ollama.com/faq)
 
-*Cuaderno de Apuntes · Más allá de la clase · IA local · 05-12-2026. Base técnica: investigaciones Gemini fases 1 y 2; contraste documental de fuentes oficiales. Ejercicios propuestos, no evidencia de ejecución.*
+*Cuaderno de Apuntes · Más allá de la clase · IA local · 05-12-2026. Ejercicios propuestos, no evidencia de ejecución.*

@@ -19,7 +19,7 @@ La videoteca funciona exclusivamente como un directorio de enlaces externos: abr
 | Recurso | Práctica sugerida |
 |---|---|
 | [n8n Academy](https://learn.n8n.io/) | Busca N8N101 para primeros workflows y N8N102 para integraciones. Consulta los requisitos de acceso. |
-| [Tutorial oficial de PostgreSQL 16](https://www.postgresql.org/docs/16/tutorial.html) | Lee consultas y uniones; utiliza la misma versión mayor que el laboratorio de biblioteca. |
+| [Tutorial oficial de PostgreSQL 16](https://www.postgresql.org/docs/16/tutorial.html) | Aprende consultas y uniones con ejemplos de PostgreSQL 16. |
 | [Postgres Playground](https://www.crunchydata.com/developers/tutorials) | Resuelve una consulta SELECT y luego un JOIN con los datos de ejemplo. |
 
 Son referencias documentales complementarias; algunas están en inglés y pueden requerir registro.

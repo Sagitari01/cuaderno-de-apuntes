@@ -32,9 +32,9 @@ Ejemplo didáctico: con 28 capas, 4 cabezas KV y dimensión 128, 4096 tokens gen
 
 ## Prueba el recomendador
 
-[Abre el formulario de compatibilidad](contenido/recursos-aprendizaje/ia-local/index.html).
+[Abre el formulario de compatibilidad](#/recursos/ia-local-recomendador).
 
-La primera versión usa 33 variantes de generación de Ollama, estima memoria y descarta candidatos por tarea, contexto o capacidad. Sus reservas son hipótesis de diseño, no requisitos mínimos oficiales. No estima tokens por segundo ni presupone que cualquier tarjeta gráfica es compatible. El autocompletado usa un inventario de 23 registros de CPU y 44 de GPU procedente de Gemini, con familias agrupadas y campos incompletos. Verifica los datos reales de tu equipo.
+El recomendador usa 33 variantes de generación de Ollama, estima memoria y descarta candidatos por tarea, contexto o capacidad. Sus reservas son hipótesis de diseño, no requisitos mínimos oficiales. No estima tokens por segundo ni presupone que cualquier tarjeta gráfica es compatible. El autocompletado usa un inventario de 310 nombres de CPU y 44 registros de GPU con familias agrupadas y campos incompletos. Verifica los datos reales de tu equipo. Consulta las fichas de [Intel](https://www.intel.com/content/www/us/en/ark.html), [AMD](https://www.amd.com/en/products/specifications/processors.html) y [Apple](https://www.apple.com/cl/mac/compare/) para confirmar las especificaciones. El índice de nombres no es una certificación de rendimiento ni un catálogo exhaustivo.
 
 **Actividad:** compara un PC ficticio de 8 GiB sin GPU y otro de 16 GiB con 8 GiB de VRAM confirmada. Mantén el mismo objetivo; después cambia de 4K a 8K. Anota qué cambia y por qué.
 
@@ -46,4 +46,4 @@ La primera versión usa 33 variantes de generación de Ollama, estima memoria y 
 - [https://docs.ollama.com/context-length](https://docs.ollama.com/context-length)
 - [https://ollama.com/library](https://ollama.com/library)
 
-*Cuaderno de Apuntes · Más allá de la clase · IA local · 05-12-2026. Base técnica: investigaciones Gemini fases 1 y 2; contraste documental de fuentes oficiales. Ejercicios propuestos, no evidencia de ejecución.*
+*Cuaderno de Apuntes · Más allá de la clase · IA local · 05-12-2026. Ejercicios propuestos, no evidencia de ejecución.*
