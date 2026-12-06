@@ -1,6 +1,6 @@
 # De Ollama a n8n: tu primer agente local controlado
 
-**Nivel:** Intermedio · **Tecnología:** IA, Ollama, n8n, Docker, PostgreSQL
+**Nivel:** Intermedio · **Tecnología:** IA, Ollama, n8n, Docker
 
 ## El problema
 
