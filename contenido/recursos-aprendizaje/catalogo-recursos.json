@@ -1,7 +1,7 @@
 {
   "version": 6,
-  "fecha": "2026-12-05",
-  "estado": "36 recursos; recomendador integrado en el cuaderno",
+  "fecha": "2026-12-06",
+  "estado": "36 recursos; integración nativa y contenidos autónomos; índice ampliado de hardware",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -540,8 +540,7 @@
         "IA",
         "Ollama",
         "n8n",
-        "Docker",
-        "PostgreSQL"
+        "Docker"
       ],
       "nivel": "Intermedio",
       "tipo": "lectura",
