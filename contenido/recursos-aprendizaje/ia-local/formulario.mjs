@@ -1,6 +1,8 @@
 import {recommend} from "./recomendador.mjs";
 import {cpuProfile,profileLines} from "./cpu-perfil.mjs";
 import {detectDevice} from "./detectar-equipo.mjs";
+import {parseDiagnostic} from "./importar-equipo.mjs";
+import {commands} from "./comandos-equipo.mjs";
 const dataURL = name => new URL(name, import.meta.url); 
 export async function mount(root) {
 const $=id=>root.querySelector("#"+id), num=id=>$(id).value===""?null:Number($(id).value), fmt=n=>n.toFixed(2), el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e};
@@ -8,6 +10,25 @@ let catalog, hardware;
 function toggle(){const g=$("gpu").value;$("dedicated").hidden=g!=="dedicated";$("accel").hidden=!["dedicated","apple"].includes(g);$("vram").required=g==="dedicated";$("confirmed").checked=false;}
 $("gpu").addEventListener("change",toggle);toggle();
 let detectionVersion=0;
+const showCommand=()=>{$("diagCommand").textContent=commands[$("diagOS").value];$("diagCopyStatus").textContent="";};
+$("diagOS").addEventListener("change",showCommand);showCommand();
+$("copyDiag").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("diagCommand").textContent);$("diagCopyStatus").textContent="Comando copiado.";}catch{$("diagCopyStatus").textContent="Selecciona y copia el comando manualmente.";}});
+$("importDiag").addEventListener("click",()=>{
+ const status=$("diagStatus"),review=$("diagReview");
+ try{
+  const x=parseDiagnostic($("diagRaw").value);
+  detectionVersion++;$("detectPC").disabled=false;$("detectedPC").replaceChildren();$("detectedPC").hidden=true;
+  $("os").value=x.os;$("cpu").value=x.cpu;$("ram").value=x.ram??"";$("freeRam").value=x.free??"";$("disk").value=x.disk??"";
+  $("gpu").value="none";$("gpuName").value="";$("vram").value="";$("freeVram").value="";toggle();
+  $("cpu").dispatchEvent(new Event("input"));$("gpuName").dispatchEvent(new Event("input"));
+  $("output").replaceChildren();$("output").hidden=true;
+  review.replaceChildren(el("strong","Datos importados: verifica antes de calcular"));
+  review.append(el("p","Adaptadores informados: "+(x.gpuNames.join(" · ")||"No disponibles")+". Selecciona el tipo de GPU y confirma VRAM manualmente."));
+  if(x.os==="mac")review.append(el("p","Si tu Mac utiliza Apple Silicon, selecciona memoria unificada."));
+  review.hidden=false;$("diagRaw").value="";status.textContent="Importado. El texto original se eliminó de la página. Revisa los campos.";
+ }catch(e){status.textContent=e.message;}
+});
+
 $("detectPC").addEventListener("click",async()=>{
  const version=++detectionVersion, result=$("detectedPC");
  $("detectPC").disabled=true; result.hidden=false;result.textContent="Consultando el navegador…";
@@ -30,7 +51,7 @@ $("detectPC").addEventListener("click",async()=>{
 });
 $("clearPC").addEventListener("click",()=>{
  detectionVersion++;$("detectPC").disabled=false;
- $("form").reset();toggle();$("detectedPC").replaceChildren();$("detectedPC").hidden=true;
+ $("form").reset();toggle();showCommand();$("diagRaw").value="";$("diagStatus").textContent="";$("diagReview").replaceChildren();$("diagReview").hidden=true;$("detectedPC").replaceChildren();$("detectedPC").hidden=true;
  $("output").replaceChildren();$("output").hidden=true;
  $("cpu").dispatchEvent(new Event("input"));$("gpuName").dispatchEvent(new Event("input"));
 });
