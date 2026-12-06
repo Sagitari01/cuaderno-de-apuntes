@@ -33,3 +33,7 @@ Pendientes: validar atributos exactos por etiqueta y digest, ampliar modelos y a
 ## Beta 0.3
 
 Prueba visual real con Chromium offline (escritorio claro y móvil oscuro), 13 comprobaciones superadas sin errores de página. El HTML y el motor corresponden a blobs verificados de GitHub; las proyecciones de catálogo utilizadas coinciden por checksum. El entorno bloquea la navegación HTTP incluso a localhost, por lo que se inyectó únicamente el transporte local de datos y módulos. Pendiente verificar el sitio servido por GitHub Pages. 32 comprobaciones lógicas reejecutadas. Se eliminaron valores predeterminados de RAM, disco y VRAM, y se explica cómo ajustar el contexto en Ollama. No se descargaron ni ejecutaron modelos. Beta orientativa, no certificación de compatibilidad.
+
+## Integración 0.4 · 06-12-2026
+
+El recomendador es un apunte nativo que utiliza el índice, las pestañas, los tokens de diseño y el selector de tema del cuaderno. El enlace antiguo redirige a la ruta interna. HTML de formulario y módulo separados; carga desde la ruta del cuaderno. El índice de CPU contiene 310 nombres de búsqueda de Intel, AMD y Apple; no representa especificaciones o rendimiento verificados por SKU. Las GPU siguen siendo 44 referencias agrupadas. Los ejemplos son autocontenidos y los enlaces complementarios llevan a otros apuntes sin abrir pestañas. Los resultados se estiman por memoria, espacio, tarea y aceleración confirmada, no por nombre de CPU. El material público no depende de un curso o laboratorio previo.
