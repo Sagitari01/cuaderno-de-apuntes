@@ -808,8 +808,7 @@
               "IA",
               "Ollama",
               "n8n",
-              "Docker",
-              "PostgreSQL"
+              "Docker"
             ],
             "nivel": "Intermedio"
           },
