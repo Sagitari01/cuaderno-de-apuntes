@@ -12,7 +12,7 @@
 
 
 
-<figure class="lamina-apunte"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/04-postman-disponible.webp" alt="Respuesta HTTP correcta obtenida en el laboratorio de Biblioteca" loading="lazy" style="width:100%;height:auto"><figcaption>Respuesta HTTP correcta obtenida en el laboratorio de Biblioteca · Imagen reutilizada del Cuaderno de Apuntes.</figcaption><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/04-postman-disponible.webp">Ampliar imagen</a></figure>
+<figure class="lamina-apunte"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/04-postman-disponible.webp" alt="Ejemplo de respuesta HTTP correcta de una API de catálogo" loading="lazy" style="width:100%;height:auto"><figcaption>Ejemplo de respuesta HTTP correcta de una API de catálogo · Imagen reutilizada del Cuaderno de Apuntes.</figcaption><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/04-postman-disponible.webp">Ampliar imagen</a></figure>
 
 
 
