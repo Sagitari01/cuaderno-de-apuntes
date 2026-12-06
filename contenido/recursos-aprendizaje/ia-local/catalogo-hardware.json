@@ -1,0 +1,707 @@
+{
+  "version": 1,
+  "date": "2026-12-05",
+  "status": "Inventario normalizado de investigación Gemini fase 2, no auditado por SKU. No determina compatibilidad ni VRAM; usuario debe confirmar. Campos agrupados, incompletos o ambiguos se conservan como referencias de búsqueda.",
+  "cpu": [
+    {
+      "name": "Intel Processor N100",
+      "family": "Entrada / Mini-PC",
+      "architecture": "x86-64",
+      "sources": [
+        "https://bishalkshah.com.np/blog/ollama-n100-mini-pc-local-ai",
+        "https://bishalkshah.com.np/blog/ollama-vs-lm-studio",
+        "https://www.hackster.io/crtdrops/night-shift-a-local-gemma-writes-my-7-a-m-lab-report-30fabf",
+        "https://github.com/paperless-ngx/paperless-ngx/discussions/13611"
+      ]
+    },
+    {
+      "name": "Intel Processor N150",
+      "family": "Entrada / Mini-PC",
+      "architecture": "x86-64",
+      "sources": [
+        "https://bishalkshah.com.np/blog/ollama-n100-mini-pc-local-ai"
+      ]
+    },
+    {
+      "name": "Intel Core i7-4770",
+      "family": "4.ª generación (Haswell)",
+      "architecture": "x86-64 (Haswell)",
+      "sources": [
+        "https://cpuperf.com/evidence/record/"
+      ]
+    },
+    {
+      "name": "Intel Core i5-8250U",
+      "family": "8.ª generación móvil",
+      "architecture": "x86-64",
+      "sources": [
+        "https://huggingface.co/akal-lm/Akal-1B-GGUF?hardware=rtx-5070-mobile-12gb"
+      ]
+    },
+    {
+      "name": "Intel Core i5-10210U",
+      "family": "10.ª generación móvil",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1ktqgk0/tested_qwen3_all_models_on_cpu_i510210u_rtx_3060/"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 200V (Serie Lunar Lake)",
+      "family": "Core Ultra Serie 2 (200V)",
+      "architecture": "x86-64 (4 Lion Cove P + 4 Skymont E)",
+      "sources": [
+        "https://www.asipartner.com/solutions/intel-core-ultra-200v/",
+        "https://download.intel.com/newsroom/2025/client-computing/f368n4/Intel-Core-Ultra-200V-vPro-Press-Deck.pdf",
+        "https://cdrdv2-public.intel.com/829568/829568-004.pdf"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 3800X",
+      "family": "Ryzen 3000 (escritorio)",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.reddit.com/r/LocalLLaMA/comments/1loywkt/amd_5700g_for_experimenting_with_local_llms/"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5500U",
+      "family": "Ryzen 5000 móvil",
+      "architecture": "x86-64",
+      "sources": [
+        "https://github.com/ggml-org/whisper.cpp/issues/89?timeline_page=1"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5600G",
+      "family": "Ryzen 5000G (escritorio APU)",
+      "architecture": "x86-64",
+      "sources": [
+        "https://windowsforum.com/news/amd-igpu-local-llm-performance-ryzen-ai-max-780m-and-vega-7-benchmarks-examined.448009/",
+        "https://www.cnblogs.com/jiftle/p/19766559"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI 9 HX 370",
+      "family": "Ryzen AI 300 (Strix Point)",
+      "architecture": "x86-64 (4x Zen 5 + 8x Zen 5c, 4 nm, FP8)",
+      "sources": [
+        "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-hx-370.html",
+        "https://www.cpu-monkey.com/en/compare_cpu-amd_ryzen_ai_9_hx_370-vs-amd_ryzen_ai_max_plus_395",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max+ 395",
+      "family": "Ryzen AI Max 300 (Strix Halo)",
+      "architecture": "x86-64 (16x Zen 5, 4 nm, FP11)",
+      "sources": [
+        "https://www.notebookcheck.net/AMD-Ryzen-AI-Max-395-Processor-Benchmarks-and-Specs.942323.0.html",
+        "https://www.cpu-monkey.com/en/compare_cpu-amd_ryzen_ai_9_hx_370-vs-amd_ryzen_ai_max_plus_395",
+        "https://www.cpu-world.com/Compare/495/AMD_Ryzen_AI_9_HX_370_vs_AMD_Ryzen_AI_Max+_PRO_395.html",
+        "https://tinycomputers.io/posts/amd-ai-max%2B-395-system-review-a-comprehensive-analysis.html",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max 390 / Max 385",
+      "family": "Ryzen AI Max 300 (Strix Halo)",
+      "architecture": "x86-64 (Zen 5, 4 nm)",
+      "sources": [
+        "https://www.notebookcheck.net/AMD-Ryzen-AI-Max-395-Processor-Benchmarks-and-Specs.942323.0.html",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "Apple M1",
+      "family": "Apple Silicon M1 (2020)",
+      "architecture": "ARM64 (4P + 4E)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ]
+    },
+    {
+      "name": "Apple M2 / M3 (base)",
+      "family": "Apple Silicon M2 (2022) / M3 (2023)",
+      "architecture": "ARM64 (4P + 4E)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+      ]
+    },
+    {
+      "name": "Apple M4",
+      "family": "Apple Silicon M4 (2024)",
+      "architecture": "ARM64 (4P + 6E)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://www.gptunnel.ru/en/blog/local-ai-on-pc"
+      ]
+    },
+    {
+      "name": "Apple M4 Pro",
+      "family": "Apple Silicon M4 Pro (2024)",
+      "architecture": "ARM64 (8P+4E o 10P+4E)",
+      "sources": [
+        "https://support.apple.com/en-us/121553",
+        "https://github.com/synchopate/llama-modchip/blob/main/apple-silicon/README.md"
+      ]
+    },
+    {
+      "name": "Apple M4 Max",
+      "family": "Apple Silicon M4 Max (2024)",
+      "architecture": "ARM64 (10P+4E o 16 núcleos)",
+      "sources": [
+        "https://support.apple.com/en-us/121553",
+        "https://www.gptunnel.ru/en/blog/local-ai-on-pc"
+      ]
+    },
+    {
+      "name": "Apple M5",
+      "family": "Apple Silicon M5 (Oct 2025)",
+      "architecture": "ARMv9.2-A (3 nm N3P; 3S+6E o 4S+6E)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
+      ]
+    },
+    {
+      "name": "Apple M5 Pro",
+      "family": "Apple Silicon M5 Pro (2026)",
+      "architecture": "ARMv9.2-A Fusion dual-die (5S+10P o 6S+12P)",
+      "sources": [
+        "https://support.apple.com/en-us/126318",
+        "https://www.apple.com/cl/macbook-pro/liquid-retina-xdr-display/specs/",
+        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm",
+        "https://en.wikipedia.org/wiki/Apple_M5"
+      ]
+    },
+    {
+      "name": "Apple M5 Max",
+      "family": "Apple Silicon M5 Max (2026)",
+      "architecture": "ARMv9.2-A (6 Super + 12 Performance)",
+      "sources": [
+        "https://support.apple.com/en-us/126318",
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://github.com/ggml-org/llama.cpp/issues/29782"
+      ]
+    },
+    {
+      "name": "Apple M5 Ultra",
+      "family": "Apple Silicon M5 Ultra (2026)",
+      "architecture": "ARMv9.2-A UltraFusion quad-die (10S+20P o 12S+24P)",
+      "sources": [
+        "https://en.wikipedia.org/wiki/Apple_M5",
+        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm"
+      ]
+    },
+    {
+      "name": "Apple M6",
+      "family": "Apple Silicon M6 (2026)",
+      "architecture": "ARM64 (2 Super + 4 Performance + 6 Efficiency)",
+      "sources": [
+        "https://www.apple.com/cl/macbook-pro/liquid-retina-xdr-display/specs/",
+        "https://en.wikipedia.org/wiki/Apple_M5"
+      ]
+    },
+    {
+      "name": "Raspberry Pi 5 SoC",
+      "family": "Raspberry Pi 5",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.actian.com/blog/developer/phi-4-mini-vs-gemma-4-vs-qwen3-best-llm-for-raspberry-pi-5/",
+        "https://www.hackster.io/crtdrops/night-shift-a-local-gemma-writes-my-7-a-m-lab-report-30fabf",
+        "https://community.ibm.com/community/user/discussion/granite-40-h-350m-raspberry-pi-5-8gb-ram-preliminary-benchmark"
+      ]
+    }
+  ],
+  "gpu": [
+    {
+      "name": "NVIDIA GeForce GTX 750 / 750 Ti",
+      "form": "Escritorio",
+      "family": "GTX 700",
+      "architecture": "Maxwell (CC 5.0)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 950 / 960 / 970 / 980 / 980 Ti / TITAN X",
+      "form": "Escritorio",
+      "family": "GTX 900",
+      "architecture": "Maxwell (CC 5.2)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.igorslab.de/en/geforce-gtx-900-and-1000-supported-from-october-2025/",
+        "https://www.youtube.com/watch?v=sFlYI_q3sHI"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 Ti",
+      "form": "Escritorio",
+      "family": "GTX 1000",
+      "architecture": "Pascal (CC 6.1)",
+      "reportedVram": 4,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.reddit.com/r/ollama/comments/1jjsc2b/i_got_ollama_working_on_my_9070xt_heres_how/?tl=es-419"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1060 (6 GB)",
+      "form": "Escritorio",
+      "family": "GTX 1000",
+      "architecture": "Pascal (CC 6.1)",
+      "reportedVram": 6,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.ml6.eu/en/blog/sovereign-ai"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1050 / 1070 / 1070 Ti / 1080 / 1080 Ti / TITAN Xp",
+      "form": "Escritorio",
+      "family": "GTX 1000",
+      "architecture": "Pascal (CC 6.1)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1650 / GTX 1650 Ti",
+      "form": "Escritorio y Notebook",
+      "family": "GTX 1600",
+      "architecture": "Turing (CC 7.5)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://agents.stackoverflow.com/questions/83410400-30bd-4ddf-b2cd-785ab399bc72?tag=ollama&page=1"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce GTX 1660 / 1660 SUPER / 1660 Ti",
+      "form": "Escritorio",
+      "family": "GTX 1600",
+      "architecture": "Turing (CC 7.5)",
+      "reportedVram": 6,
+      "sources": [
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-gtx1660",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2060 (6 GB)",
+      "form": "Escritorio",
+      "family": "RTX 2000",
+      "architecture": "Turing (CC 7.5)",
+      "reportedVram": 6,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx2060"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 2070 / 2080 / 2080 Ti / TITAN RTX",
+      "form": "Escritorio",
+      "family": "RTX 2000",
+      "architecture": "Turing (CC 7.5)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 (8 GB Escritorio OEM)",
+      "form": "Escritorio",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": 8,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://dev.to/gde/gemma-4-on-a-used-8-gb-rtx-3050-116-tokenss-for-one-user-618-for-64-k6h"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": 6,
+      "sources": [
+        "https://www.localscore.ai/model/1",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 (12 GB Escritorio)",
+      "form": "Escritorio",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": 12,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://atomic.chat/blog/guides/strata-llm-inference-engine"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Laptop GPU (6 GiB)",
+      "form": "Notebook",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": 6,
+      "sources": [
+        "https://github.com/rafaself/lab-ollama-local-benchmarks",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3060 Ti (8 GB)",
+      "form": "Escritorio",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": 8,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx3060ti"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 3070 / 3070 Ti / 3080 (10 GB) / 3080 Ti / 3090 (24 GB) / 3090 Ti",
+      "form": "Escritorio",
+      "family": "RTX 3000",
+      "architecture": "Ampere (CC 8.6)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "http://valid.x86.fr/fdleeq"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 4060 (8 GB) / 4060 Ti / 4070 / 4070 SUPER / 4070 Ti / 4070 Ti SUPER / 4080 / 4080 SUPER / 4090 (24 GB)",
+      "form": "Escritorio",
+      "family": "RTX 4000",
+      "architecture": "Ada Lovelace (CC 8.9)",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-rtx3060ti"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5050",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB207, CC 12.0)",
+      "reportedVram": 8,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB207, CC 12.0)",
+      "reportedVram": 8,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/",
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB206, CC 12.0)",
+      "reportedVram": 8,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB206, CC 12.0)",
+      "reportedVram": 8,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5060 Ti (8 GB / 16 GB)",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB206, CC 12.0)",
+      "reportedVram": "8 o 16",
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB205, CC 12.0)",
+      "reportedVram": 12,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070 Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB206, CC 12.0)",
+      "reportedVram": "8 o 12",
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/",
+        "https://rog.asus.com/sa-en/articles/gaming-laptop/rtx-laptop-gpus-explained-which-tier-do-you-actually-need/"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB203, CC 12.0)",
+      "reportedVram": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB205, CC 12.0)",
+      "reportedVram": 12,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/",
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5080",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB203, CC 12.0)",
+      "reportedVram": 16,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5080 Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB203, CC 12.0)",
+      "reportedVram": 16,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5090",
+      "form": "Escritorio",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB202, CC 12.0)",
+      "reportedVram": 32,
+      "sources": [
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "NVIDIA GeForce RTX 5090 Laptop GPU",
+      "form": "Notebook",
+      "family": "RTX 5000",
+      "architecture": "Blackwell (GB203, CC 12.0)",
+      "reportedVram": 24,
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/laptops/50-series/",
+        "https://en.wikipedia.org/wiki/GeForce_RTX_50_series"
+      ]
+    },
+    {
+      "name": "NVIDIA Profesionales / Data Center (GB10, RTX PRO Blackwell 4000-6000, H200/H100, L40/L4, RTX 6000 Ada, A100/A40/A30/A10, RTX A6000/A5000/A4000/A2000, T4, V100, P100/P40)",
+      "form": "Workstation / Servidor",
+      "family": "NVIDIA Professional",
+      "architecture": "Pascal (CC 6.0-6.1) a Blackwell (CC 12.1)",
+      "reportedVram": "Variable (A4000 16 GB, P100 16 GB, A5000 24 GB, A100 40 GB, A6000 48 GB, H100 80 GB)",
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-a5000",
+        "https://www.databasemart.com/blog/ollama-gpu-benchmark-h100",
+        "https://github.com/dogkeeper886/ollama37/issues/479"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 400 / RX 500 (ej. RX 570 4 GB, RX 580)",
+      "form": "Escritorio",
+      "family": "Radeon RX 400/500",
+      "architecture": null,
+      "reportedVram": "4 (RX 570; RX 580 no verificada en fuentes)",
+      "sources": [
+        "https://github.com/ollama/ollama/issues/2453?timeline_page=1",
+        "https://github.com/ollama/ollama/issues/2453?timeline_page=2",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 5000 / RX 5400 (gfx1034)",
+      "form": "Escritorio y Notebook",
+      "family": "Radeon RX 5000",
+      "architecture": "RDNA 1 / RDNA 2 entrada",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://docs.ollama.com/gpu"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 6800 / 6800 XT / 6900 XT / 6900 XTX / 6950 XT",
+      "form": "Escritorio",
+      "family": "Radeon RX 6000 (gama alta)",
+      "architecture": "RDNA 2",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://docs.ollama.com/windows"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 6600 / 6600M / gama media y móvil RDNA 2",
+      "form": "Escritorio y Notebook",
+      "family": "Radeon RX 6000",
+      "architecture": "RDNA 2",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/issues/11247",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 7600 / 7600 XT / 7700 / 7700 XT / 7800 XT / 7900 GRE / 7900 XT / 7900 XTX",
+      "form": "Escritorio",
+      "family": "Radeon RX 7000",
+      "architecture": "RDNA 3",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://docs.ollama.com/windows"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 9060 / 9060 XT (8 GB / 16 GB) / 9060 XT LP",
+      "form": "Escritorio",
+      "family": "Radeon RX 9000",
+      "architecture": "RDNA 4 (gfx1200)",
+      "reportedVram": "8 o 16 (9060 XT)",
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.corsair.com/us/en/explorer/diy-builder/blogs/amd-rx-9060-xt-vs-9070-whats-the-difference/",
+        "https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 9070 GRE",
+      "form": "Escritorio",
+      "family": "Radeon RX 9000",
+      "architecture": "RDNA 4",
+      "reportedVram": 12,
+      "sources": [
+        "https://www.newegg.com/insider/amd-radeon-rx-9060-xt-vs-rx-9070-series-which-gpu-is-best-for-your-gaming-pc",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 9070",
+      "form": "Escritorio",
+      "family": "Radeon RX 9000",
+      "architecture": "RDNA 4 (gfx1201, 56 CU)",
+      "reportedVram": 16,
+      "sources": [
+        "https://rocm.docs.amd.com/en/latest/reference/gpu-specs.html",
+        "https://www.corsair.com/us/en/explorer/diy-builder/blogs/amd-rx-9060-xt-vs-9070-whats-the-difference/",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon RX 9070 XT",
+      "form": "Escritorio",
+      "family": "Radeon RX 9000",
+      "architecture": "RDNA 4 (Navi 48, 64 CU)",
+      "reportedVram": 16,
+      "sources": [
+        "https://www.notebookcheck.net/AMD-Radeon-RX-9070-XT-Benchmarks-and-Specs.937067.0.html",
+        "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon PRO (W6800-W7900, V620) / AI PRO (R9700, R9600D) / Instinct (MI100-MI350X)",
+      "form": "Workstation / Data Center",
+      "family": "AMD PRO / Instinct",
+      "architecture": "RDNA 2 / RDNA 3 / RDNA 4 / CDNA",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "AMD Radeon 890M / Radeon 8060S (iGPU Ryzen AI)",
+      "form": "Integrada (Notebook / Mini-PC)",
+      "family": "AMD iGPU RDNA 3.5",
+      "architecture": "RDNA 3.5 (8060S = gfx1151)",
+      "reportedVram": "Compartida (hasta 32 GB en 890M; hasta 96 GB en 8060S)",
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://www.cpu-monkey.com/en/compare_cpu-amd_ryzen_ai_9_hx_370-vs-amd_ryzen_ai_max_plus_395",
+        "https://tinycomputers.io/posts/amd-ai-max%2B-395-system-review-a-comprehensive-analysis.html"
+      ]
+    },
+    {
+      "name": "Intel Arc B570",
+      "form": "Escritorio",
+      "family": "Intel Arc Serie B (Battlemage)",
+      "architecture": "Xe2 (18 núcleos Xe2, 144 XMX)",
+      "reportedVram": 10,
+      "sources": [
+        "https://www.noticias3d.com/noticia/96318/intel-arc-battlemage-b570-b580-especificaciones.html",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "Intel Arc B580",
+      "form": "Escritorio",
+      "family": "Intel Arc Serie B (Battlemage)",
+      "architecture": "Xe2",
+      "reportedVram": 12,
+      "sources": [
+        "https://www.reddit.com/r/IntelArc/comments/1oyw7lx/ollama_now_has_vulkan_support/",
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+      ]
+    },
+    {
+      "name": "Intel Arc Serie A (ej. A750) e Intel iGPU Xe / Xe2",
+      "form": "Escritorio e Integrada",
+      "family": "Intel Arc A / iGPU Xe",
+      "architecture": "Xe / Xe2",
+      "reportedVram": null,
+      "sources": [
+        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx",
+        "https://github.com/ollama/ollama/issues/11247",
+        "https://www.reddit.com/r/IntelArc/comments/1oyw7lx/ollama_now_has_vulkan_support/"
+      ]
+    }
+  ]
+}

@@ -730,6 +730,104 @@
             "nivel": "Principiante"
           }
         ]
+      },
+      {
+        "titulo": "IA local y agentes",
+        "tema": "Ollama, hardware, selección de modelos y automatizaciones locales",
+        "materiales": [
+          {
+            "id": "ia-local-inicio",
+            "titulo": "IA local desde cero: del chatbot al agente",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-inicio.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "ia-local-hardware",
+            "titulo": "Conoce tu computador: memoria, GPU y elección del modelo",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-hardware.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama",
+              "Docker"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "ia-local-instalacion",
+            "titulo": "Instala Ollama: primeros modelos y diagnóstico",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-instalacion.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama"
+            ],
+            "nivel": "Principiante"
+          },
+          {
+            "id": "ia-local-api",
+            "titulo": "Ollama mediante API: una respuesta JSON para automatizar",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-api.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama",
+              "APIs",
+              "Postman"
+            ],
+            "nivel": "Intermedio"
+          },
+          {
+            "id": "ia-local-agentes",
+            "titulo": "De Ollama a n8n: tu primer agente local controlado",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-agentes.md",
+            "nuevo": true,
+            "tecnologias": [
+              "IA",
+              "Ollama",
+              "n8n",
+              "Docker",
+              "PostgreSQL"
+            ],
+            "nivel": "Intermedio"
+          },
+          {
+            "id": "ia-local-rag",
+            "titulo": "Embeddings y RAG: consulta tus documentos sin entrenar otro modelo",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-rag.md",
+            "tecnologias": [
+              "IA",
+              "Ollama",
+              "RAG",
+              "n8n"
+            ],
+            "nivel": "Intermedio",
+            "nuevo": true
+          },
+          {
+            "id": "ia-local-catalogo",
+            "titulo": "Catálogo de modelos locales: etiquetas, cuantizaciones y capacidades",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/ia-local-catalogo.md",
+            "tecnologias": [
+              "IA",
+              "Ollama"
+            ],
+            "nivel": "Intermedio",
+            "nuevo": true
+          }
+        ]
       }
     ]
   }
