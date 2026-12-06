@@ -1,6 +1,7 @@
 export function recommend(models,p){
  const n=v=>typeof v==="number"&&Number.isFinite(v);
  if(!n(p.ram)||p.ram<=0||!n(p.disk)||p.disk<0||!n(p.ctx)||p.ctx<2048||!["chat","automation","code","agents","vision","rag"].includes(p.task))throw Error("Completa RAM, disco, contexto y uso.");
+ if(!["win","linux","mac"].includes(p.os)||!["none","integrated","dedicated","apple"].includes(p.gpu)||!["balanced","speed","capacity"].includes(p.priority))throw Error("Selecciona un sistema, tipo de gráficos y prioridad válidos.");
  if(p.freeRam!==null&&(!n(p.freeRam)||p.freeRam<0||p.freeRam>p.ram))throw Error("RAM disponible no puede superar la RAM total.");
  const shared=p.gpu==="apple"||p.gpu==="integrated";
  if(p.gpu==="apple"&&p.os!=="mac")throw Error("Apple Silicon requiere macOS.");
