@@ -97,5 +97,34 @@
       "activeGeneration": 33,
       "embeddings": 7
     }
+  },
+  "beta03": {
+    "date": "2026-12-05",
+    "logicPassed": 32,
+    "browserPassed": 13,
+    "browserErrors": 0,
+    "method": "Chromium real offline con Playwright, 1366x1000 claro y 390x844 oscuro. HTML y motor cotejados por hash Git; datos proyectados a los campos utilizados, cotejados por checksum FNV. Se sustituyó únicamente el transporte de módulos/JSON debido a bloqueo HTTP del entorno; no es prueba de despliegue ni de clipboard HTTPS.",
+    "htmlBlob": "fd1a78ae20c83d63a8f5bbcb2da59e75f0521601",
+    "engineBlob": "c63b7a55a71d6340515f8a84824c0f79b90166fa",
+    "checks": [
+      "entradas iniciales vacías",
+      "GPU y sugerencias",
+      "agentes y contexto",
+      "botón copiar o alternativa manual",
+      "4 GiB sin candidato",
+      "8 GiB CPU",
+      "disco insuficiente",
+      "RAM contradictoria",
+      "Apple incompatible con Windows",
+      "Mac unificado",
+      "RAG",
+      "GPU sin confirmación",
+      "móvil sin desbordamiento horizontal"
+    ],
+    "limitations": [
+      "No inferencia Ollama",
+      "No verificación de HTTP de GitHub Pages",
+      "Auditoría arquitectónica parcial"
+    ]
   }
 }
