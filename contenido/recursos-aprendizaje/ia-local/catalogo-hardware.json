@@ -1,218 +1,2796 @@
 {
-  "version": 1,
-  "date": "2026-12-05",
-  "status": "Inventario normalizado de investigación Gemini fase 2, no auditado por SKU. No determina compatibilidad ni VRAM; usuario debe confirmar. Campos agrupados, incompletos o ambiguos se conservan como referencias de búsqueda.",
+  "version": 2,
+  "date": "2026-12-06",
+  "status": "Índice orientativo de nombres de procesadores, no inventario exhaustivo ni auditoría de rendimiento por SKU. Fuentes de familias y especificaciones de Intel, AMD y Apple. La entrada libre siempre está disponible. GPU: referencias de variantes agrupadas; confirmar VRAM y soporte.",
   "cpu": [
     {
-      "name": "Intel Processor N100",
-      "family": "Entrada / Mini-PC",
+      "name": "Intel Core i3-2100",
+      "family": "Core 2ª generación · Escritorio",
       "architecture": "x86-64",
       "sources": [
-        "https://bishalkshah.com.np/blog/ollama-n100-mini-pc-local-ai",
-        "https://bishalkshah.com.np/blog/ollama-vs-lm-studio",
-        "https://www.hackster.io/crtdrops/night-shift-a-local-gemma-writes-my-7-a-m-lab-report-30fabf",
-        "https://github.com/paperless-ngx/paperless-ngx/discussions/13611"
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-2400",
+      "family": "Core 2ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-2500K",
+      "family": "Core 2ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-2600",
+      "family": "Core 2ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-2600K",
+      "family": "Core 2ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-3220",
+      "family": "Core 3ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-3470",
+      "family": "Core 3ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-3570K",
+      "family": "Core 3ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-3770",
+      "family": "Core 3ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-3770K",
+      "family": "Core 3ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-4130",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4440",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4570",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4590",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4690K",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-4770",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-4790",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-4790K",
+      "family": "Core 4ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-5675C",
+      "family": "Core 5ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-5775C",
+      "family": "Core 5ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-6100",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-6400",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-6500",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-6600K",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-6700",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-6700K",
+      "family": "Core 6ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-7100",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-7400",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-7500",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-7600K",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-7700",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-7700K",
+      "family": "Core 7ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-8100",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-8400",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-8500",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-8600K",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-8700",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-8700K",
+      "family": "Core 8ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-9100F",
+      "family": "Core 9ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-9400F",
+      "family": "Core 9ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-9600K",
+      "family": "Core 9ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-9700K",
+      "family": "Core 9ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-9900K",
+      "family": "Core 9ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-10100",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-10100F",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-10400",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-10400F",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-10600K",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-10700",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-10700K",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-10900K",
+      "family": "Core 10ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-11400",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-11400F",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-11600K",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-11700",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-11700K",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-11900K",
+      "family": "Core 11ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-12100",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-12100F",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-12400",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-12400F",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-12500",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-12600K",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-12700",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-12700K",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-12900K",
+      "family": "Core 12ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-13100",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-13100F",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-13400",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-13400F",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-13500",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-13600K",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-13700",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-13700K",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-13900K",
+      "family": "Core 13ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-14100",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-14100F",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-14400",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-14400F",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-14500",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-14600K",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-14700",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-14700K",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-14900K",
+      "family": "Core 14ª generación · Escritorio",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-2310M",
+      "family": "Core 2ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-2410M",
+      "family": "Core 2ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-2630QM",
+      "family": "Core 2ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-3110M",
+      "family": "Core 3ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-3210M",
+      "family": "Core 3ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-3610QM",
+      "family": "Core 3ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-4005U",
+      "family": "Core 4ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4200U",
+      "family": "Core 4ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-4300U",
+      "family": "Core 4ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-4500U",
+      "family": "Core 4ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-4700MQ",
+      "family": "Core 4ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-5005U",
+      "family": "Core 5ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-5200U",
+      "family": "Core 5ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-5500U",
+      "family": "Core 5ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-6006U",
+      "family": "Core 6ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-6200U",
+      "family": "Core 6ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-6500U",
+      "family": "Core 6ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-6700HQ",
+      "family": "Core 6ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-7100U",
+      "family": "Core 7ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-7200U",
+      "family": "Core 7ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-7500U",
+      "family": "Core 7ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-7700HQ",
+      "family": "Core 7ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-8130U",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-8250U",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-8265U",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-8550U",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-8565U",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-8750H",
+      "family": "Core 8ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-9300H",
+      "family": "Core 9ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-9750H",
+      "family": "Core 9ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-9880H",
+      "family": "Core 9ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-1005G1",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-10210U",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1035G1",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-10300H",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-10510U",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1065G7",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-10750H",
+      "family": "Core 10ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-1115G4",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1135G7",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-11400H",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1165G7",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-11800H",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-11980HK",
+      "family": "Core 11ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-1215U",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1235U",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1240P",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-12500H",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1255U",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1260P",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-12700H",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-12900H",
+      "family": "Core 12ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i3-1315U",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1335U",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-1340P",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-13500H",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1355U",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-1360P",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-13700H",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-13900HX",
+      "family": "Core 13ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i5-14450HX",
+      "family": "Core 14ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-14650HX",
+      "family": "Core 14ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i7-14700HX",
+      "family": "Core 14ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Core i9-14900HX",
+      "family": "Core 14ª generación · Notebook",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ],
+      "scope": "nombre de búsqueda; verificar ficha individual"
+    },
+    {
+      "name": "Intel Processor N95",
+      "family": "Serie N",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Processor N97",
+      "family": "Serie N",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Processor N100",
+      "family": "Serie N",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
       ]
     },
     {
       "name": "Intel Processor N150",
-      "family": "Entrada / Mini-PC",
+      "family": "Serie N",
       "architecture": "x86-64",
       "sources": [
-        "https://bishalkshah.com.np/blog/ollama-n100-mini-pc-local-ai"
+        "https://www.intel.com/content/www/us/en/ark.html"
       ]
     },
     {
-      "name": "Intel Core i7-4770",
-      "family": "4.ª generación (Haswell)",
-      "architecture": "x86-64 (Haswell)",
-      "sources": [
-        "https://cpuperf.com/evidence/record/"
-      ]
-    },
-    {
-      "name": "Intel Core i5-8250U",
-      "family": "8.ª generación móvil",
+      "name": "Intel Processor N200",
+      "family": "Serie N",
       "architecture": "x86-64",
       "sources": [
-        "https://huggingface.co/akal-lm/Akal-1B-GGUF?hardware=rtx-5070-mobile-12gb"
+        "https://www.intel.com/content/www/us/en/ark.html"
       ]
     },
     {
-      "name": "Intel Core i5-10210U",
-      "family": "10.ª generación móvil",
+      "name": "Intel Processor N305",
+      "family": "Serie N",
       "architecture": "x86-64",
       "sources": [
-        "https://www.reddit.com/r/LocalLLaMA/comments/1ktqgk0/tested_qwen3_all_models_on_cpu_i510210u_rtx_3060/"
+        "https://www.intel.com/content/www/us/en/ark.html"
       ]
     },
     {
-      "name": "Intel Core Ultra 200V (Serie Lunar Lake)",
-      "family": "Core Ultra Serie 2 (200V)",
-      "architecture": "x86-64 (4 Lion Cove P + 4 Skymont E)",
+      "name": "Intel Processor N350",
+      "family": "Serie N",
+      "architecture": "x86-64",
       "sources": [
-        "https://www.asipartner.com/solutions/intel-core-ultra-200v/",
-        "https://download.intel.com/newsroom/2025/client-computing/f368n4/Intel-Core-Ultra-200V-vPro-Press-Deck.pdf",
-        "https://cdrdv2-public.intel.com/829568/829568-004.pdf"
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Processor N355",
+      "family": "Serie N",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 5 125H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 7 155H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 9 185H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 5 125U",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 7 155U",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 5 225H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 7 255H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 9 285H",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 5 226V",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 7 258V",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 9 288V",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 5 245K",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 7 265K",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Core Ultra 9 285K",
+      "family": "Core Ultra",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html",
+        "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
+      ]
+    },
+    {
+      "name": "Intel Celeron N4020",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Celeron N4500",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Celeron N5100",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Celeron J4125",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Pentium Gold 5405U",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Pentium Gold 7505",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Pentium Silver N5000",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "Intel Pentium Silver N6000",
+      "family": "Entrada",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/ark.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 1200",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 1300X",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 1400",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 1500X",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 1600",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 1600X",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 1700",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 1700X",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 1800X",
+      "family": "Ryzen 1000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 2200G",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 2400G",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 2600",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 2600X",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 2700",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 2700X",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 2200U",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 2500U",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 2700U",
+      "family": "Ryzen 2000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 3100",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 3300X",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 3200G",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3400G",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3500",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3600",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3600X",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 3700X",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "AMD Ryzen 7 3800X",
-      "family": "Ryzen 3000 (escritorio)",
+      "family": "Ryzen 3000",
       "architecture": "x86-64",
       "sources": [
-        "https://www.reddit.com/r/LocalLLaMA/comments/1loywkt/amd_5700g_for_experimenting_with_local_llms/"
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 3900X",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 3950X",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 3200U",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3500U",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 3700U",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 3550H",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 3750H",
+      "family": "Ryzen 3000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 4100",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 4300G",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 4500",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 4600G",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 4700G",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 4300U",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 4500U",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 4600H",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 4700U",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 4800H",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 4800U",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 4900HS",
+      "family": "Ryzen 4000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 5300U",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5500",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "AMD Ryzen 5 5500U",
-      "family": "Ryzen 5000 móvil",
+      "family": "Ryzen 5000",
       "architecture": "x86-64",
       "sources": [
-        "https://github.com/ggml-org/whisper.cpp/issues/89?timeline_page=1"
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5600",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5600X",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "AMD Ryzen 5 5600G",
-      "family": "Ryzen 5000G (escritorio APU)",
+      "family": "Ryzen 5000",
       "architecture": "x86-64",
       "sources": [
-        "https://windowsforum.com/news/amd-igpu-local-llm-performance-ryzen-ai-max-780m-and-vega-7-benchmarks-examined.448009/",
-        "https://www.cnblogs.com/jiftle/p/19766559"
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5600U",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 5600H",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5700G",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5700X",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5700U",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5800X",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5800X3D",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5800H",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 5800U",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 5900X",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 5950X",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 5900HX",
+      "family": "Ryzen 5000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 6600U",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 6600H",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 6800U",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 6800H",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 6900HX",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 6980HX",
+      "family": "Ryzen 6000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 7320U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7520U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7530U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7535HS",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7540U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7640HS",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7640U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7730U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7735HS",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7840U",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7840HS",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7940HS",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7945HX",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7500F",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7600",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 7600X",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7700",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7700X",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 7800X3D",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7900",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7900X",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7950X",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 7950X3D",
+      "family": "Ryzen 7000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 3 8300G",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 8500G",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 8600G",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 8700G",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 8640U",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 8645HS",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 8840U",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 8845HS",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 8945HS",
+      "family": "Ryzen 8000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 5 9600X",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 9700X",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 7 9800X3D",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 9900X",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 9950X",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 9900X3D",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen 9 9950X3D",
+      "family": "Ryzen 9000",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI 5 340",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI 7 350",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI 9 365",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "AMD Ryzen AI 9 HX 370",
-      "family": "Ryzen AI 300 (Strix Point)",
-      "architecture": "x86-64 (4x Zen 5 + 8x Zen 5c, 4 nm, FP8)",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
       "sources": [
-        "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-hx-370.html",
-        "https://www.cpu-monkey.com/en/compare_cpu-amd_ryzen_ai_9_hx_370-vs-amd_ryzen_ai_max_plus_395",
-        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI 9 HX 375",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max 385",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
+      ]
+    },
+    {
+      "name": "AMD Ryzen AI Max 390",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
+      "sources": [
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "AMD Ryzen AI Max+ 395",
-      "family": "Ryzen AI Max 300 (Strix Halo)",
-      "architecture": "x86-64 (16x Zen 5, 4 nm, FP11)",
+      "family": "Ryzen AI",
+      "architecture": "x86-64",
       "sources": [
-        "https://www.notebookcheck.net/AMD-Ryzen-AI-Max-395-Processor-Benchmarks-and-Specs.942323.0.html",
-        "https://www.cpu-monkey.com/en/compare_cpu-amd_ryzen_ai_9_hx_370-vs-amd_ryzen_ai_max_plus_395",
-        "https://www.cpu-world.com/Compare/495/AMD_Ryzen_AI_9_HX_370_vs_AMD_Ryzen_AI_Max+_PRO_395.html",
-        "https://tinycomputers.io/posts/amd-ai-max%2B-395-system-review-a-comprehensive-analysis.html",
-        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
-      ]
-    },
-    {
-      "name": "AMD Ryzen AI Max 390 / Max 385",
-      "family": "Ryzen AI Max 300 (Strix Halo)",
-      "architecture": "x86-64 (Zen 5, 4 nm)",
-      "sources": [
-        "https://www.notebookcheck.net/AMD-Ryzen-AI-Max-395-Processor-Benchmarks-and-Specs.942323.0.html",
-        "https://github.com/ollama/ollama/blob/main/docs/gpu.mdx"
+        "https://www.amd.com/en/products/specifications/processors.html"
       ]
     },
     {
       "name": "Apple M1",
-      "family": "Apple Silicon M1 (2020)",
-      "architecture": "ARM64 (4P + 4E)",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
       "sources": [
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+        "https://www.apple.com/cl/mac/compare/"
       ]
     },
     {
-      "name": "Apple M2 / M3 (base)",
-      "family": "Apple Silicon M2 (2022) / M3 (2023)",
-      "architecture": "ARM64 (4P + 4E)",
+      "name": "Apple M1 Pro",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
       "sources": [
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://modelfit.io/blog/ollama-system-requirements-mac-ram-by-model/"
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M1 Max",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M1 Ultra",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M2",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M2 Pro",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M2 Max",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M2 Ultra",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M3",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M3 Pro",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
+      ]
+    },
+    {
+      "name": "Apple M3 Max",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
+      "sources": [
+        "https://www.apple.com/cl/mac/compare/"
       ]
     },
     {
       "name": "Apple M4",
-      "family": "Apple Silicon M4 (2024)",
-      "architecture": "ARM64 (4P + 6E)",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
       "sources": [
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://www.gptunnel.ru/en/blog/local-ai-on-pc"
+        "https://www.apple.com/cl/mac/compare/"
       ]
     },
     {
       "name": "Apple M4 Pro",
-      "family": "Apple Silicon M4 Pro (2024)",
-      "architecture": "ARM64 (8P+4E o 10P+4E)",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
       "sources": [
-        "https://support.apple.com/en-us/121553",
-        "https://github.com/synchopate/llama-modchip/blob/main/apple-silicon/README.md"
+        "https://www.apple.com/cl/mac/compare/"
       ]
     },
     {
       "name": "Apple M4 Max",
-      "family": "Apple Silicon M4 Max (2024)",
-      "architecture": "ARM64 (10P+4E o 16 núcleos)",
+      "family": "Apple Silicon",
+      "architecture": "ARM64",
       "sources": [
-        "https://support.apple.com/en-us/121553",
-        "https://www.gptunnel.ru/en/blog/local-ai-on-pc"
+        "https://www.apple.com/cl/mac/compare/"
       ]
     },
     {
       "name": "Apple M5",
-      "family": "Apple Silicon M5 (Oct 2025)",
-      "architecture": "ARMv9.2-A (3 nm N3P; 3S+6E o 4S+6E)",
-      "sources": [
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://www.developersdigest.tech/local-models/qwen3-6-35b-a3b"
-      ]
-    },
-    {
-      "name": "Apple M5 Pro",
-      "family": "Apple Silicon M5 Pro (2026)",
-      "architecture": "ARMv9.2-A Fusion dual-die (5S+10P o 6S+12P)",
-      "sources": [
-        "https://support.apple.com/en-us/126318",
-        "https://www.apple.com/cl/macbook-pro/liquid-retina-xdr-display/specs/",
-        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm",
-        "https://en.wikipedia.org/wiki/Apple_M5"
-      ]
-    },
-    {
-      "name": "Apple M5 Max",
-      "family": "Apple Silicon M5 Max (2026)",
-      "architecture": "ARMv9.2-A (6 Super + 12 Performance)",
-      "sources": [
-        "https://support.apple.com/en-us/126318",
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://github.com/ggml-org/llama.cpp/issues/29782"
-      ]
-    },
-    {
-      "name": "Apple M5 Ultra",
-      "family": "Apple Silicon M5 Ultra (2026)",
-      "architecture": "ARMv9.2-A UltraFusion quad-die (10S+20P o 12S+24P)",
-      "sources": [
-        "https://en.wikipedia.org/wiki/Apple_M5",
-        "https://www.promptquorum.com/local-llms/apple-silicon-m5-local-llm"
-      ]
-    },
-    {
-      "name": "Apple M6",
-      "family": "Apple Silicon M6 (2026)",
-      "architecture": "ARM64 (2 Super + 4 Performance + 6 Efficiency)",
-      "sources": [
-        "https://www.apple.com/cl/macbook-pro/liquid-retina-xdr-display/specs/",
-        "https://en.wikipedia.org/wiki/Apple_M5"
-      ]
-    },
-    {
-      "name": "Raspberry Pi 5 SoC",
-      "family": "Raspberry Pi 5",
+      "family": "Apple Silicon",
       "architecture": "ARM64",
       "sources": [
-        "https://www.actian.com/blog/developer/phi-4-mini-vs-gemma-4-vs-qwen3-best-llm-for-raspberry-pi-5/",
-        "https://www.hackster.io/crtdrops/night-shift-a-local-gemma-writes-my-7-a-m-lab-report-30fabf",
-        "https://community.ibm.com/community/user/discussion/granite-40-h-350m-raspberry-pi-5-8gb-ram-preliminary-benchmark"
+        "https://www.apple.com/cl/mac/compare/"
       ]
     }
   ],
