@@ -173,5 +173,27 @@
     ],
     "logicPassed": 32,
     "method": "JavaScript aislado con navigator y WebGL simulados; comprobación de sintaxis y referencias de campos. Sin prueba en navegador real ni en hardware físico."
+  },
+  "localImport": {
+    "date": "2026-12-06",
+    "tests": [
+      "importa valores y conserva unidades",
+      "reconoce nombre CPU de Windows",
+      "reconoce sufijo Radeon",
+      "Linux memoria no redondeada",
+      "Mac sin memoria disponible",
+      "campos personales ajenos rechazados",
+      "valores contradictorios rechazados",
+      "memoria no numérica rechazada",
+      "JSON incompleto rechazado",
+      "entrada demasiado extensa",
+      "contenido no se ejecuta",
+      "GPU inválida",
+      "sistema desconocido",
+      "sin persistencia explícita",
+      "limpieza de texto y resultados",
+      "sin autoaceptar aceleración"
+    ],
+    "method": "Aserciones sintéticas JavaScript; comprobación estática de limpieza y ausencia de APIs de persistencia en el módulo. No equivale a prueba de privacidad del navegador ni ejecución en Windows/macOS."
   }
 }
