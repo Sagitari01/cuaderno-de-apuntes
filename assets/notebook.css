@@ -173,3 +173,35 @@ button, input { font-family:var(--font-body); }
 
 /* Los ocho separadores extra mantienen las pestañas del cuaderno, sin desbordar. */
 @media(min-width:860px){.course-book[data-recursos="true"] .divider-tabs{gap:7px;padding-top:30px;max-height:calc(100vh - 45px);overflow-y:auto;scrollbar-width:thin}.course-book[data-recursos="true"] .divider-tab{min-height:52px;padding:10px 8px;white-space:normal;overflow-wrap:anywhere;flex-shrink:0}.course-book[data-recursos="true"] .divider-tab span{min-width:0}}
+
+/* Recomendador: una ficha del cuaderno, no una página autónoma. */
+.md .ia-local-tool {container-type:inline-size;min-width:0; font-family:var(--font-body);font-size:15px;line-height:1.55}
+.md .ia-local-tool .ia-sheet{margin:20px 0;padding:20px 0;border-top:1px solid var(--color-divider);min-width:0}
+.md .ia-local-tool h2{font:600 24px/1.25 var(--font-heading);margin:0 0 18px}
+.md .ia-local-tool h3{font:600 20px/1.3 var(--font-heading);margin:8px 0 12px;overflow-wrap:anywhere}
+.md .ia-local-tool fieldset{min-width:0;border:0;border-top:1px solid var(--color-divider);margin:0 0 22px;padding:14px 0 0}
+.md .ia-local-tool legend{padding:0 8px 0 0;font-weight:600;color:var(--color-accent-700)}
+.md .ia-local-tool .ia-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;align-items:start}
+.md .ia-local-tool .ia-grid>label{display:grid;grid-template-rows:2.7em 44px auto;align-content:start;min-width:0;gap:6px;margin:0;font-weight:600}
+.md .ia-local-tool .ia-field-title{align-self:end;line-height:1.3;overflow-wrap:anywhere}
+.md .ia-local-tool input:not([type=checkbox]),.md .ia-local-tool select{display:block;width:100%;min-width:0;height:44px;margin:0;padding:9px 10px;border:1px solid var(--color-divider);border-radius:4px;background:var(--paper);color:var(--color-text);font:400 14px var(--font-body)}
+.md .ia-local-tool input[type=checkbox]{accent-color:var(--color-accent);margin-right:6px}
+.md .ia-local-tool small,.md .ia-local-tool .muted{display:block;font:400 13px/1.45 var(--font-body);color:var(--color-neutral-700)}
+.md .ia-local-tool .btn{white-space:normal;max-width:100%;font-family:var(--font-body)}
+.md .ia-local-tool #submit{margin-bottom:10px}
+.md .ia-local-tool details{margin:16px 0;border-bottom:1px solid var(--color-divider);padding:8px 0}
+.md .ia-local-tool summary,.extras-filtros summary{cursor:pointer;font-weight:600;color:var(--color-accent-700)}
+.md .ia-local-tool .result{border:1px solid var(--color-divider);border-left:3px solid var(--color-accent);background:var(--index-paper);padding:16px;margin:14px 0;min-width:0}
+.md .ia-local-tool .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.md .ia-local-tool .metric{border-top:1px solid var(--color-divider);padding-top:8px;min-width:0}
+.md .ia-local-tool .metric strong{display:block;font-size:19px;overflow-wrap:anywhere}
+.md .ia-local-tool progress{display:block;width:100%;height:12px;accent-color:var(--color-accent);margin:12px 0}
+.md .ia-local-tool .command{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0;min-width:0}
+.md .ia-local-tool code{overflow-wrap:anywhere;max-width:100%;white-space:normal}
+.md .ia-local-tool .error{font-weight:600;color:var(--color-text);border-left:3px solid #b0584f;padding-left:10px}
+.md .ia-local-tool [hidden]{display:none!important}
+.md .ia-local-tool :focus-visible{outline:2px solid var(--color-accent-700);outline-offset:2px}
+@container (max-width:480px){.md .ia-local-tool .ia-grid{grid-template-columns:minmax(0,1fr)}.md .ia-local-tool .ia-grid>label{grid-template-rows:auto 44px auto}.md .ia-local-tool .ia-sheet{padding:14px 0}}
+.extras-filtros{padding:16px 0;background:transparent;border:0;border-top:1px solid var(--color-divider);border-radius:0}
+.extras-list{grid-template-columns:minmax(0,1fr);gap:0}
+.extras-list a{background:transparent;border:0;border-bottom:1px solid var(--color-divider);border-radius:0;padding:12px 0}
