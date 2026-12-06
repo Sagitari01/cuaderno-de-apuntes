@@ -205,3 +205,13 @@ button, input { font-family:var(--font-body); }
 .extras-filtros{padding:16px 0;background:transparent;border:0;border-top:1px solid var(--color-divider);border-radius:0}
 .extras-list{grid-template-columns:minmax(0,1fr);gap:0}
 .extras-list a{background:transparent;border:0;border-bottom:1px solid var(--color-divider);border-radius:0;padding:12px 0}
+
+/* Diagnóstico opcional: conserva papel, tinta y tipografía. */
+.md .ia-local-tool .ia-detect{margin:0 0 18px}
+.md .ia-local-tool .ia-detect>.btn{margin:0 8px 8px 0}
+.md .ia-local-tool #diagnostic>label{display:block;font-weight:600;margin:12px 0 6px}
+.md .ia-local-tool #diagRaw{display:block;width:100%;max-width:100%;min-height:140px;resize:vertical;padding:12px;margin:8px 0 12px;border:1px solid var(--color-divider);border-radius:4px;background:var(--paper);color:var(--color-text);font:14px/1.5 var(--font-body)}
+.md .ia-local-tool .ia-diagnostic-code{margin:12px 0;max-height:280px;overflow:auto}
+.md .ia-local-tool .ia-diagnostic-code code{white-space:pre;overflow-wrap:normal}
+.md .ia-local-tool #diagReview,.md .ia-local-tool #detectedPC{border-left:2px solid var(--color-accent);padding:10px 12px;margin:12px 0;overflow-wrap:anywhere}
+.md .ia-local-tool #diagStatus{margin-top:10px;overflow-wrap:anywhere}

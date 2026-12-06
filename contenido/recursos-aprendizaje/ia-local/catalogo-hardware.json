@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "date": "2026-12-06",
-  "status": "Índice orientativo de nombres de procesadores, no inventario exhaustivo ni auditoría de rendimiento por SKU. Fuentes de familias y especificaciones de Intel, AMD y Apple. La entrada libre siempre está disponible. GPU: referencias de variantes agrupadas; confirmar VRAM y soporte.",
+  "status": "310 nombres de búsqueda; 12 fichas parciales contrastadas con documentación específica del fabricante. Los campos null no se verificaron. Ancho de banda nominal, no medido. No implica compatibilidad con Ollama.",
   "cpu": [
     {
       "name": "Intel Core i3-2100",
@@ -21,7 +21,20 @@
         "https://www.intel.com/content/www/us/en/ark.html",
         "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
       ],
-      "scope": "nombre de búsqueda; verificar ficha individual"
+      "scope": "nombre de búsqueda; verificar ficha individual",
+      "specs": {
+        "cores": 4,
+        "threads": 4,
+        "channels": 2,
+        "memory": "DDR3-1066/1333",
+        "bandwidthGBs": 21,
+        "vector": "AVX (sin AVX2)",
+        "microarchitecture": null,
+        "source": "https://www.intel.com/content/www/us/en/products/sku/52207/intel-core-i52400-processor-6m-cache-up-to-3-40-ghz/specifications.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Intel Core i5-2500K",
@@ -161,7 +174,20 @@
         "https://www.intel.com/content/www/us/en/ark.html",
         "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
       ],
-      "scope": "nombre de búsqueda; verificar ficha individual"
+      "scope": "nombre de búsqueda; verificar ficha individual",
+      "specs": {
+        "cores": 4,
+        "threads": 8,
+        "channels": 2,
+        "memory": "DDR3-1333/1600",
+        "bandwidthGBs": 25.6,
+        "vector": "AVX2",
+        "microarchitecture": null,
+        "source": "https://www.intel.com/content/www/us/en/products/sku/75122/intel-core-i74770-processor-8m-cache-up-to-3-90-ghz/specifications.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Intel Core i7-4790",
@@ -601,7 +627,20 @@
         "https://www.intel.com/content/www/us/en/ark.html",
         "https://www.intel.com/content/www/us/en/support/articles/000005505/processors/intel-core-processors.html"
       ],
-      "scope": "nombre de búsqueda; verificar ficha individual"
+      "scope": "nombre de búsqueda; verificar ficha individual",
+      "specs": {
+        "cores": 6,
+        "threads": 12,
+        "channels": 2,
+        "memory": "DDR4-3200 / DDR5-4800",
+        "bandwidthGBs": 76.8,
+        "vector": "AVX2",
+        "microarchitecture": null,
+        "source": "https://www.intel.com/content/www/us/en/products/sku/134586/intel-core-i512400-processor-18m-cache-up-to-4-40-ghz/specifications.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Intel Core i5-12400F",
@@ -1081,7 +1120,20 @@
         "https://www.intel.com/content/www/us/en/ark.html",
         "https://www.intel.com/content/www/us/en/support/articles/000028083/processors.html"
       ],
-      "scope": "nombre de búsqueda; verificar ficha individual"
+      "scope": "nombre de búsqueda; verificar ficha individual",
+      "specs": {
+        "cores": 4,
+        "threads": 8,
+        "channels": 2,
+        "memory": "DDR4-2400 / LPDDR3-2133",
+        "bandwidthGBs": 37.5,
+        "vector": "AVX2",
+        "microarchitecture": null,
+        "source": "https://www.intel.com/content/www/us/en/products/sku/124967/intel-core-i58250u-processor-6m-cache-up-to-3-40-ghz/specifications.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Intel Core i5-8265U",
@@ -1505,7 +1557,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.intel.com/content/www/us/en/ark.html"
-      ]
+      ],
+      "specs": {
+        "cores": 4,
+        "threads": 4,
+        "channels": 1,
+        "memory": "DDR4-3200 / DDR5-4800 / LPDDR5-4800",
+        "bandwidthGBs": null,
+        "vector": "AVX2",
+        "microarchitecture": null,
+        "source": "https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Intel Processor N150",
@@ -2127,7 +2192,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.amd.com/en/products/specifications/processors.html"
-      ]
+      ],
+      "specs": {
+        "cores": 6,
+        "threads": 12,
+        "channels": null,
+        "memory": "DDR4-3200 / LPDDR4-4266",
+        "bandwidthGBs": null,
+        "vector": null,
+        "microarchitecture": null,
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5500u.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "AMD Ryzen 5 5600",
@@ -2151,7 +2229,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.amd.com/en/products/specifications/processors.html"
-      ]
+      ],
+      "specs": {
+        "cores": 6,
+        "threads": 12,
+        "channels": 2,
+        "memory": "DDR4-3200",
+        "bandwidthGBs": null,
+        "vector": null,
+        "microarchitecture": "Zen 3",
+        "source": "https://www.amd.com/en/support/downloads/drivers.html/processors/ryzen/ryzen-5000-series/amd-ryzen-5-5600g.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "AMD Ryzen 5 5600U",
@@ -2415,7 +2506,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.amd.com/en/products/specifications/processors.html"
-      ]
+      ],
+      "specs": {
+        "cores": null,
+        "threads": null,
+        "channels": 2,
+        "memory": "DDR5-5200 (2 módulos); DDR5-3600 (4 módulos)",
+        "bandwidthGBs": null,
+        "vector": "AVX2 / AVX512",
+        "microarchitecture": null,
+        "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-5-7600.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "AMD Ryzen 5 7600X",
@@ -2447,7 +2551,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.amd.com/en/products/specifications/processors.html"
-      ]
+      ],
+      "specs": {
+        "cores": null,
+        "threads": null,
+        "channels": 2,
+        "memory": "DDR5-5200 (2 módulos); DDR5-3600 (4 módulos)",
+        "bandwidthGBs": null,
+        "vector": "AVX2 / AVX512",
+        "microarchitecture": null,
+        "source": "https://www.amd.com/en/products/processors/desktops/ryzen/7000-series/amd-ryzen-7-7800X3d.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "AMD Ryzen 9 7900",
@@ -2639,7 +2756,20 @@
       "architecture": "x86-64",
       "sources": [
         "https://www.amd.com/en/products/specifications/processors.html"
-      ]
+      ],
+      "specs": {
+        "cores": 12,
+        "threads": 24,
+        "channels": null,
+        "memory": null,
+        "bandwidthGBs": null,
+        "vector": "AVX2 / AVX512",
+        "microarchitecture": "4 Zen 5 + 8 Zen 5c",
+        "source": "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series/amd-ryzen-ai-9-hx-370.html",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "AMD Ryzen AI 9 HX 375",
@@ -2679,7 +2809,20 @@
       "architecture": "ARM64",
       "sources": [
         "https://www.apple.com/cl/mac/compare/"
-      ]
+      ],
+      "specs": {
+        "cores": 8,
+        "threads": null,
+        "channels": null,
+        "memory": "Memoria unificada",
+        "bandwidthGBs": null,
+        "vector": null,
+        "microarchitecture": "4 núcleos de rendimiento + 4 de eficiencia (MacBook Air 2020)",
+        "source": "https://support.apple.com/en-ie/111883",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Apple M1 Pro",
@@ -2767,7 +2910,20 @@
       "architecture": "ARM64",
       "sources": [
         "https://www.apple.com/cl/mac/compare/"
-      ]
+      ],
+      "specs": {
+        "cores": 10,
+        "threads": null,
+        "channels": null,
+        "memory": "Memoria unificada",
+        "bandwidthGBs": 120,
+        "vector": null,
+        "microarchitecture": "Mac mini 2024 (configuración de referencia)",
+        "source": "https://support.apple.com/en-lamr/121555",
+        "checkedAt": "2026-12-06",
+        "evidence": "manufacturer",
+        "benchmark": null
+      }
     },
     {
       "name": "Apple M4 Pro",
