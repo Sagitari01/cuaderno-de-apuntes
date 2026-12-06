@@ -28,7 +28,7 @@ Datos consultados el 05-12-2026; la memoria durante inferencia es mayor que el t
 
 ## Recursos disponibles
 
-- [Recomendador interactivo](contenido/recursos-aprendizaje/ia-local/index.html).
+- [Recomendador interactivo](#/recursos/ia-local-recomendador).
 - [Catálogo activo de generación (JSON)](contenido/recursos-aprendizaje/ia-local/catalogo-modelos.json).
 - [Catálogo separado de embeddings (JSON)](contenido/recursos-aprendizaje/ia-local/catalogo-embeddings.json).
 - [Biblioteca oficial de Ollama](https://ollama.com/library).
