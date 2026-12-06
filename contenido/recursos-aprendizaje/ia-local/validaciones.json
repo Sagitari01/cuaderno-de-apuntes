@@ -126,5 +126,32 @@
       "No verificación de HTTP de GitHub Pages",
       "Auditoría arquitectónica parcial"
     ]
+  },
+  "integration04": {
+    "date": "2026-12-06",
+    "logicPassed": 32,
+    "syntax": "DC class and native form module parse successfully; all referenced IDs and 10 cross-links registered.",
+    "layout": {
+      "method": "Chromium on representative notebook shell reproducing notebook palette, responsive dimensions and new form grid rules. Not the deployed app or full DC runtime.",
+      "viewports": [
+        1366,
+        1024,
+        390
+      ],
+      "inputHeightPx": 44,
+      "pairedInputsAligned": true,
+      "horizontalOverflow": false
+    },
+    "editorial": {
+      "iaNotesReviewed": 8,
+      "independentExamples": true,
+      "linksSameTab": true,
+      "previousResourcesCorrected": 5
+    },
+    "hardware": {
+      "cpuNames": 310,
+      "gpuEntries": 44,
+      "scope": "Search suggestions only; no SKU-level performance audit"
+    }
   }
 }
