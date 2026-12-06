@@ -1,6 +1,6 @@
-# IA local y agentes — versión 0.2
+# IA local y agentes — beta 0.3
 
-Fecha: 05-12-2026. Estado: rama de revisión, no publicar en main sin validar interfaz y datos.
+Fecha: 05-12-2026. Estado: beta educativa de alcance limitado; estimaciones orientativas y atributos parcialmente auditados.
 
 ## Abrir en local
 
@@ -29,3 +29,7 @@ Pendientes: validar atributos exactos por etiqueta y digest, ampliar modelos y a
 - 7 etiquetas de embeddings en catálogo separado; RAG experimental reserva 2,5 GiB de RAM y espacio adicional para qwen3-embedding:0.6b, fragmentos de 512 tokens y una solicitud. Supuesto de diseño sin medición. No suma RAM/VRAM ni garantiza coexistencia de modelos.
 - Autocompletado manual de CPU/GPU: sugerencias agrupadas del inventario. No asigna VRAM ni promete aceleración por nombre. Se exige confirmación del usuario.
 - 32 comprobaciones lógicas acumuladas superadas. Sintaxis del módulo del formulario y referencias de IDs comprobadas; sin navegador real ni pruebas Ollama.
+
+## Beta 0.3
+
+Prueba visual real con Chromium offline (escritorio claro y móvil oscuro), 13 comprobaciones superadas sin errores de página. El HTML y el motor corresponden a blobs verificados de GitHub; las proyecciones de catálogo utilizadas coinciden por checksum. El entorno bloquea la navegación HTTP incluso a localhost, por lo que se inyectó únicamente el transporte local de datos y módulos. Pendiente verificar el sitio servido por GitHub Pages. 32 comprobaciones lógicas reejecutadas. Se eliminaron valores predeterminados de RAM, disco y VRAM, y se explica cómo ajustar el contexto en Ollama. No se descargaron ni ejecutaron modelos. Beta orientativa, no certificación de compatibilidad.
