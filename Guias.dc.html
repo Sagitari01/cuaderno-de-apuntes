@@ -118,8 +118,8 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
               <span class="folder-open">Abrir cuaderno</span>
             </a>
           </sc-for>
+          <sc-if value="{{ hayRecursos }}"><a href="#/recursos" class="course-folder"><span class="folder-label">RECURSOS</span><span class="eyebrow">{{ recursosResumen }}</span><h3>Más allá de la clase</h3><p>Trucos, atajos, IA local, videoteca y recursos para aprender a tu ritmo.</p><span class="folder-open">Abrir cuaderno</span></a></sc-if>
         </div>
-        <sc-if value="{{ hayRecursos }}"><section class="home-extras" aria-labelledby="extras-titulo"><h2 id="extras-titulo">Más allá de la clase</h2><p class="intro-text">Pequeños descubrimientos para seguir aprendiendo.</p><a href="#/recursos" class="course-folder extras-folder"><span class="folder-label">RECURSOS</span><span class="eyebrow">{{ recursosResumen }}</span><h3>Tu caja de herramientas</h3><p>Trucos, atajos, videoteca, prácticas y soluciones explicadas desde cero.</p><span class="folder-open">Abrir recursos de aprendizaje <span aria-hidden="true">↗</span></span></a></section></sc-if>
         <div class="home-footnote"><span class="hand-note">Siempre hay una página más.</span><p>{{ sitioSub }}</p></div>
       </div>
     </main>
@@ -161,8 +161,8 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
               <sc-if value="{{ hasCont }}"><a class="start-note" href="{{ cont.href }}"><span class="eyebrow">EMPIEZA POR AQUÍ</span><strong>{{ cont.titulo }}</strong><span class="start-action">Abrir primer apunte</span></a></sc-if>
               <h2>Los separadores de tu cuaderno</h2>
               <p class="section-help">{{ sectionHelp }}</p>
-              <sc-if value="{{ isRecursos }}"><section class="extras-filtros" aria-label="Explorar recursos"><h2>Encuentra lo que necesitas</h2><div class="extras-filter-row"><label>Tecnología<select value="{{ recursoTech }}" onChange="{{ onRecursoTech }}"><option value="">Todas</option><sc-for list="{{ tecnologias }}" as="t"><option value="{{ t }}">{{ t }}</option></sc-for></select></label><label>Nivel<select value="{{ recursoNivel }}" onChange="{{ onRecursoNivel }}"><option value="">Todos</option><option value="Principiante">Principiante</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select></label></div><p class="section-help" aria-live="polite">{{ recursoCount }}</p><div class="extras-list"><sc-for list="{{ recursosFiltrados }}" as="r"><a href="{{ r.href }}"><span class="eyebrow">{{ r.categoria }} · {{ r.nivel }}</span><strong>{{ r.titulo }}</strong><small>{{ r.tecnologiasTxt }}</small></a></sc-for></div><sc-if value="{{ recursosVacios }}"><p>No hay recursos con estos filtros. Prueba otra tecnología o nivel.</p></sc-if></section></sc-if>
               <div class="section-list"><sc-for list="{{ semanas }}" as="s"><a class="section-row" href="{{ s.href }}"><span class="section-number">{{ s.num }}</span><span><strong>{{ s.titulo }}</strong><span>{{ s.tema }}</span></span><small>{{ s.countTxt }}</small></a></sc-for></div>
+              <sc-if value="{{ isRecursos }}"><details class="extras-filtros"><summary>Buscar recursos por tecnología o nivel</summary><div class="extras-filter-row"><label>Tecnología<select value="{{ recursoTech }}" onChange="{{ onRecursoTech }}"><option value="">Todas</option><sc-for list="{{ tecnologias }}" as="t"><option value="{{ t }}">{{ t }}</option></sc-for></select></label><label>Nivel<select value="{{ recursoNivel }}" onChange="{{ onRecursoNivel }}"><option value="">Todos</option><option value="Principiante">Principiante</option><option value="Intermedio">Intermedio</option><option value="Avanzado">Avanzado</option></select></label></div><p class="section-help" aria-live="polite">{{ recursoCount }}</p><div class="extras-list"><sc-for list="{{ recursosFiltrados }}" as="r"><a href="{{ r.href }}"><span class="eyebrow">{{ r.categoria }} · {{ r.nivel }}</span><strong>{{ r.titulo }}</strong><small>{{ r.tecnologiasTxt }}</small></a></sc-for></div><sc-if value="{{ recursosVacios }}"><p>No hay recursos con estos filtros. Prueba otra tecnología o nivel.</p></sc-if></details></sc-if>
             </section>
           </sc-if>
           <sc-if value="{{ isMaterial }}">
@@ -243,6 +243,19 @@ class Component extends DCLogic {
     if (tituloRepetido?.tagName === 'H1' && tituloRepetido.textContent.trim() === m.titulo.trim()) tituloRepetido.remove();
     if (raw.includes("<!-- secciones: desplegables -->")) this.crearSecciones(el);
     this.mejorar(el);
+    const tool = el.querySelector("[data-ia-local-tool]");
+    if (tool) this.cargarRecomendador(tool);
+  }
+  async cargarRecomendador(tool) {
+    try {
+      const base = "contenido/recursos-aprendizaje/ia-local/";
+      const [response, mod] = await Promise.all([fetch(base + "formulario.html"), import(new URL(base + "formulario.mjs", document.baseURI).href)]);
+      if (!response.ok) throw Error("HTTP " + response.status);
+      const markup = await response.text();
+      if (!tool.isConnected) return;
+      tool.innerHTML = markup;
+      await mod.mount(tool);
+    } catch (e) { if (tool.isConnected) tool.textContent = "No se pudo cargar el recomendador. Actualiza el cuaderno para reintentar."; }
   }
   crearSecciones(el) {
     const elementos = Array.from(el.children);
@@ -281,7 +294,7 @@ class Component extends DCLogic {
   }
   esquinas() { return '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'; }
   mejorar(el) {
-    el.querySelectorAll('a[href]').forEach(a => { if (this.state.route.curso === 'recursos' && a.getAttribute('href').startsWith('#/')) return; a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+    el.querySelectorAll('a[href]').forEach(a => { if (this.state.route.curso === 'recursos' || a.getAttribute('href').startsWith('#/')) { a.removeAttribute('target'); return; } a.target = '_blank'; a.rel = 'noopener noreferrer'; });
     el.querySelectorAll('pre > code.language-ejercicio, pre > code.language-nota').forEach(code => {
       const ej = code.classList.contains('language-ejercicio');
       const d = document.createElement('div');
