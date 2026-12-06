@@ -1,5 +1,5 @@
 export function cpuProfile(records, input) {
- const normalize=s=>String(s??"").toLowerCase().replace(/[®™]/g,"").replace(/\s+/g," ").trim();
+ const normalize=s=>String(s??"").toLowerCase().replace(/[®™]/g,"").replace(/\((r|tm)\)/gi,"").replace(/^\d+(st|nd|rd|th)\s+gen\s+/i,"").replace(/\s+cpu\b/i,"").replace(/\s+@\s*\d+(?:\.\d+)?\s*ghz.*$/i,"").replace(/\s+with\s+(?:radeon|graphics).+$/i,"").replace(/\s+/g," ").trim();
  const key=normalize(input);
  if(!key)return null;
  const matches=records.filter(r=>normalize(r.name)===key);
