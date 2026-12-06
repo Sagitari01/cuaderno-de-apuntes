@@ -1,7 +1,7 @@
 {
-  "version": 5,
+  "version": 6,
   "fecha": "2026-12-05",
-  "estado": "35 recursos (28 anteriores + 7 de IA local); recomendador 0.2 en revisión",
+  "estado": "36 recursos; recomendador integrado en el cuaderno",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -588,6 +588,23 @@
         "https://ollama.com/library/qwen2.5-coder/tags",
         "https://ollama.com/library/phi4-mini/tags",
         "https://ollama.com/library/qwen3/tags"
+      ]
+    },
+    {
+      "id": "ia-local-recomendador",
+      "titulo": "¿Qué IA puede ejecutar mi computador?",
+      "tipo": "ejercicio",
+      "archivo": "recursos-aprendizaje/ia-local-recomendador.md",
+      "nuevo": true,
+      "tecnologias": [
+        "IA",
+        "Ollama"
+      ],
+      "nivel": "Principiante",
+      "categoria": "IA local y agentes",
+      "fuentes": [
+        "https://ollama.com/library",
+        "https://docs.ollama.com/gpu"
       ]
     }
   ]
