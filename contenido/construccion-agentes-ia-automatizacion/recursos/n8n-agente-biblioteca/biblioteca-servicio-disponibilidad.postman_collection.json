@@ -1,0 +1,104 @@
+{
+  "info": {
+    "name": "Biblioteca | Servicio reutilizable | Pruebas GET",
+    "_postman_id": "6b9a5255-6c98-4c12-908e-c1ae9123e1da",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Pruebas directas del servicio sin utilizar Groq. Publicar el workflow antes de ejecutar."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5678"
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - El principito",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/disponibilidad?titulo=El%20principito"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test(\"Contrato\", () => { pm.expect(r).to.have.property(\"estado\"); pm.expect(r).to.have.property(\"titulo\"); });",
+              "pm.test(\"Libro existente y estado válido\", () => { pm.expect([\"disponible\", \"no_disponible\"]).to.include(r.estado); pm.expect(r.titulo).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 - La tregua",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/disponibilidad?titulo=La%20tregua"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test(\"Contrato\", () => { pm.expect(r).to.have.property(\"estado\"); pm.expect(r).to.have.property(\"titulo\"); });",
+              "pm.test(\"Libro existente y estado válido\", () => { pm.expect([\"disponible\", \"no_disponible\"]).to.include(r.estado); pm.expect(r.titulo).to.be.a(\"string\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 - Inexistente",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/disponibilidad?titulo=Libro%20ficticio%20XYZ-999"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+              "const r = pm.response.json();",
+              "pm.test(\"Contrato\", () => { pm.expect(r).to.have.property(\"estado\"); pm.expect(r).to.have.property(\"titulo\"); });",
+              "pm.test(\"Estado\", () => pm.expect(r.estado).to.eql(\"no_encontrado\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 - Sin titulo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/webhook/biblioteca/disponibilidad?titulo="
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));",
+              "const r = pm.response.json();",
+              "pm.test(\"Contrato\", () => { pm.expect(r).to.have.property(\"estado\"); pm.expect(r).to.have.property(\"titulo\"); });",
+              "pm.test(\"Estado\", () => pm.expect(r.estado).to.eql(\"consulta_invalida\"));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

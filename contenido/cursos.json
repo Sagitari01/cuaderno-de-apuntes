@@ -203,6 +203,26 @@
           ]
         },
         {
+          "titulo": "Semana 5",
+          "tema": "Agentes IA, herramientas, memoria y consultas a fuentes externas",
+          "materiales": [
+            {
+              "id": "n8n-agente-biblioteca",
+              "titulo": "Agentes IA en n8n: herramientas, memoria y API",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/28-n8n-agente-biblioteca.md",
+              "nuevo": true,
+              "tecnologias": [
+                "n8n",
+                "Groq",
+                "Postman",
+                "PostgreSQL"
+              ],
+              "nivel": "Intermedio"
+            }
+          ]
+        },
+        {
           "titulo": "Extra",
           "tema": "Material complementario",
           "tipo": "extra",

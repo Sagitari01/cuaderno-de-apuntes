@@ -1,0 +1,266 @@
+{
+  "name": "Biblioteca | Servicio reutilizable | Disponibilidad",
+  "nodes": [
+    {
+      "name": "Recibir titulo",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "biblioteca/disponibilidad",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "3fc148ae-b878-4ceb-a113-3eb279042720",
+      "webhookId": "2c0722c5-b738-4125-be05-89bf0a8103ee"
+    },
+    {
+      "name": "Validar titulo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const titulo = typeof $json.query?.titulo === 'string' ? $json.query.titulo.trim() : '';\nconst valido = titulo.length > 0 && titulo.length <= 200;\nreturn [{json:{titulo,valido,httpStatus:400,respuesta:{estado:'consulta_invalida',titulo:null}}}];"
+      },
+      "id": "acb3a81d-f0e9-4fb9-8a70-a6d4759b1452"
+    },
+    {
+      "name": "Titulo valido",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "3201ba96-3936-4350-b225-6c5fed402bf4",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4e34262a-d7f9-45d1-bf25-c28be01d0769"
+    },
+    {
+      "name": "Consultar PostgreSQL",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        730,
+        -120
+      ],
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "WITH coincidencias AS (\n  SELECT l.id, l.titulo,\n    NOT EXISTS (SELECT 1 FROM prestamos p\n      WHERE p.libro_id = l.id AND p.devuelto = false) AS disponible\n  FROM libros l\n  WHERE lower(trim(l.titulo)) = lower(trim($1::text))\n)\nSELECT CASE\n    WHEN count(*) = 0 THEN 'no_encontrado'\n    WHEN count(*) > 1 THEN 'ambiguo'\n    WHEN bool_or(disponible) THEN 'disponible'\n    ELSE 'no_disponible'\n  END AS estado,\n  CASE WHEN count(*) = 1 THEN max(titulo) END AS titulo\nFROM coincidencias;",
+        "options": {
+          "queryReplacement": "={{ [$json.titulo] }}"
+        }
+      },
+      "id": "7d1ce3f4-8322-4492-a184-ecee4b0c8f1f",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "name": "Preparar resultado",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        -120
+      ],
+      "parameters": {
+        "jsCode": "const estado = $json.estado;\nconst titulo = $json.titulo ?? null;\nconst valido = ['disponible','no_disponible','no_encontrado','ambiguo'].includes(estado) && (['disponible','no_disponible'].includes(estado) ? typeof titulo === 'string' && titulo.length > 0 : titulo === null);\nreturn [{json:{httpStatus:valido?200:502,respuesta:valido?{estado,titulo}:{estado:'error_servicio',titulo:null}}}];"
+      },
+      "id": "41f03671-9afc-4d95-b094-7084aa1ced2f"
+    },
+    {
+      "name": "Error PostgreSQL",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        980,
+        100
+      ],
+      "parameters": {
+        "jsCode": "return [{json:{httpStatus:502,respuesta:{estado:'error_servicio',titulo:null}}}];"
+      },
+      "id": "b273773b-0825-4780-8df0-60283779f9e5"
+    },
+    {
+      "name": "Responder disponibilidad",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1270,
+        0
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.respuesta }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus }}"
+        }
+      },
+      "id": "217e60ea-518f-48fb-96e9-df338a1e2a2f"
+    },
+    {
+      "name": "Nota 1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -80,
+        -300
+      ],
+      "parameters": {
+        "width": 650,
+        "height": 460,
+        "color": 5,
+        "content": "## 1 · Entrada HTTP\nGET biblioteca/disponibilidad?titulo=...\nValidación determinista. Sin IA."
+      },
+      "id": "34db15cd-106b-495e-87c0-5992693ab9ed"
+    },
+    {
+      "name": "Nota 2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        610,
+        -300
+      ],
+      "parameters": {
+        "width": 540,
+        "height": 500,
+        "color": 4,
+        "content": "## 2 · Regla de negocio (semana 4)\nReutilizamos la consulta SQL parametrizada original. Un préstamo con devuelto=false bloquea la disponibilidad. Selecciona la credencial PostgreSQL del laboratorio."
+      },
+      "id": "0bdb1140-5d5a-40ed-b1de-1ee7095d02ff"
+    },
+    {
+      "name": "Nota 3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1190,
+        -300
+      ],
+      "parameters": {
+        "width": 310,
+        "height": 460,
+        "color": 7,
+        "content": "## 3 · Contrato del servicio\nDevuelve estado y título. HTTP 200, 400 o 502. Sin datos de lectores. El agente consume esta API."
+      },
+      "id": "205f0300-482e-449c-8bb2-8e3f7e0ce2e1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Recibir titulo": {
+      "main": [
+        [
+          {
+            "node": "Validar titulo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar titulo": {
+      "main": [
+        [
+          {
+            "node": "Titulo valido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Titulo valido": {
+      "main": [
+        [
+          {
+            "node": "Consultar PostgreSQL",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar PostgreSQL": {
+      "main": [
+        [
+          {
+            "node": "Preparar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Error PostgreSQL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar resultado": {
+      "main": [
+        [
+          {
+            "node": "Responder disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error PostgreSQL": {
+      "main": [
+        [
+          {
+            "node": "Responder disponibilidad",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "tags": []
+}
