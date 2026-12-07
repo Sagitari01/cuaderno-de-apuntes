@@ -22,6 +22,16 @@ Al finalizar podrás distinguir una cadena de un agente, configurar AI Agent y u
 
 Una cadena sigue pasos definidos; un agente selecciona herramientas dentro de los límites que se le conceden. La memoria no reemplaza PostgreSQL y el prompt no es una barrera de autorización.
 
+### Simulaciones interactivas: memoria y selección de herramientas
+
+En la variante API con Postman, la aplicación cliente conserva el `sessionId` para identificar la conversación. Simple Memory recupera la ventana de contexto; el agente recibe el mensaje, las instrucciones del sistema y la definición de la herramienta. El servicio reutilizable consulta PostgreSQL y aplica las reglas de negocio. La memoria no certifica disponibilidad actual.
+
+<iframe src="contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/simulaciones-agente.html" title="Simulaciones interactivas de memoria y selección de herramientas" loading="lazy" style="width:100%;height:1120px;border:1px solid var(--color-divider)"></iframe>
+
+[Abrir simulaciones en una página independiente](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/simulaciones-agente.html).
+
+Las simulaciones son conceptuales: no llaman a Groq ni a n8n.
+
 ## 3. Arquitectura del laboratorio
 
 ```text
