@@ -25,7 +25,7 @@ Una cadena puede formar parte de un proceso con herramientas externas, pero no t
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/canvas.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Ejecución real del agente: entrada y validación, AI Agent, Groq, Simple Memory, Code Tool y respuesta HTTP."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/canvas.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ejecución real del agente: entrada y validación, AI Agent, Groq, Simple Memory, Code Tool y respuesta HTTP.</figcaption></figure>
 
 
-<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/arquitectura-post-get.svg" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Postman envía un POST. El flujo valida entradas, llama al agente con Groq y memoria de sesión y devuelve JSON. Para consultar un libro, el Code Tool llama al flujo GET, que consulta PostgreSQL y devuelve el resultado al agente."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/arquitectura-post-get.svg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar esquema del agente" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Arquitectura de los dos workflows: el POST conversa y responde; el GET consulta disponibilidad sin IA.</figcaption></figure>
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/flujo-agente-memoria-herramienta.png" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Postman envía un POST. El flujo valida entradas, llama al agente con Groq y memoria de sesión y devuelve JSON. Para consultar un libro, el Code Tool llama al flujo GET, que consulta PostgreSQL y devuelve el resultado al agente."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/flujo-agente-memoria-herramienta.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar esquema del agente" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Lámina conceptual: el agente interpreta la pregunta y, cuando corresponde, llama al servicio GET de disponibilidad. PostgreSQL devuelve los datos al Code Tool, que los entrega al agente. Una solicitud inválida se responde con HTTP 400 antes de llegar al agente.</figcaption></figure>
 
 
 | Componente | Responsabilidad |
@@ -49,7 +49,7 @@ Ejemplo: ante “¿Y sigue disponible?”, el agente debe recuperar el título i
 
 ### Práctica interactiva
 
-<iframe src="contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/simulaciones-agente.html" title="Tres simulaciones interactivas: ventana de contexto, selección de herramientas y ciclo del agente" loading="lazy" style="display:block;width:100%;height:1700px;border:1px solid var(--color-divider)"></iframe>
+<iframe src="contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/simulaciones-agente.html" title="Tres simulaciones interactivas: ventana de contexto, selección de herramientas y ciclo del agente" loading="lazy" style="display:block;width:100%;height:2200px;border:0;background:transparent"></iframe>
 
 [Abrir las simulaciones en una página independiente](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/simulaciones-agente.html). Puedes cambiar el tamaño de la ventana, avanzar entre turnos, elegir solicitudes y recorrer el ciclo de invocación. No consumen tokens.
 
@@ -377,6 +377,18 @@ return emitir(502,'servicio_no_disponible','No se pudo verificar el estado en la
 Una aplicación puede crear una sesión por conversación, enviar cada mensaje por POST y presentar el JSON recibido. Otra aplicación puede usar una nueva sesión en cada petición si no necesita memoria. El agente no tiene por qué ser un chatbot: puede consultar una solicitud, un ticket, un estado de inventario o un documento a través de una herramienta con permisos delimitados.
 
 Para producción: autenticación en webhooks, autorización por usuario y sesión, identificadores generados o vinculados en servidor, acceso de solo lectura a PostgreSQL, controles de red, cuotas y registros protegidos. No basta conocer un sessionId para poder acceder a un chat ajeno. No enviar datos de clientes, credenciales ni información bancaria real a un proveedor de IA sin autorización. No confiar solo en el System Message como medida de seguridad.
+
+### Preguntas que surgieron durante la ayudantía
+
+| Pregunta | Para tener en cuenta |
+|---|---|
+| ¿Podemos usar Google Sheets como memoria? | Sí, como almacenamiento de historial. Habría que guardar los mensajes por sesión y recuperar los turnos correspondientes para entregarlos al modelo. No es un reemplazo directo de Simple Memory. |
+| ¿Podemos utilizar SQL como memoria? | Sí. Postgres Chat Memory permite almacenar el historial de cada conversación en PostgreSQL. La persistencia y la ventana de contexto son conceptos distintos. |
+| ¿Es lo mismo la memoria que RAG? | No. La memoria conversacional recupera el historial; RAG recupera conocimiento relevante desde documentos u otras fuentes. Una herramienta SQL puede consultar el estado actual del negocio. |
+| ¿Una temperatura cercana a cero evita las alucinaciones? | Puede reducir variabilidad, pero no garantiza exactitud. Debemos comprobar los datos recuperados y validar las respuestas. |
+| ¿Cómo se relaciona con los agentes personales? | Los agentes personales son una aplicación de estos conceptos: instrucciones, contexto, herramientas y tareas. En este laboratorio implementamos un agente deliberadamente acotado. |
+
+Estas preguntas son material de refuerzo, no una indicación de que se implementaron RAG, memoria persistente o agentes personales durante esta sesión.
 
 ## 11. Actividad práctica · Tu propio agente acotado
 
