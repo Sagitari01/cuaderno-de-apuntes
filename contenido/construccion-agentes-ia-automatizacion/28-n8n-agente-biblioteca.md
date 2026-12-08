@@ -25,17 +25,7 @@ Una cadena puede formar parte de un proceso con herramientas externas, pero no t
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/canvas.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Ejecución real del agente: entrada y validación, AI Agent, Groq, Simple Memory, Code Tool y respuesta HTTP."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/canvas.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ejecución real del agente: entrada y validación, AI Agent, Groq, Simple Memory, Code Tool y respuesta HTTP.</figcaption></figure>
 
 
-```text
-Postman → POST /biblioteca/agente → validar → IF → AI Agent
-                                                ├─ Groq Chat Model
-                                                ├─ Simple Memory (sessionId)
-                                                └─ consultar_disponibilidad (Code Tool)
-                                                        ↓ GET
-                           servicio reutilizable /biblioteca/disponibilidad
-                                                        ↓
-                                             SQL parametrizado · PostgreSQL
-AI Agent → Preparar respuesta → Respond to Webhook → JSON
-```
+<figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/arquitectura-post-get.svg" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Postman envía un POST. El flujo valida entradas, llama al agente con Groq y memoria de sesión y devuelve JSON. Para consultar un libro, el Code Tool llama al flujo GET, que consulta PostgreSQL y devuelve el resultado al agente."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/arquitectura-post-get.svg" target="_blank" rel="noopener noreferrer" aria-label="Ampliar esquema del agente" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Arquitectura de los dos workflows: el POST conversa y responde; el GET consulta disponibilidad sin IA.</figcaption></figure>
 
 
 | Componente | Responsabilidad |
