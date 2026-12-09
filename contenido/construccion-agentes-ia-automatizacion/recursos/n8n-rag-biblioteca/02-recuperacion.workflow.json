@@ -1,0 +1,232 @@
+{
+  "name": "Biblioteca | 29B | Recuperación semántica",
+  "nodes": [
+    {
+      "parameters": {
+        "path": "biblioteca/reglamento",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        192
+      ],
+      "id": "2b16d9f0-c4bb-42e1-9033-fa06875364c3",
+      "name": "Recibir consulta"
+    },
+    {
+      "parameters": {
+        "jsCode": "const q=typeof $json.query?.q==='string'?$json.query.q.trim():'';\nconst valido=q.length>0&&q.length<=500;\nreturn [{json:{q,valido,httpStatus:400,respuesta:{estado:'consulta_invalida',fragmentos:[]}}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        224,
+        192
+      ],
+      "id": "d5096f59-1144-431f-8571-16c19270a10e",
+      "name": "Validar consulta"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "54483893-72ac-4d73-94b2-6ec5549f3781",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        464,
+        192
+      ],
+      "id": "b7780942-3e63-449c-9836-c2e8b7e6b136",
+      "name": "Consulta valida"
+    },
+    {
+      "parameters": {
+        "mode": "load",
+        "tableName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "biblioteca_documentos",
+          "cachedResultName": "biblioteca_documentos"
+        },
+        "prompt": "={{ $json.q }}",
+        "topK": 3,
+        "options": {
+          "queryName": "match_biblioteca_documentos"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1,
+      "position": [
+        704,
+        80
+      ],
+      "id": "13b8a742-9e77-47a1-a07c-01cfbbecb622",
+      "name": "Buscar fragmentos",
+      "alwaysOutputData": true,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": "embeddinggemma:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        704,
+        336
+      ],
+      "id": "9008ca8f-0b24-496c-ac9b-899cbcf97bbf",
+      "name": "Embeddings Ollama"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items=$input.all().map(i=>i.json);\nconst error=items.some(x=>x.error);\nconst fragmentos=[];\nfor (const row of items) {\n const d=row.document??row;\n const texto=d.pageContent??d.content??d.text;\n if(typeof texto!=='string'||!texto.trim()) continue;\n const ids=[...new Set(texto.match(/REG-0[1-6]/g)??[])];\n if(!ids.length) continue;\n fragmentos.push({texto,ids,metadata:d.metadata??{},similitud:typeof row.score==='number'?row.score:typeof row.similarity==='number'?row.similarity:null});\n}\nreturn [{json:{httpStatus:error?503:200,respuesta:{estado:error?'error_servicio':'ok',fragmentos:error?[]:fragmentos}}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        976,
+        80
+      ],
+      "id": "69ee8d42-f486-4fce-b522-2ba33aa9d9af",
+      "name": "Normalizar fragmentos"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.respuesta }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus }}"
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1232,
+        192
+      ],
+      "id": "8d0ec265-0b8b-47cb-bcbe-19647044c139",
+      "name": "Responder busqueda"
+    },
+    {
+      "parameters": {
+        "content": "## B · Recuperación independiente\nGET /webhook/biblioteca/reglamento?q=...\nConsulta semántica de solo lectura. No usa Groq. Publicar localmente antes de probar C. Verificar salida real de Get Many.",
+        "height": 681,
+        "width": 1676,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -144,
+        -144
+      ],
+      "id": "93168da7-6bb5-4903-809c-7a48a294d33e",
+      "name": "Nota consulta"
+    }
+  ],
+  "connections": {
+    "Recibir consulta": {
+      "main": [
+        [
+          {
+            "node": "Validar consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar consulta": {
+      "main": [
+        [
+          {
+            "node": "Consulta valida",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consulta valida": {
+      "main": [
+        [
+          {
+            "node": "Buscar fragmentos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Buscar fragmentos",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar fragmentos": {
+      "main": [
+        [
+          {
+            "node": "Normalizar fragmentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar fragmentos": {
+      "main": [
+        [
+          {
+            "node": "Responder busqueda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

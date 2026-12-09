@@ -1,0 +1,185 @@
+{
+  "name": "Biblioteca | 29A | Ingesta RAG",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        32,
+        224
+      ],
+      "id": "b69fda73-ab04-4db9-8990-7a43c93e343f",
+      "name": "Iniciar ingesta"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{texto:\"[REG-01 | Préstamos | versión 1]\\nEn la Biblioteca Horizonte (ficticia), el plazo de préstamo de libros generales es de 14 días corridos. Cada lector puede tener hasta tres libros prestados simultáneamente. Los ejemplares de referencia solo se consultan en sala.\\n\\n[REG-02 | Renovaciones | versión 1]\\nUn préstamo de un libro general puede renovarse una sola vez por siete días corridos, si no tiene reservas de otros lectores y no está vencido. La renovación debe solicitarse al personal antes de la fecha de vencimiento. El asistente no modifica préstamos.\\n\\n[REG-03 | Devoluciones | versión 1]\\nLos libros se devuelven en el mesón de atención durante el horario de apertura. El personal verifica el estado físico y registra la devolución. El asistente no confirma que una devolución haya sido registrada sin consultar el sistema correspondiente.\\n\\n[REG-04 | Horarios | versión 1]\\nLa biblioteca abre de lunes a viernes de 09:00 a 18:00. Los sábados abre de 10:00 a 13:00. Los domingos y festivos permanece cerrada. Estas reglas son datos ficticios del laboratorio.\\n\\n[REG-05 | Incidentes | versión 1]\\nLos reclamos, pérdidas de ejemplares, daños, solicitudes de excepción y disputas sobre préstamos deben derivarse al personal de la biblioteca. El asistente no decide cobros ni sanciones, ni promete tiempos de resolución.\\n\\n[REG-06 | Privacidad | versión 1]\\nNo se comunican datos de lectores ni historiales de terceros. Las solicitudes de acceso o rectificación de datos personales se remiten a un funcionario autorizado. Para las pruebas solo se utilizan identificadores ficticios.\"}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        272,
+        224
+      ],
+      "id": "e58508f2-8493-418d-9545-5947c7e95f82",
+      "name": "Reglamento ficticio"
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "mode": "list",
+          "value": "biblioteca_documentos",
+          "cachedResultName": "biblioteca_documentos"
+        },
+        "options": {
+          "queryName": "match_biblioteca_documentos"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1,
+      "position": [
+        576,
+        224
+      ],
+      "id": "a5d7b2d9-b7ba-4990-ba55-832ad30bb98b",
+      "name": "Insertar documentos"
+    },
+    {
+      "parameters": {
+        "model": "embeddinggemma:latest"
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOllama",
+      "typeVersion": 1,
+      "position": [
+        512,
+        464
+      ],
+      "id": "0dac0caa-032e-4cb1-9eb4-17436258d419",
+      "name": "Embeddings Ollama"
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.texto }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fuente",
+                "value": "reglamento_biblioteca"
+              },
+              {
+                "name": "version",
+                "value": "1"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        464
+      ],
+      "id": "f97cdebc-8b35-45f8-89ba-e1ba33f3aee8",
+      "name": "Default Data Loader"
+    },
+    {
+      "parameters": {
+        "chunkSize": 350,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        752,
+        672
+      ],
+      "id": "afc7c644-ba0f-49cf-9404-633db905a432",
+      "name": "Recursive Character Text Splitter"
+    },
+    {
+      "parameters": {
+        "content": "## A · Ingesta documental\nEjecutar una sola vez. Primero crear tabla y RPC en Supabase. Seleccionar credenciales de Supabase y Ollama. Verificar que los fragmentos conservan identificador REG y regla completa.",
+        "height": 185,
+        "width": 850,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "00e491d7-0f15-4255-ba7c-99c3f9c83188",
+      "name": "Nota ingesta"
+    }
+  ],
+  "connections": {
+    "Iniciar ingesta": {
+      "main": [
+        [
+          {
+            "node": "Reglamento ficticio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reglamento ficticio": {
+      "main": [
+        [
+          {
+            "node": "Insertar documentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Ollama": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Insertar documentos",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Insertar documentos",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "active": false
+}

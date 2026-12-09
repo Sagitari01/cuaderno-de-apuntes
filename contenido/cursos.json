@@ -219,6 +219,23 @@
                 "PostgreSQL"
               ],
               "nivel": "Intermedio"
+            },
+            {
+              "id": "n8n-rag-biblioteca",
+              "titulo": "RAG en n8n: conocimiento documental y derivación humana",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/29-n8n-rag-biblioteca.md",
+              "nuevo": true,
+              "tecnologias": [
+                "n8n",
+                "Ollama",
+                "EmbeddingGemma",
+                "Supabase",
+                "Groq",
+                "PostgreSQL",
+                "Postman"
+              ],
+              "nivel": "Intermedio"
             }
           ]
         },

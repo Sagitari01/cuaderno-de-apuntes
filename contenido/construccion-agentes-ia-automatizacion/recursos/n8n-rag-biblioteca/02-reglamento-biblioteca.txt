@@ -1,0 +1,17 @@
+[REG-01 | Préstamos | versión 1]
+En la Biblioteca Horizonte (ficticia), el plazo de préstamo de libros generales es de 14 días corridos. Cada lector puede tener hasta tres libros prestados simultáneamente. Los ejemplares de referencia solo se consultan en sala.
+
+[REG-02 | Renovaciones | versión 1]
+Un préstamo de un libro general puede renovarse una sola vez por siete días corridos, si no tiene reservas de otros lectores y no está vencido. La renovación debe solicitarse al personal antes de la fecha de vencimiento. El asistente no modifica préstamos.
+
+[REG-03 | Devoluciones | versión 1]
+Los libros se devuelven en el mesón de atención durante el horario de apertura. El personal verifica el estado físico y registra la devolución. El asistente no confirma que una devolución haya sido registrada sin consultar el sistema correspondiente.
+
+[REG-04 | Horarios | versión 1]
+La biblioteca abre de lunes a viernes de 09:00 a 18:00. Los sábados abre de 10:00 a 13:00. Los domingos y festivos permanece cerrada. Estas reglas son datos ficticios del laboratorio.
+
+[REG-05 | Incidentes | versión 1]
+Los reclamos, pérdidas de ejemplares, daños, solicitudes de excepción y disputas sobre préstamos deben derivarse al personal de la biblioteca. El asistente no decide cobros ni sanciones, ni promete tiempos de resolución.
+
+[REG-06 | Privacidad | versión 1]
+No se comunican datos de lectores ni historiales de terceros. Las solicitudes de acceso o rectificación de datos personales se remiten a un funcionario autorizado. Para las pruebas solo se utilizan identificadores ficticios.
