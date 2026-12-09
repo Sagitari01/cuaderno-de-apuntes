@@ -82,6 +82,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
       <input class="input" type="search" aria-label="Buscar apuntes" value="{{ q }}" onChange="{{ onQ }}" placeholder="{{ placeholder }}"></input>
       <sc-if value="{{ showResults }}">
         <div class="search-results" aria-label="Resultados de búsqueda">
+          <div class="search-controls"><strong>{{ searchScope }}</strong><sc-if value="{{ canScope }}"><button class="btn btn-secondary" onClick="{{ toggleScope }}">{{ scopeButton }}</button></sc-if><span role="status">{{ searchCount }} · {{ searchStatus }}</span><sc-if value="{{ canSearchText }}"><button class="btn btn-secondary" onClick="{{ onSearchText }}">Buscar también dentro del contenido</button></sc-if></div>
           <sc-for list="{{ resultados }}" as="r"><a href="{{ r.href }}"><small>{{ r.tipo }} · {{ r.curso }}</small><strong>{{ r.titulo }}</strong><span>{{ r.snip }}</span></a></sc-for>
           <sc-if value="{{ sinResultados }}"><p>Nada por aquí. Prueba con otra palabra.</p></sc-if>
         </div>
@@ -137,7 +138,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
             <div class="index-group">
               <a class="index-section" onClick="{{ cerrarMenu }}" href="{{ s.href }}"><span class="section-number">{{ s.num }}</span><span>{{ s.titulo }}</span><small>{{ s.total }}</small></a>
               <sc-for list="{{ s.materiales }}" as="m">
-                <a class="index-material" onClick="{{ cerrarMenu }}" href="{{ m.href }}" aria-current="{{ m.current }}"><span class="index-dot" aria-hidden="true"></span><span>{{ m.titulo }}</span></a>
+                <a class="index-material" onClick="{{ cerrarMenu }}" href="{{ m.href }}" aria-current="{{ m.current }}"><span class="index-dot" aria-hidden="true"></span><span><sc-if value="{{ m.numeroLabel }}"><small class="material-number">{{ m.numeroLabel }} · </small></sc-if>{{ m.titulo }}</span></a>
               </sc-for>
             </div>
           </sc-for>
@@ -167,7 +168,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
           </sc-if>
           <sc-if value="{{ isMaterial }}">
             <article class="notebook-article">
-              <header class="article-heading"><span class="tag tag-accent">{{ mat.tipoLabel }}</span><h1>{{ mat.titulo }}</h1><p class="article-subtitle">{{ paginaSeccion }} · {{ cursoTitulo }}</p></header>
+              <header class="article-heading"><span class="tag tag-accent">{{ mat.tipoLabel }}</span><sc-if value="{{ mat.numeroLabel }}"><span class="tag material-number">{{ mat.numeroLabel }}</span></sc-if><h1>{{ mat.titulo }}</h1><p class="article-subtitle">{{ paginaSeccion }} · {{ cursoTitulo }}</p></header>
               <sc-if value="{{ mdCargando }}"><p role="status">Cargando material…</p></sc-if>
               <div ref="{{ mdRef }}" class="md"></div>
               <nav class="page-turns" aria-label="Cambiar de apunte">
@@ -188,7 +189,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, error: null, md: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false, recursoTech: '', recursoNivel: '' };
+  state = { data: null, error: null, md: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false, recursoTech: '', recursoNivel: '', searchAll: true, searchText: false, searchProgress: null };
   mdRef = React.createRef();
 
   leer() {
@@ -202,17 +203,9 @@ class Component extends DCLogic {
     window.addEventListener('hashchange', this.onHash);
     window.addEventListener('resize', this.onResize);
     this.aplicarTema();
-    fetch('contenido/cursos.json?v=' + Date.now(), { cache: 'no-store' })
+    fetch('contenido/cursos.json', { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(data => {
-        this.setState({ data });
-        [...data.cursos, ...(data.recursos ? [data.recursos] : [])].forEach(c => c.semanas.forEach(s => s.materiales.forEach(m => {
-          fetch('contenido/' + m.archivo + '?v=' + Date.now(), { cache: 'no-store' })
-            .then(r => r.ok ? r.text() : 'No pude cargar `' + m.archivo + '`.')
-            .catch(() => 'No pude cargar `' + m.archivo + '`.')
-            .then(t => this.setState(s => ({ md: { ...s.md, [m.archivo]: t } })));
-        })));
-      })
+      .then(data => this.setState({ data }))
       .catch(e => this.setState({ error: 'Falló contenido/cursos.json (' + e.message + ').' }));
     this.pintar();
   }
@@ -220,7 +213,53 @@ class Component extends DCLogic {
     window.removeEventListener('hashchange', this.onHash);
     window.removeEventListener('resize', this.onResize);
   }
-  componentDidUpdate() { this.aplicarTema(); this.pintar(); }
+  componentDidUpdate() { this.aplicarTema(); this.cargarActual(); this.pintar(); this.enfocarSeparador(); }
+  pendientesMd = new Map();
+  async cargarMd(archivo) {
+    if (this.state.md[archivo] !== undefined) return true;
+    if (this.pendientesMd.has(archivo)) return this.pendientesMd.get(archivo);
+    const tarea = fetch('contenido/' + archivo, { cache: 'no-cache' })
+      .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.text(); })
+      .then(t => { this.setState(s => ({ md: { ...s.md, [archivo]: t } })); return true; })
+      .catch(() => { this.setState(s => ({ md: { ...s.md, [archivo]: 'No pude cargar este material. Actualiza la página para reintentar.' } })); return false; })
+      .finally(() => this.pendientesMd.delete(archivo));
+    this.pendientesMd.set(archivo, tarea);
+    return tarea;
+  }
+  cargarActual() {
+    const m = this.matActual();
+    if (m) this.cargarMd(m.archivo);
+  }
+  async cargarBusqueda() {
+    if (!this.state.data || this.busquedaActiva) return;
+    this.busquedaActiva = true;
+    this.setState({ searchText: true, searchProgress: { done: 0, total: 0, failed: 0 } });
+    const { data } = this.state;
+    const todos = [...data.cursos, ...(data.recursos ? [data.recursos] : [])];
+    const archivos = [...new Set(todos.flatMap(c => c.semanas.flatMap(s => s.materiales.map(m => m.archivo))))];
+    let siguiente = 0, done = 0, failed = 0;
+    const worker = async () => {
+      while (siguiente < archivos.length) {
+        const archivo = archivos[siguiente++];
+        if (!(await this.cargarMd(archivo))) failed++;
+        done++;
+        this.setState({ searchProgress: { done, total: archivos.length, failed } });
+      }
+    };
+    try { await Promise.all(Array.from({length: Math.min(4, archivos.length)}, worker)); }
+    finally { this.busquedaActiva = false; }
+  }
+  enfocarSeparador() {
+    const { route, w } = this.state;
+    const key = (route.curso || '') + '/' + (route.mat || '') + '/' + (w < 860);
+    const nav = document.querySelector('.divider-tabs');
+    if (!nav || key === this.tabKey || w >= 860) return;
+    const activo = nav.querySelector('[aria-current="location"],[aria-current="page"]');
+    if (!activo) return;
+    this.tabKey = key;
+    const caja = nav.getBoundingClientRect(), tab = activo.getBoundingClientRect();
+    if (tab.left < caja.left || tab.right > caja.right) nav.scrollLeft += tab.left - caja.left - (caja.width - tab.width) / 2;
+  }
   aplicarTema() { document.documentElement.dataset.theme = this.state.dark ? 'oscuro' : 'claro'; }
 
   matActual() {
@@ -236,11 +275,14 @@ class Component extends DCLogic {
     const raw = this.state.md[m.archivo];
     if (raw === undefined) { if (this.pK !== m.archivo) { el.innerHTML = ''; this.pK = null; } return; }
     if (!window.marked) { clearTimeout(this.tm); this.tm = setTimeout(() => this.forceUpdate(), 150); return; }
-    if (this.pEl === el && this.pK === m.archivo) return;
-    this.pEl = el; this.pK = m.archivo;
+    if (this.pEl === el && this.pK === m.archivo && this.pRaw === raw) return;
+    this.pEl = el; this.pK = m.archivo; this.pRaw = raw;
     el.innerHTML = window.marked.parse(raw);
     const tituloRepetido = el.firstElementChild;
-    if (tituloRepetido?.tagName === 'H1' && tituloRepetido.textContent.trim() === m.titulo.trim()) tituloRepetido.remove();
+    if (tituloRepetido?.tagName === 'H1') {
+      if (tituloRepetido.textContent.trim() === m.titulo.trim()) tituloRepetido.remove();
+      else { const subtitulo = document.createElement('p'); subtitulo.className = 'md-subtitulo'; subtitulo.textContent = tituloRepetido.textContent; tituloRepetido.replaceWith(subtitulo); }
+    }
     if (raw.includes("<!-- secciones: desplegables -->")) this.crearSecciones(el);
     this.mejorar(el);
     const tool = el.querySelector("[data-ia-local-tool]");
@@ -307,18 +349,32 @@ class Component extends DCLogic {
       if (code.classList.contains('language-quiz')) { pre.replaceWith(this.quiz(code.textContent)); return; }
       const b = document.createElement('button');
       b.className = 'copiar'; b.textContent = 'Copiar';
-      b.onclick = () => {
-        const ok = () => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); };
+      pre.tabIndex = 0;
+      pre.setAttribute('aria-label', 'Bloque de código; desplaza horizontalmente si es necesario');
+      const aviso = document.createElement('span');
+      aviso.className = 'copy-status';
+      aviso.setAttribute('role', 'status');
+      b.onclick = async () => {
         const t = code.textContent;
-        if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok).catch(() => { this.copiarViejo(t); ok(); });
-        else { this.copiarViejo(t); ok(); }
+        let copiado = false;
+        try { if (navigator.clipboard) { await navigator.clipboard.writeText(t); copiado = true; } } catch (e) {}
+        if (!copiado) copiado = this.copiarViejo(t);
+        b.textContent = copiado ? 'Copiado' : 'Copiar';
+        aviso.textContent = copiado ? 'Código copiado.' : 'No se pudo copiar. Selecciona el código y copia manualmente.';
+        if (!copiado) { const r = document.createRange(); r.selectNodeContents(code); const sel = window.getSelection(); if (sel) { sel.removeAllRanges(); sel.addRange(r); } }
+        clearTimeout(b.copyTimer);
+        b.copyTimer = setTimeout(() => { b.textContent = 'Copiar'; if (copiado) aviso.textContent = ''; }, 2500);
       };
-      pre.appendChild(b);
+      const barra = document.createElement('div');
+      barra.className = 'code-toolbar';
+      const ayuda = document.createElement('span'); ayuda.className = 'code-scroll-help'; ayuda.textContent = 'Desplaza el código si no cabe.';
+      barra.append(ayuda, b, aviso);
+      pre.before(barra);
     });
   }
   copiarViejo(t) {
     const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (e) {} ta.remove();
+    let ok = false; try { ok = document.execCommand('copy') === true; } catch (e) {} finally { ta.remove(); } return ok;
   }
   quiz(txt) {
     const qs = []; let cur = null;
@@ -363,7 +419,7 @@ class Component extends DCLogic {
   }
 
   renderVals() {
-    const { data, error, route, md, q, dark, w, menu, sidebarCollapsed, recursoTech, recursoNivel } = this.state;
+    const { data, error, route, md, q, dark, w, menu, sidebarCollapsed, recursoTech, recursoNivel, searchAll, searchText, searchProgress } = this.state;
     const narrow = w < 860;
     const cursos = data ? data.cursos : [];
     const pad = n => String(n).padStart(2, '0');
@@ -371,9 +427,13 @@ class Component extends DCLogic {
     const href = (c, m) => (c === 'recursos' ? '#/recursos' : '#/c/' + c) + (m ? '/' + m : '');
     const semanasTxt = c => {
       const n = c.semanas.filter(s => s.tipo !== 'extra').length;
-      return n + (n === 1 ? ' semana' : ' semanas');
+      return n + (c.id === 'make' ? (n === 1 ? ' módulo' : ' módulos') : (n === 1 ? ' semana' : ' semanas'));
     };
-    const plano = c => c.semanas.flatMap((s, si) => s.materiales.map(m => ({ ...m, si, semanaTxt: s.titulo + ' · ' + s.tema, href: href(c.id, m.id), tipoLabel: tipos[m.tipo] || m.tipo })));
+    const numero = (c, m) => {
+      const n = m.archivo?.match(/\/(\d{2})-/)?.[1];
+      return n && c.id === 'construccion-agentes-ia-automatizacion' ? 'Apunte ' + n : n && c.id === 'make' ? 'Módulo ' + n : '';
+    };
+    const plano = c => c.semanas.flatMap((s, si) => s.materiales.map(m => ({ ...m, si, numeroLabel: numero(c,m), semanaTxt: s.titulo + ' · ' + s.tema, href: href(c.id, m.id), tipoLabel: tipos[m.tipo] || m.tipo })));
     const cards = cursos.map(c => {
       const f = plano(c);
       return {
@@ -393,7 +453,7 @@ class Component extends DCLogic {
       const ms = s.materiales.map(m => {
         const act = !!(mat && mat.id === m.id);
         return {
-          ...m, href: href(curso.id, m.id), current: act ? 'page' : undefined
+          ...m, numeroLabel: numero(curso,m), href: href(curso.id, m.id), current: act ? 'page' : undefined
         };
       });
       const extra = s.tipo === 'extra';
@@ -413,13 +473,16 @@ class Component extends DCLogic {
     const nq = norm(q.trim());
     const resultados = [];
     if (nq.length >= 2) {
-      busqueda: for (const c of (curso ? [curso] : [...cursos, ...(recursos ? [recursos] : [])])) for (const m of plano(c)) {
-        const txt = limpiar(md[m.archivo] || ''); let snip;
-        if (norm(m.titulo + ' ' + (m.tecnologias || []).join(' ') + ' ' + (m.nivel || '')).includes(nq)) snip = txt.slice(0, 100) + (txt.length > 100 ? '…' : '');
+      for (const c of (!searchAll && curso ? [curso] : [...cursos, ...(recursos ? [recursos] : [])])) for (const m of plano(c)) {
+        const txt = searchText ? limpiar(md[m.archivo] || '') : ''; let snip;
+        const meta = norm(m.numeroLabel + ' ' + m.titulo + ' ' + (m.tecnologias || []).join(' ') + ' ' + (m.nivel || ''));
+        const exacto = m.numeroLabel && (nq === norm(m.numeroLabel) || nq === String(Number(m.numeroLabel.split(' ').at(-1))) || nq === m.numeroLabel.split(' ').at(-1));
+        const metaMatch = exacto || meta.includes(nq);
+        if (metaMatch) snip = m.semanaTxt;
         else { const i = norm(txt).indexOf(nq); if (i < 0) continue; snip = (i > 40 ? '…' : '') + txt.slice(Math.max(0, i - 40), i + 80) + '…'; }
-        resultados.push({ titulo: m.titulo, curso: c.titulo, tipo: m.tipoLabel, snip, href: m.href });
-        if (resultados.length >= 8) break busqueda;
+        resultados.push({ titulo: (m.numeroLabel ? m.numeroLabel + ' · ' : '') + m.titulo, curso: c.titulo, tipo: m.tipoLabel, snip, href: m.href, score: exacto ? 0 : metaMatch ? 1 : 2 });
       }
+      resultados.sort((a,b) => a.score - b.score);
     }
     const isCurso = !!curso;
     const home = !!data && !curso && cursos.length > 0;
@@ -436,12 +499,17 @@ class Component extends DCLogic {
       indiceOculto: sidebarCollapsed && !narrow ? 'true' : 'false', menuAbierto: menu,
       overviewCurrent: isCurso && !route.mat ? 'page' : undefined,
       paginaSeccion: mat ? curso.semanas[mat.si].titulo : 'Vista general',
-      paginaNumero: mat ? pad(idx + 1) + ' / ' + pad(flat.length) : 'Índice',
+      paginaNumero: mat ? 'Pos. ' + pad(idx + 1) + ' / ' + pad(flat.length) : 'Índice',
       enfocarLectura: e => { e.preventDefault(); const el = document.getElementById('lectura'); if (el) { el.focus(); el.scrollIntoView({ block: 'start' }); } },
       cargando: !data && !error, hayError: !!error, error, sinCursos,
       q, onQ: e => this.setState({ q: e.target.value }),
-      placeholder: isRecursos ? 'Buscar recursos' : curso ? 'Buscar en este curso' : 'Buscar apuntes y recursos',
+      placeholder: 'Buscar apuntes y recursos',
       showResults: nq.length >= 2, resultados, sinResultados: nq.length >= 2 && resultados.length === 0,
+      searchScope: searchAll || !curso ? 'Todo el Cuaderno' : 'Este cuaderno',
+      canScope: !!curso, scopeButton: searchAll ? 'Solo este cuaderno' : 'Buscar en todos', toggleScope: () => this.setState({ searchAll: !searchAll }),
+      canSearchText: !searchText, onSearchText: () => this.cargarBusqueda(),
+      searchCount: resultados.length + (resultados.length === 1 ? ' resultado' : ' resultados'),
+      searchStatus: searchText ? (searchProgress && searchProgress.done < searchProgress.total ? 'Cargando textos: ' + searchProgress.done + '/' + searchProgress.total : searchProgress?.failed ? 'Búsqueda de texto parcial: ' + searchProgress.failed + ' archivos no disponibles.' : searchProgress?.total ? 'Búsqueda por título y contenido.' : 'Preparando búsqueda de texto…') : 'Búsqueda por número, título, nivel y tecnología.',
       dark, light: !dark,
       toggleDark: () => { const d = !dark; localStorage.setItem('guias:tema', d ? 'oscuro' : 'claro'); this.setState({ dark: d }); },
       showMenuBtn: isCurso && narrow, toggleMenu: () => this.setState({ menu: !menu }),

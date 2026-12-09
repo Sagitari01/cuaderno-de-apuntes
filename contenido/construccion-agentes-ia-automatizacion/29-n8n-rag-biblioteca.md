@@ -477,7 +477,29 @@ Para embeddings hay alternativas locales como Nomic Embed, BGE-M3 o Qwen3 Embedd
 
 En tu proyecto, identifica una pregunta que requiera datos operacionales y otra que requiera documentos. Crea una base ficticia con al menos tres políticas, ingesta y recuperador separados, y añade una herramienta RAG al agente. Demuestra una paráfrasis, una consulta sin evidencia, una petición de atención humana y una repetición de solicitud. Entrega exportaciones sin credenciales, capturas de ejecución, fuentes recuperadas y evidencia de ticket persistido. Explica qué decide el agente, qué controla el flujo y qué no puede hacer. Estos criterios son didácticos; no sustituyen la rúbrica oficial del Avance 2.
 
-## 12. Referencias
+## 12. Para cerrar: ¿qué es RAG en palabras sencillas?
+
+Imagina a un bibliotecario muy inteligente que conoce muchos temas, pero nunca ha leído el reglamento de nuestra Biblioteca Horizonte. Le preguntamos: «¿Cuánto dura un préstamo?».
+
+| Sin consultar el reglamento | Con RAG |
+|---|---|
+| Responde con su conocimiento previo y podría equivocarse. Por ejemplo, podría suponer que dura 30 días. | Busca la regla pertinente en el reglamento y responde con la información encontrada: 14 días corridos (REG-01). |
+
+**RAG es como darle a la inteligencia artificial acceso a una biblioteca, para que pueda consultar información antes de responder, en lugar de depender únicamente de lo que aprendió durante su entrenamiento.**
+
+| Sigla | Significado | En palabras simples |
+|---|---|---|
+| R | Retrieval (recuperación) | Buscar información relevante. |
+| A | Augmented (aumentada) | Complementar la consulta con esa información. |
+| G | Generation (generación) | Elaborar una respuesta a partir de la evidencia. |
+
+En nuestro laboratorio, Ollama ejecuta EmbeddingGemma para representar textos y preguntas como vectores; Supabase guarda los fragmentos y recupera los más cercanos; Groq interpreta la solicitud y selecciona evidencia; n8n coordina y comprueba la cita antes de responder.
+
+**No confundir:** la memoria recuerda de qué conversábamos; RAG consulta documentos; una consulta SQL obtiene el estado actual de los datos; entrenar un modelo cambia sus parámetros. Cargar un reglamento en Supabase no reentrena a Groq.
+
+RAG reduce el riesgo de responder sin evidencia, pero no garantiza una respuesta correcta. Si el fragmento es irrelevante, está desactualizado o no existe, debemos aclarar, revisar o derivar a una persona.
+
+## 13. Referencias
 
 - Apunte 28 — Agentes IA en n8n: herramientas, memoria y API (laboratorio anterior).
 - [n8n: Supabase Vector Store](https://docs.n8n.io/integrations/builtin/cluster-nodes/root-nodes/n8n-nodes-langchain.vectorstoresupabase/)

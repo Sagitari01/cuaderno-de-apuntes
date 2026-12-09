@@ -215,3 +215,18 @@ button, input { font-family:var(--font-body); }
 .md .ia-local-tool .ia-diagnostic-code code{white-space:pre;overflow-wrap:normal}
 .md .ia-local-tool #diagReview,.md .ia-local-tool #detectedPC{border-left:2px solid var(--color-accent);padding:10px 12px;margin:12px 0;overflow-wrap:anywhere}
 .md .ia-local-tool #diagStatus{margin-top:10px;overflow-wrap:anywhere}
+
+/* Revisión del lector v2: accesibilidad y lectura progresiva. */
+.search-controls{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px 16px;border-bottom:1px solid var(--color-divider)}
+.search-controls button{font-size:12px;white-space:normal;text-align:left;max-width:100%}
+.search-controls span{font-size:12px;line-height:1.4}
+.material-number{font-weight:600;color:var(--color-text);opacity:.85}
+.article-heading .material-number{margin-left:8px}
+.md .md-subtitulo{font-size:1.2em;font-weight:600;margin-bottom:18px}
+.md figcaption{opacity:1!important;color:var(--color-text)!important;font-size:14px;line-height:1.5}
+.md .code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;background:var(--color-surface);border:1px solid var(--color-divider);border-bottom:0;padding:6px 10px}
+.md .code-toolbar .copiar{position:static;margin-left:auto;white-space:nowrap}
+.md .copy-status{flex-basis:100%;font-size:12px}.md .copy-status:empty{display:none}
+.md pre:focus-visible{outline:2px solid var(--color-accent-700);outline-offset:2px}
+@media(max-width:560px){.paper-topline{flex-wrap:wrap}.search-controls button{min-height:36px}.md .code-scroll-help{max-width:70%}}
+@media print{.md .code-toolbar{display:none}}
