@@ -79,7 +79,7 @@ Las dos capturas siguientes muestran los dos workflows terminados.
 
 <pre><code class="language-text">docker compose up -d</code></pre>
 
-Esto inicia dos contenedores en la misma red: **n8n** (en `http://localhost:5678`) y el **catálogo** simulado. No tienes que crear ni construir nada. Si tu puerto 5678 está ocupado, usa `N8N_PUERTO=5679 docker compose up -d`.
+Esto inicia dos contenedores en la misma red: **n8n** (en `http://localhost:5678`) y el **catálogo** simulado. No tienes que crear ni construir nada. Si tu puerto 5678 está ocupado, crea un archivo `.env` en la carpeta del Compose (o conserva las variables existentes) con `N8N_PUERTO=5679`. Si 8081 está ocupado, añade `CATALOGO_PUERTO=8082`. Ejecuta `docker compose up -d` y comprueba los puertos reales mediante `docker compose port n8n 5678` y `docker compose port catalogo 8080`. Sustituye los puertos del host en todos los ejemplos siguientes, en Postman (`n8n_url`, `simulador_url`) y en el script. Los nombres y puertos internos `n8n:5678` y `catalogo:8080` no cambian.
 
 El simulador responde según el campo `escenario` de cada consulta:
 
@@ -96,6 +96,19 @@ Además lleva un contador por solicitud. Puedes leerlo en `http://localhost:8081
 
 **Importante:** dentro de un contenedor, `localhost` apunta al propio contenedor, no a tu computador. Por eso el workflow llamará al catálogo con el nombre de su servicio, `http://catalogo:8080`. Si ya tienes un n8n instalado, el README del paquete explica cómo conectarlo.
 
+### Ruta mínima para orientarte
+
+Si quieres observar primero una ejecución completa, importa los dos workflows siguiendo la sección «Descarga e importación del ejemplo». Si quieres aprender a construirlos desde cero, continúa con los pasos siguientes. En ambos caminos, comprueba primero la salud del simulador y publica el manejador de errores antes de enlazarlo.
+
+| Síntoma | Qué revisar primero |
+|---|---|
+| HTTP 503 temporal | HTTP Request y los intentos del simulador. |
+| HTTP 503 persistente | Tipo de consulta y ruta de error. |
+| HTTP 200 sin ejemplares | Campo disponibles: es un resultado de negocio. |
+| No aparece incidente | Vinculación del Error Workflow y ejecución automática. |
+
+[README actualizado del laboratorio](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-manejo-errores/README.md).
+
 ## 6. Crea el workflow principal
 
 **¿Qué estamos haciendo?** Armamos la entrada del workflow: un webhook que recibe la consulta y un nodo que ordena los datos.
@@ -104,7 +117,7 @@ Además lleva un contador por solicitud. Puedes leerlo en `http://localhost:8081
 
 **¿Cómo lo configuramos?**
 
-1. Abre n8n en `http://localhost:5678`. Crea tu cuenta local la primera vez. Crea un workflow nuevo desde **Create workflow**.
+1. Abre n8n en `http://localhost:5678` (o el puerto del host que elegiste en la sección 5). Crea tu cuenta local la primera vez. Crea un workflow nuevo desde **Create workflow**.
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-manejo-errores/15-nuevo-workflow-vacio.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" width="3200" height="2000" alt="Lienzo vacío de n8n con el botón Add first step."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-manejo-errores/15-nuevo-workflow-vacio.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura: Lienzo vacío de n8n con el botón Add first step." style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Un workflow nuevo empieza vacío. El recuadro <b>Add first step</b> abre el selector de nodos.</figcaption></figure>
 

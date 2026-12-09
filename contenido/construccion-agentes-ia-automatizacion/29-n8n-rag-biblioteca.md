@@ -127,7 +127,7 @@ if ($LASTEXITCODE -ne 0 -or $ids.Count -ne 1) {
     throw 'Abre la carpeta correcta y levanta un solo servicio n8n.'
 }
 $n8n = $ids[0]
-$info = docker inspect $n8n | ConvertFrom-Json
+$info = docker inspect $n8n | Out-String | ConvertFrom-Json
 $redes = @($info[0].NetworkSettings.Networks.PSObject.Properties.Name)
 $salida = @($redes | Where-Object {
     (docker network inspect --format '{{.Internal}}' $_) -eq 'false'

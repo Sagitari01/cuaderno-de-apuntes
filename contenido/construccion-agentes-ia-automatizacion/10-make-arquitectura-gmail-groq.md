@@ -4,6 +4,8 @@ Un centro cultural recibe presupuestos de reparación por correo. Queremos guard
 
 `Gmail → Groq → Parse JSON → Router → Google Sheets`
 
+Esta es la variante del [Apunte 07](#/c/construccion-agentes-ia-automatizacion/presupuestos-make-gmail-sheets): en vez de descargar un PDF y extraer su texto, se utiliza el cuerpo del correo como entrada. Retoma el diseño del [Apunte 06](#/c/construccion-agentes-ia-automatizacion/make-end-to-end-resiliencia). No necesitas repetir ambas implementaciones para comprender el patrón; compara qué módulos cambian y qué reglas permanecen.
+
 ## 1. Qué hace cada módulo
 
 | Módulo | Función | Dato que pasa al siguiente paso |

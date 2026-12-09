@@ -89,6 +89,10 @@ Si Postman devuelve `404` en la URL de prueba y el editor sigue sin recibir un e
 
 Cuando el flujo funcione, cambia la autenticación del Webhook a **Header Auth**. Crea una credencial con **Name** `X-Lab-Token` y un valor de prueba propio. En Postman, añade esa cabecera en **Headers**. Vuelve a enviar el cuerpo de Ditto con el valor correcto y luego quita la cabecera para comprobar que n8n rechaza la segunda solicitud. Reactiva la escucha según corresponda. Usa los campos de credenciales de n8n para guardar secretos.
 
+### Cómo comprobar la respuesta
+
+Prueba un Pokémon válido y otro nombre ficticio que no exista. La API externa debe responder 200 para el recurso válido y 404 cuando no lo encuentra. Revisa el código y el cuerpo en HTTP Request; el webhook local solo devolverá el código que hayas configurado en su nodo de respuesta. No confundas el HTTP del proveedor con el de tu propio workflow. Si el proveedor no responde, diagnostica primero la conexión y no inventes un resultado.
+
 ## Autoevaluación
 
 ```quiz
@@ -122,4 +126,4 @@ Cuando el flujo funcione, cambia la autenticación del Webhook a **Header Auth**
 - [Credenciales de Webhook en n8n](https://docs.n8n.io/integrations/builtin/credentials/webhook/)
 - [Alojamiento de n8n](https://docs.n8n.io/hosting/)
 - [Webhooks en Make](https://help.make.com/webhooks)
-- [Referencia de PokéAPI](https://pokeapi.co/docs/v2#pokemon)
+- [Referencia de PokéAPI](https://pokeapi.co/v2)

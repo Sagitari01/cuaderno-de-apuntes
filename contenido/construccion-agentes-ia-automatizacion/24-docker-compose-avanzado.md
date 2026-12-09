@@ -128,6 +128,22 @@ Usamos `--pull never` porque las imágenes ya estaban disponibles. Un `restart` 
 
 La prueba demuestra el recorrido GET después del cambio, no la repetición de las diez pruebas CRUD ni un reinicio automático provocado. Los archivos `.env` y `.env.example` se observaron en VS Code; el contenido de `.env.example` no se verificó visualmente. El ejemplo descargable contiene los valores correctos.
 
+## Mapa de continuidad de la biblioteca
+
+No todos los apuntes usan el mismo Compose. Los puertos de la tabla son ejemplos publicados, no requisitos universales. Abre el entorno que corresponde a tu actividad y consulta sus puertos con `docker compose ps`; evita iniciar varios que compitan por el mismo puerto.
+
+| Etapa | Fuente de verdad | Entorno y comprobación antes de avanzar |
+|---|---|---|
+| Apunte 13 · Subworkflows | Datos del ejemplo | Importa el flujo reutilizable antes de los flujos que lo llaman. |
+| Apunte 14 · Errores | Simulador de catálogo | n8n 5678 y simulador 8081; verifica /salud. |
+| Apuntes 15–17 · Acceso y paginación | Simulador protegido/paginado | n8n 5680, catálogo 8091 desde el host; usa el Compose de la variante correspondiente. |
+| Apunte 18 · Eventos externos | Receptor de práctica | Editor local 5682 y proxy 8092; no exponer el editor. |
+| Apuntes 19–22 · Datos persistentes | PostgreSQL de negocio | Base biblioteca, n8n 5678, Adminer 8080, postgres:5432 interno. Conserva SQL inicial y volúmenes. |
+| Apuntes 24–28 · Continuidad | Misma base de negocio | Adminer puede pasar a 8081; n8n conserva 5678. Verifica el servicio GET del Apunte 28. |
+| Apunte 29 · Conocimiento documental | PostgreSQL para datos/tickets; Supabase para documentos | Agrega Ollama a la red real de n8n y comprueba 768 dimensiones. Groq interpreta y la memoria guarda contexto de sesión. |
+
+No confundas SQLite interno de n8n con PostgreSQL de la biblioteca, ni el almacén vectorial con memoria de sesión. Para comprobar nombres de servicios y puertos consulta [DNS de Docker](#/recursos/docker-red-dns). El [Apunte 29](#/c/construccion-agentes-ia-automatizacion/n8n-rag-biblioteca) incorpora una ruta desde cero y una tabla de dependencias.
+
 ## 8. Recursos y recuperación
 
 - [Compose original](contenido/construccion-agentes-ia-automatizacion/recursos/docker-compose-avanzado/compose.original.yaml)

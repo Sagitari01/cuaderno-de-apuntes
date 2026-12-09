@@ -25,6 +25,8 @@ Un **bundle** es el paquete de datos que pasa entre módulos. Sigue un solo caso
 
 Escribe en orden la aplicación, el tipo de módulo y la acción que cumple. Después documenta las entradas y salidas, las rutas, los campos dinámicos y estáticos y los puntos de falla. Ese documento es tu **blueprint de diseño**. Tras construir el escenario, Make también permite exportar un **Blueprint en JSON** para guardar su configuración. Ambos sirven en momentos distintos.
 
+**Ruta de práctica:** este apunte es el diseño, no un escenario JSON importable. Construye el caso de PDF en el [Apunte 07](#/c/construccion-agentes-ia-automatizacion/presupuestos-make-gmail-sheets) y contrástalo con la variante de cuerpo de correo del [Apunte 10](#/c/construccion-agentes-ia-automatizacion/make-arquitectura-gmail-groq). Un Blueprint exportado desde Make solo debería publicarse después de importarlo y validar sus conexiones en un escenario de prueba; no hay uno adjunto a esta guía. El objetivo es entender el recorrido antes de depender de un importable.
+
 ## 2. Inserta la IA como extractor de datos
 
 La IA interpreta el documento. La regla de aprobación queda en los filtros de Make, donde se puede revisar y probar con casos de borde. Para configurar el módulo de IA, define un modelo disponible que acepte el insumo elegido, escribe el prompt y selecciona desde el mapeador la **píldora dinámica** con el archivo o su texto. Un nombre de archivo o un identificador por sí solo no contiene el documento.

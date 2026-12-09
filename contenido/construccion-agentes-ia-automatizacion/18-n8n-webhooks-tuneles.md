@@ -330,6 +330,15 @@ La raíz del proxy debe devolver 404, mientras que el editor continúa disponibl
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-tuneles/17-proxy-rechazos.webp" style="display:block;max-width:100%;height:auto;margin:0 auto;border:1px solid #d4d9e1" loading="lazy" alt="Controles del proxy local: 403 para token incorrecto, 404 para rutas no permitidas y 405 para GET."><figcaption>Figura 17. Controles del proxy local: 403 para token incorrecto, 404 para rutas no permitidas y 405 para GET. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-tuneles/17-proxy-rechazos.webp" target="_blank" rel="noopener noreferrer">Ampliar captura</a></figcaption></figure>
 
+### Punto de control: no publiques hasta verificar la frontera
+
+| Qué permanece local | Qué puede recibir solicitudes externas |
+|---|---|
+| Editor de n8n (5682), credenciales, API administrativa y rutas de prueba. | Solo POST de producción en la ruta permitida por el proxy (8092). |
+| Archivos y datos de otros laboratorios. | Únicamente el evento ficticio autorizado mediante Header Auth. |
+
+Antes de activar el túnel, conserva evidencia de las cuatro respuestas de rechazo de la tabla anterior, además de una petición válida que entregue 200 y una sin token que sea rechazada. Si una comprobación no coincide, detén la práctica y revisa el proxy y la credencial. El túnel apunta al proxy, nunca directamente al editor. Al terminar sigue la sección 10 y verifica que la URL pública ya no permita una petición autorizada. Consulta también [DNS y redes Docker](#/recursos/docker-red-dns).
+
 ## 7. Abre el túnel con Cloudflare Quick Tunnel
 
 | Característica | ngrok | Cloudflare Quick Tunnel |
@@ -463,7 +472,9 @@ Construye y explica el receptor con **Cloudflare Quick Tunnel** como recorrido p
 
 En la comparación incluye requisitos, persistencia de URL y límites; indica cuál probaste realmente y cuál consultaste en documentación. No inventes resultados. Verifica que tu export no tenga credenciales ni datos fijados que revelen el token. Las ejecuciones o inspectores de tráfico pueden almacenar cabeceras; no compartas capturas de esa entrada ni exportaciones de ejecución sin revisarlas.
 
-### Al terminar
+### Al terminar — checklist de cierre
+
+La práctica no termina con el último 200: debe terminar con el túnel detenido, la URL pública inaccesible, el secreto de prueba retirado o rotado y el entorno local comprobado. No guardes el token real en tus evidencias.
 
 1. Pulsa Ctrl+C en la terminal del túnel y ejecuta `docker compose ps -a`. En la prueba real, Ctrl+C no bastó: el contenedor seguía Up y el endpoint devolvía 403 sin token. Si el contenedor `biblioteca-webhooks-tunnel-run-...` continúa en ejecución, ejecuta `docker stop NOMBRE_DEL_CONTENEDOR`, sustituyendo el marcador por el nombre mostrado. No detengas n8n ni Nginx. Repite `docker compose ps -a` y verifica la URL pública con `curl.exe -sS --max-time 15 -o NUL -w "HTTP: %{http_code}\n" -X POST "$base/webhook/biblioteca-evento-protegido"`. En la prueba se obtuvo 000 (sin respuesta HTTP), no un código HTTP real. Vuelve a probar con token válido por `http://localhost:8092` para comprobar continuidad local.
    En Postman también puedes repetir la solicitud **Token válido** de la carpeta 2 contra la antigua URL pública y observar que la conexión falla o el proveedor informa que no está disponible. Después cambia `baseUrl` a `http://localhost:8092` y repite la misma petición: debe devolver 200. Un 403 sin token, por sí solo, no prueba que el túnel se cerró.

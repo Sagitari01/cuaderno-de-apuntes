@@ -26,6 +26,10 @@ En el equipo de la prueba hubo dos problemas iniciales: Docker Desktop no había
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-postgresql/03-contenedores-operativos.png" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Captura 03. Los tres servicios están Up; PostgreSQL indica Healthy, es decir, respondió a su comprobación de disponibilidad."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-postgresql/03-contenedores-operativos.png" target="_blank" rel="noopener noreferrer" aria-label="Ampliar captura 3" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Captura 03. Los tres servicios están Up; PostgreSQL indica Healthy, es decir, respondió a su comprobación de disponibilidad.</figcaption></figure>
 
+### Antes de continuar: base de negocio y versiones
+
+Consulta [SQL básico y avanzado](#/c/construccion-agentes-ia-automatizacion/sql-postgresql-supabase), especialmente SELECT y relaciones, y [Docker Compose: sintaxis y valores](#/c/construccion-agentes-ia-automatizacion/docker-referencia) si todavía no conoces YAML. Este laboratorio usa PostgreSQL para los datos de negocio; el almacenamiento de n8n es independiente. Comprueba `docker compose ps`, `docker compose port n8n 5678` y `docker compose port adminer 8080` antes de seguir. Si cambias un puerto publicado, adapta todas las URL del navegador y Postman, no la conexión interna `postgres:5432`. Las etiquetas de imagen pueden cambiar; registra `docker compose images` y las versiones instaladas.
+
 ## 2. Acceder a Adminer
 Abre http://localhost:8080. Sistema: PostgreSQL; servidor: `postgres`; usuario: `biblioteca`; contraseña: `biblioteca_lab_2026`; base de datos: `biblioteca`. No uses localhost como servidor: Adminer está en otro contenedor. PostgreSQL no está expuesto al host.
 
@@ -90,6 +94,10 @@ Importa `biblioteca-firma-visible.postman_collection.json` con Import → File. 
 
 ## 5. Comprender la firma
 En el contrato didáctico solo se firma el campo de texto `mensaje`, no el cuerpo HTTP completo. Postman genera el HMAC con el secreto compartido y lo coloca en X-Signature. n8n recalcula el HMAC y compara las huellas. El secreto no se transmite en la petición. El nodo Code requiere el módulo crypto, habilitado en Compose. El secreto está escrito explícitamente en el flujo y la colección solo para facilitar el laboratorio local. Para producción usa gestión segura de secretos, HTTPS, firma del cuerpo completo según el proveedor y protección contra replay. Los GET del laboratorio no tienen autenticación y quedan accesibles únicamente en el host local. La respuesta del webhook es síncrona (no es una llamada HTTP de callback independiente a un tercero). El evento firmado no realiza escrituras en la base de datos.
+
+### Autenticidad no significa vigencia
+
+Una firma HMAC válida demuestra que el mensaje firmado coincide y que quien la generó conoce el secreto. No demuestra que el evento sea reciente ni que no haya sido enviado antes. Si en producción un evento dispara una escritura, añade un identificador único, una política de vigencia (por ejemplo timestamp con tolerancia definida) y control de repeticiones persistente. En esta práctica el evento firmado no escribe en PostgreSQL y no implementa esa protección. Como ejercicio de diseño, describe qué ocurriría si llega dos veces el mismo identificador; compara con los tickets del [Apunte 29](#/c/construccion-agentes-ia-automatizacion/n8n-rag-biblioteca).
 
 ### Generar la firma visible en Postman
 

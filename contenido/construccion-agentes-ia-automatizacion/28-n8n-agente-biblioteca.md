@@ -64,6 +64,8 @@ Utiliza el mismo Docker Compose y la misma base de la biblioteca de las semanas 
 | 3 · n8n, agente con memoria | [Descargar JSON del agente](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/biblioteca-agente-groq-api-memoria-reutilizable.workflow.json) |
 | 4 · Postman, pruebas POST | [Descargar colección POST](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/biblioteca-agente-groq-api-memoria.postman_collection.json) |
 
+**Modo de Postman:** para las pruebas completas, publica los workflows y utiliza `modoAgente = webhook` (producción local). Si quieres depurar un único evento de prueba, usa `webhook-test` y activa Listen for Test Event antes de cada llamada. La colección GET de disponibilidad usa producción. La colección POST incluye también una consulta GET del catálogo del Apunte 19: si no publicaste ese workflow anterior, usa la colección GET independiente como comprobación inicial y no interpretes un 404 de catálogo como fallo del agente.
+
 Para guardar un archivo abierto en el navegador, usa Guardar como y conserva la extensión .json. En n8n crea un workflow vacío, selecciona Import from File y guarda. En Postman utiliza Import. No publiques dos workflows con el mismo método y ruta.
 
 ## 5. Laboratorio A · Servicio reutilizable de disponibilidad
@@ -226,7 +228,7 @@ También existe Call n8n Workflow Tool para invocar directamente un subworkflow 
 
 ## 7. Pruebas con Postman y memoria
 
-Guarda y publica el agente local. La colección tiene baseUrl = http://localhost:5678 y modoAgente inicialmente webhook-test. Cambia modoAgente a webhook para la URL publicada:
+Guarda y publica el agente local. La colección revisada tiene `baseUrl = http://localhost:5678` y `modoAgente = webhook` por defecto. Confirma primero que el GET de disponibilidad entrega un resultado coherente y usa la URL publicada del POST:
 
 
 ```text

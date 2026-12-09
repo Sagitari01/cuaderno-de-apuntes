@@ -24,8 +24,8 @@ El simulador forma parte del paquete: arranca solo con `docker compose up`. No t
 ## Puesta en marcha
 
 1. Abre una terminal en esta carpeta y ejecuta `docker compose up -d`.
-   Si el puerto 5678 ya está ocupado, usa otro: `N8N_PUERTO=5679 docker compose up -d`.
-2. Abre n8n en `http://localhost:5678` y crea tu cuenta local la primera vez.
+   Si un puerto está ocupado, crea o actualiza el archivo `.env` de esta carpeta antes de levantar el entorno: `N8N_PUERTO=5679` y/o `CATALOGO_PUERTO=8082` (solo si necesitas cambiar ese puerto). Ejecuta `docker compose up -d`, `docker compose port n8n 5678` y `docker compose port catalogo 8080`. Anota los dos puertos publicados. No cambies los puertos internos.
+2. Abre n8n en `http://localhost:5678` (o el puerto publicado que anotaste) y crea tu cuenta local la primera vez.
 3. En **Workflows** crea un workflow vacío, abre el menú `...`, elige **Import > From file** y selecciona
    `biblioteca-manejo-errores-principal.json`. Guarda con `Ctrl+S`. Repite con `biblioteca-error-workflow.json`.
 4. Abre **Biblioteca | Registro de incidentes**, pulsa **Publish**, escribe un nombre de versión y confirma.
@@ -35,6 +35,7 @@ El simulador forma parte del paquete: arranca solo con `docker compose up`. No t
 6. Pulsa **Publish** en el workflow principal.
 7. Prueba los escenarios con el script (necesita Python 3) o con Postman:
    `python3 probar_escenarios.py http://localhost:5678/webhook/consulta-disponibilidad http://localhost:8081`
+   Sustituye 5678 y 8081 por los puertos del host elegidos. Haz lo mismo en las variables `n8n_url` y `simulador_url` de Postman y las consultas manuales de este README.
    Si no tienes Python, usa `docker compose --profile pruebas run --rm pruebas` (ver «Probar sin Python») o Postman.
 
 El webhook de producción es el que muestra el nodo **Recibir consulta** en la pestaña **Production URL**.

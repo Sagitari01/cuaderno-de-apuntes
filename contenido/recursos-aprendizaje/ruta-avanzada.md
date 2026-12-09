@@ -12,7 +12,7 @@ Requiere dominar flujos, SQL básico, credenciales y validación. Tiempo estimad
 | 3 | [Diagnóstico y recuperación](#/c/construccion-agentes-ia-automatizacion/n8n-logs-recuperacion) | Recuperar una copia y verificar resultados. |
 | 4 | [Prompting estructurado](#/c/construccion-agentes-ia-automatizacion/prompting-estructurado) | Separar decisión y validación. |
 
-## Próxima ampliación
+## Continuación: agentes con herramientas y RAG
 RAG significa recuperar información relevante de una fuente antes de generar una respuesta. Una base vectorial puede ayudar a buscar por similitud, pero no garantiza exactitud. Un agente debe usar permisos mínimos y solicitar aprobación para acciones sensibles. La ruta específica de RAG, observabilidad y despliegue seguro queda pendiente de desarrollo; no es un laboratorio validado.
 
 **Proyecto sugerido:** asistente de biblioteca de solo lectura con logs, datos ficticios y recuperación documentada.
@@ -37,3 +37,8 @@ No necesitas un túnel público ni permisos de escritura para estudiar esta ruta
 
 
 *Consulta documental: 4 de diciembre de 2026. Los ejercicios son propuestas con datos ficticios, no nuevas ejecuciones comprobadas. No se requiere una captura del participante.*
+
+
+### Practica con la biblioteca
+
+Si ya puedes publicar un webhook, consultar datos de prueba y leer una ejecución, continúa con el [Apunte 28: herramientas y memoria](#/c/construccion-agentes-ia-automatizacion/n8n-agente-biblioteca). Comprueba la disponibilidad de un mismo título en dos turnos y que una sesión nueva no reutilice el anterior. Después realiza el [Apunte 29: RAG y derivación humana](#/c/construccion-agentes-ia-automatizacion/n8n-rag-biblioteca), donde se agrega conocimiento documental. Verifica una paráfrasis, una respuesta con fuente y un ticket que se reutiliza al repetir la solicitud. Si todavía no tienes el entorno, utiliza los prerrequisitos de la sección 3 del Apunte 29.
