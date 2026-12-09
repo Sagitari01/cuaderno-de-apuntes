@@ -45,7 +45,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Recupera REG-02\",()=>pm.expect(JSON.stringify(pm.response.json().fragmentos)).to.include(\"REG-02\"));"
+              "pm.test(\"Recupera REG-02\",()=>pm.expect(JSON.stringify(pm.response.json().fragmentos)).to.include(\"REG-02\"));",
+              "pm.test(\"Tres fragmentos con respuesta válida\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"ok\"); pm.expect(r.fragmentos).to.have.lengthOf(3); });"
             ]
           }
         }
@@ -80,7 +81,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+              "pm.test(\"Consulta inválida sin fragmentos\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"consulta_invalida\"); pm.expect(r.fragmentos).to.eql([]); });"
             ]
           }
         }
@@ -119,7 +121,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Disponibilidad verificada\",()=>pm.expect(pm.response.json().estado).to.be.oneOf([\"disponible\",\"prestado\",\"no_encontrado\"]));"
+              "pm.test(\"Título y disponibilidad coherentes\", () => { const r = pm.response.json(); pm.expect(r.libro).to.eql(\"La tregua\"); pm.expect(r.estado).to.be.oneOf([\"disponible\",\"prestado\"]); pm.expect(r.disponible).to.eql(r.estado === \"disponible\"); });"
             ]
           }
         }
@@ -158,7 +160,7 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Consulta de disponibilidad\",()=>pm.expect(pm.response.json().estado).to.be.oneOf([\"disponible\",\"prestado\",\"no_encontrado\"]));"
+              "pm.test(\"Título y disponibilidad coherentes\", () => { const r = pm.response.json(); pm.expect(r.libro).to.eql(\"La tregua\"); pm.expect(r.estado).to.be.oneOf([\"disponible\",\"prestado\"]); pm.expect(r.disponible).to.eql(r.estado === \"disponible\"); });"
             ]
           }
         }
@@ -196,7 +198,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([422, 202]));"
+              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([422]));",
+              "pm.test(\"Pide aclaración sin recuperar un libro ajeno\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"aclarar\"); pm.expect(r).not.to.have.property(\"libro\"); });"
             ]
           }
         }
@@ -235,7 +238,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Fuente REG-01\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-01\"));"
+              "pm.test(\"Fuente REG-01\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-01\"));",
+              "pm.test(\"Respuesta documental, no ticket\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"reglamento\"); pm.expect(r.mensaje).to.be.a(\"string\").and.not.empty; pm.expect(r).not.to.have.property(\"ticket_id\"); });"
             ]
           }
         }
@@ -274,7 +278,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Fuente REG-02\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-02\"));"
+              "pm.test(\"Fuente REG-02\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-02\"));",
+              "pm.test(\"Respuesta documental, no ticket\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"reglamento\"); pm.expect(r.mensaje).to.be.a(\"string\").and.not.empty; pm.expect(r).not.to.have.property(\"ticket_id\"); });"
             ]
           }
         }
@@ -313,7 +318,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([200]));",
-              "pm.test(\"Fuente REG-04\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-04\"));"
+              "pm.test(\"Fuente REG-04\",()=>pm.expect(pm.response.json().fuente).to.eql(\"REG-04\"));",
+              "pm.test(\"Respuesta documental, no ticket\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"reglamento\"); pm.expect(r.mensaje).to.be.a(\"string\").and.not.empty; pm.expect(r).not.to.have.property(\"ticket_id\"); });"
             ]
           }
         }
@@ -352,7 +358,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([202]));",
-              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);"
+              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);",
+              "pm.test(\"Derivación pendiente confirmada\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"derivacion_registrada\"); pm.expect(r.estado_ticket).to.eql(\"pendiente\"); pm.expect(r.ticket_id).to.exist; pm.expect(r.motivo).to.eql(\"peticion_humana\"); });",
+              "const ticketC7 = pm.response.json().ticket_id; const claveC7 = \"ticket_c7_\" + pm.variables.get(\"run_id\"); pm.collectionVariables.unset(claveC7); if (pm.response.code === 202 && ticketC7 != null) pm.collectionVariables.set(claveC7, String(ticketC7));"
             ]
           }
         }
@@ -391,7 +399,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([202]));",
-              "pm.test(\"No inventa\",()=>pm.expect(pm.response.json().ticket_id).to.exist);"
+              "pm.test(\"No inventa\",()=>pm.expect(pm.response.json().ticket_id).to.exist);",
+              "pm.test(\"Derivación pendiente confirmada\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"derivacion_registrada\"); pm.expect(r.estado_ticket).to.eql(\"pendiente\"); pm.expect(r.ticket_id).to.exist; pm.expect(r.motivo).to.eql(\"sin_evidencia\"); });"
             ]
           }
         }
@@ -430,7 +439,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([202]));",
-              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);"
+              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);",
+              "pm.test(\"Derivación pendiente confirmada\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"derivacion_registrada\"); pm.expect(r.estado_ticket).to.eql(\"pendiente\"); pm.expect(r.ticket_id).to.exist; pm.expect(r.motivo).to.eql(\"peticion_humana\"); });"
             ]
           }
         }
@@ -469,7 +479,8 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([202]));",
-              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);"
+              "pm.test(\"Ticket\",()=>pm.expect(pm.response.json().ticket_id).to.exist);",
+              "pm.test(\"Derivación pendiente confirmada\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"derivacion_registrada\"); pm.expect(r.estado_ticket).to.eql(\"pendiente\"); pm.expect(r.ticket_id).to.exist; pm.expect(r.motivo).to.eql(\"peticion_humana\"); });"
             ]
           }
         }
@@ -508,7 +519,9 @@
             "type": "text/javascript",
             "exec": [
               "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([202]));",
-              "pm.test(\"Ticket registrado\",()=>pm.expect(pm.response.json().ticket_id).to.exist);"
+              "pm.test(\"Ticket registrado\",()=>pm.expect(pm.response.json().ticket_id).to.exist);",
+              "pm.test(\"Derivación pendiente confirmada\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"derivacion_registrada\"); pm.expect(r.estado_ticket).to.eql(\"pendiente\"); pm.expect(r.ticket_id).to.exist; pm.expect(r.motivo).to.eql(\"peticion_humana\"); });",
+              "pm.test(\"Reutiliza exactamente el ticket C7 de esta corrida\", () => { const previo = pm.collectionVariables.get(\"ticket_c7_\" + pm.variables.get(\"run_id\")); pm.expect(previo, \"Ejecuta C7 con el mismo run_id\").to.exist; pm.expect(String(pm.response.json().ticket_id)).to.eql(String(previo)); });"
             ]
           }
         }
@@ -546,7 +559,8 @@
           "script": {
             "type": "text/javascript",
             "exec": [
-              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([400]));"
+              "pm.test(\"HTTP esperado\", () => pm.expect(pm.response.code).to.be.oneOf([400]));",
+              "pm.test(\"Rechaza sessionId ausente\", () => { const r=pm.response.json(); pm.expect(r.estado).to.eql(\"solicitud_invalida\"); pm.expect(r.sessionId).to.eql(null); pm.expect(r).not.to.have.property(\"ticket_id\"); });"
             ]
           }
         }

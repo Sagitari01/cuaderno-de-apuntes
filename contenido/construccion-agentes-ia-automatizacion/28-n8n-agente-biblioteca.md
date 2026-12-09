@@ -55,7 +55,7 @@ Ejemplo: ante “¿Y sigue disponible?”, el agente debe recuperar el título i
 
 ## 4. Preparar e importar
 
-Utiliza el mismo Docker Compose y la misma base de la biblioteca de las semanas anteriores (n8n, PostgreSQL y Adminer). No reinicialices el volumen. En el equipo de la práctica se utilizó n8n en localhost:5678. Selecciona las credenciales existentes; los JSON no contienen claves.
+Utiliza el mismo Docker Compose y la misma base de la biblioteca de las semanas anteriores (n8n, PostgreSQL y Adminer). No reinicialices el volumen. Si todavía no tienes el entorno, descarga el [Compose base del Apunte 19](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/compose.yaml) y su [SQL inicial](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/01-init.sql) en una misma carpeta. El [Apunte 24](#/c/construccion-agentes-ia-automatizacion/docker-compose-avanzado) explica cómo conservar datos y cambiar el puerto de Adminer. Comprueba `docker compose ps` antes de importar. Este servicio GET se reutilizará en el [Apunte 29](#/c/construccion-agentes-ia-automatizacion/n8n-rag-biblioteca). En el equipo de la práctica se utilizó n8n en localhost:5678. Selecciona las credenciales existentes; los JSON no contienen claves.
 
 | Importación | Archivo |
 |---|---|

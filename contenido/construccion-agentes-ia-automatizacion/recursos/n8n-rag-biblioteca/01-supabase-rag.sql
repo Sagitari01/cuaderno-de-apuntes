@@ -7,6 +7,11 @@ CREATE TABLE IF NOT EXISTS public.biblioteca_documentos (
   metadata jsonb NOT NULL DEFAULT '{}'::jsonb,
   embedding extensions.vector(768) NOT NULL
 );
+-- Rechaza la repetición exacta de un fragmento de la misma fuente y versión.
+-- Si una carga anterior contiene duplicados, inspecciónalos antes de crear el índice.
+CREATE UNIQUE INDEX IF NOT EXISTS biblioteca_documentos_fragmento_unico
+ON public.biblioteca_documentos ((metadata->>'fuente'), (metadata->>'version'), content)
+WHERE metadata ? 'fuente' AND metadata ? 'version';
 ALTER TABLE public.biblioteca_documentos ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON public.biblioteca_documentos FROM anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON public.biblioteca_documentos TO service_role;

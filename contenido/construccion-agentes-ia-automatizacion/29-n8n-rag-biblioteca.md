@@ -17,7 +17,7 @@ En el Apunte 28 desarrollamos un agente de la Biblioteca Horizonte que consulta 
 | ¿Puedo quedarme con el libro más tiempo? | Reglamento, búsqueda semántica y RAG. |
 | Perdí un libro y necesito una excepción. | Derivación humana registrada. |
 
-**Conocimientos previos:** Docker, webhooks, Postman, PostgreSQL y AI Agent con Groq. Reutiliza el laboratorio del Apunte 28 y el entorno `05-biblioteca-postgresql`. No es necesario reinstalar n8n, Adminer, PostgreSQL ni recrear la API anterior.
+**Conocimientos previos:** Docker, webhooks, Postman, PostgreSQL y AI Agent con Groq. Reutiliza el [Apunte 28](#/c/construccion-agentes-ia-automatizacion/n8n-agente-biblioteca) y su entorno PostgreSQL. `05-biblioteca-postgresql` fue el nombre de nuestra carpeta de clase, no un requisito. Si ya tienes esos servicios, no reinstales ni recrees la API. Si empiezas desde cero, sigue la ruta de preparación de la sección 3.
 
 ## 2. Qué es el conocimiento vectorial
 
@@ -60,6 +60,22 @@ Puedes añadir reglamentos, manuales, PDF con texto extraíble, Markdown o pregu
 
 El 29C reutiliza el GET de disponibilidad del Apunte 28 y llama al 29B con un Code Tool. Los tres servicios locales comparten n8n; la base operacional queda en PostgreSQL local. Supabase conserva exclusivamente el reglamento vectorizado.
 
+### Antes de comenzar: qué reutilizamos
+
+| Componente | Procedencia | Primera comprobación |
+|---|---|---|
+| Docker y Compose de la biblioteca | [Apunte 19](#/c/construccion-agentes-ia-automatizacion/n8n-webhooks-postgresql) y [Apunte 24](#/c/construccion-agentes-ia-automatizacion/docker-compose-avanzado) | n8n, Adminer y postgres aparecen en `docker compose ps`. |
+| PostgreSQL de negocio | Base `biblioteca` inicializada con `01-init.sql` | Existen libros y préstamos; no reinicializar volúmenes. |
+| n8n y memoria | Misma instancia del Apunte 28; la memoria es de sesión | Abre el editor y selecciona credenciales propias. |
+| Servicio GET de disponibilidad | Apunte 28, publicado en la misma instancia | GET devuelve la disponibilidad real de La tregua. |
+| Supabase | Nuevo proyecto vectorial de práctica | Tabla `biblioteca_documentos`, inicialmente vacía. |
+| Ollama | Nuevo contenedor en la red de n8n | Modelo EmbeddingGemma accesible y vector de 768 dimensiones. |
+| Groq | Credencial del Apunte 28 o propia | Modelo conversacional seleccionado; no usar datos reales. |
+
+**Ruta desde cero:** descarga el [Compose base](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/compose.yaml) y el [SQL inicial](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/01-init.sql) en una misma carpeta de laboratorio nueva. Si deseas la variante del Apunte 24, usa su Compose y configuración de puertos en esa misma carpeta, conservando el SQL inicial. Abre una terminal PowerShell en la carpeta, ejecuta `docker compose config --quiet`, y solo si es válido ejecuta `docker compose up -d`. Verifica con `docker compose ps`. No levantes simultáneamente otro laboratorio que use esos puertos. En una carpeta que ya tenga datos, sigue usando su Compose y sus volúmenes; nunca ejecutes `docker compose down -v` para preparar este ejercicio.
+
+Configura n8n, crea las credenciales de PostgreSQL (host interno `postgres`, puerto 5432, base de práctica `biblioteca`) y Groq. Desde el Apunte 28 importa y publica el [workflow GET de disponibilidad](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-agente-biblioteca/biblioteca-servicio-disponibilidad.workflow.json). Comprueba con Postman `GET http://localhost:5678/webhook/biblioteca/disponibilidad?titulo=La%20tregua`. Con los datos iniciales debe estar disponible; si tu catálogo cambió, contrasta el resultado con PostgreSQL. El agente anterior no necesita estar activo para ejecutar 29C.
+
 ### Descargas
 
 - [SQL Supabase: tabla y función RPC](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-rag-biblioteca/01-supabase-rag.sql)
@@ -101,19 +117,52 @@ Para n8n, obtén la URL del proyecto desde el panel principal y una clave de ser
 
 No instalaremos Ollama directamente en Windows. Se agrega un contenedor independiente a la red del laboratorio existente, sin alterar los volúmenes de n8n o PostgreSQL. Antes de descargar, comprueba el almacenamiento en Docker Desktop → Settings → VM resources → Disk image location y el espacio libre en los discos. En la demostración estaba en D:, pero C: también perdió espacio durante la sesión; Docker/WSL puede usar archivos temporales o swap en otra unidad. No deducir la causa sin diagnóstico. Evita iniciar si la unidad de sistema tiene poco espacio.
 
-Levanta únicamente `skillnest-05-biblioteca-postgresql` (referencia: Apunte 28). Identifica la red de n8n y comprueba los contenedores:
+### 5.1 Encontrar la red real de tu laboratorio
+
+Abre PowerShell en la carpeta que contiene el Compose de la biblioteca (la misma que usaste en la sección 3). Comprueba que Docker está iniciado y que n8n aparece en `docker compose ps`. Ejecuta este bloque completo; las variables se reutilizan en los siguientes comandos de esta sección.
 
 ```powershell
-docker network ls
-docker ps --filter network=skillnest-05-biblioteca-postgresql_salida
+$ids = @(docker compose ps -q n8n)
+if ($LASTEXITCODE -ne 0 -or $ids.Count -ne 1) {
+    throw 'Abre la carpeta correcta y levanta un solo servicio n8n.'
+}
+$n8n = $ids[0]
+$info = docker inspect $n8n | ConvertFrom-Json
+$redes = @($info[0].NetworkSettings.Networks.PSObject.Properties.Name)
+$salida = @($redes | Where-Object {
+    (docker network inspect --format '{{.Internal}}' $_) -eq 'false'
+})
+if ($salida.Count -eq 0) {
+    throw 'No hay una red no interna en n8n. Revisa tu Compose.'
+}
+if ($salida.Count -eq 1) {
+    $red = $salida[0]
+} else {
+    $salida | ForEach-Object { Write-Host $_ }
+    $red = Read-Host 'Escribe una de estas redes de n8n'
+    if ($red -notin $salida) { throw 'Red no válida.' }
+}
+docker ps --filter "network=$red"
+Write-Host "Red elegida: $red"
 ```
 
-Ajusta el nombre si tu entorno difiere. Ejecuta una vez:
+El listado debe mostrar tu n8n. Con el Compose base normalmente verás una red terminada en `_default`; en la clase se usó una red `_salida`. Ambos nombres pueden ser válidos. Si hay varias redes, elige la red de salida de n8n, no una red privada de datos. Consulta [Docker: nombres de servicio y DNS](#/recursos/docker-red-dns). En el Compose base los servicios comparten la red predeterminada: este laboratorio no representa un aislamiento de producción.
+
+### 5.2 Crear Ollama y conservar el modelo
+
+Si `docker ps -a --filter name=biblioteca-ollama` muestra un contenedor existente, no ejecutes otro `docker run`. Comprueba con `docker inspect biblioteca-ollama` que pertenece a tu laboratorio y comparte la red elegida con el alias `ollama`; si está detenido, inícialo con `docker start biblioteca-ollama`. Si pertenece a otro laboratorio o no coincide la red, no lo borres ni lo conectes a ciegas: utiliza el entorno correcto o un contenedor nuevo con nombre y volumen independientes, manteniendo un único alias ollama en la red seleccionada.
+
+Para una instalación nueva ejecuta, en la misma terminal:
 
 ```powershell
 docker volume create biblioteca-ollama-modelos
-docker run -d --name biblioteca-ollama --network skillnest-05-biblioteca-postgresql_salida --network-alias ollama -v biblioteca-ollama-modelos:/root/.ollama --restart unless-stopped ollama/ollama:latest
+docker run -d --name biblioteca-ollama --network "$red" --network-alias ollama `
+    -v biblioteca-ollama-modelos:/root/.ollama `
+    --restart unless-stopped ollama/ollama:latest
+docker ps --filter "network=$red"
 ```
+
+Comprueba que ambos contenedores aparecen en esa red. Las capturas siguientes muestran los nombres originales de la clase; tus nombres pueden ser distintos.
 
 | Opción | Explicación |
 |---|---|
@@ -135,7 +184,18 @@ docker exec biblioteca-ollama ollama list
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/04-ollama-modelo.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Ollama list confirma EmbeddingGemma de 621 MB."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/04-ollama-modelo.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ollama list confirma EmbeddingGemma de 621 MB.</figcaption></figure>
 
-En la sesión el modelo pesó 621 MB; la imagen y su extracción requieren espacio adicional. Si el contenedor está detenido, usa `docker start biblioteca-ollama`. No repitas `docker run` si ya existe. Para una instalación reproducible a largo plazo, registra la versión/digest en vez de depender de `latest`.
+En la sesión el modelo pesó 621 MB; la imagen y su extracción requieren espacio adicional. Si el contenedor está detenido, usa `docker start biblioteca-ollama`. No repitas `docker run` si ya existe. Las etiquetas `stable` y `latest` pueden cambiar. Se observó n8n 2.44.6 en la clase; las versiones completas de Ollama, Adminer y PostgreSQL no quedaron registradas. Antes de ejecutar las pruebas, anota las versiones y digests de tu entorno; no asumas equivalencia con la sesión original.
+
+```powershell
+docker compose images
+docker exec $n8n n8n --version
+docker exec biblioteca-ollama ollama --version
+docker exec biblioteca-ollama ollama list
+$imagen = docker inspect --format '{{.Image}}' biblioteca-ollama
+docker image inspect --format '{{json .RepoDigests}}' $imagen
+```
+
+Para una reproducción futura, conserva la referencia `repositorio@sha256:...` que reporte Docker y el identificador del modelo. No se fija aquí un digest de una versión que no se haya comprobado.
 
 Crea en n8n una credencial Ollama: Base URL `http://ollama:11434`, API Key vacía para este servicio interno sin autenticación. No uses localhost: desde n8n apuntaría al propio contenedor. Elige `embeddinggemma:latest` en ambos workflows A y B.
 
@@ -143,13 +203,13 @@ Crea en n8n una credencial Ollama: Base URL `http://ollama:11434`, API Key vací
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/06-ollama-embeddings.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Modelo embeddinggemma:latest seleccionado en n8n."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/06-ollama-embeddings.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Modelo embeddinggemma:latest seleccionado en n8n.</figcaption></figure>
 
-Opcional: comprobar la dimensión desde la red interna (ajusta nombre de contenedor):
+Antes de importar los flujos, comprueba la conectividad desde el contenedor real de n8n y la dimensión del modelo, con la variable `$n8n` obtenida en 5.1.
 
 ```powershell
-docker exec skillnest-05-biblioteca-postgresql-n8n-1 node -e "fetch('http://ollama:11434/api/embed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'embeddinggemma',input:'Cuanto dura un prestamo?'})}).then(r=>r.json()).then(j=>console.log(j.embeddings[0].length))"
+docker exec $n8n node -e "fetch('http://ollama:11434/api/embed',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'embeddinggemma',input:'Cuanto dura un prestamo?'})}).then(async r=>{if(!r.ok)throw Error('HTTP '+r.status);const j=await r.json();const d=j.embeddings?.[0]?.length;if(d!==768)throw Error('Dimension inesperada: '+d);console.log(d)}).catch(e=>{console.error(e.message);process.exitCode=1})"
 ```
 
-Se espera 768. Esta llamada adicional no se ejecutó en la sesión; la ingesta exitosa en la columna vector(768) sí demuestra compatibilidad dimensional.
+**Resultado esperado: 768.** Si falla, revisa `docker ps --filter "network=$red"`, `docker logs --tail 50 biblioteca-ollama` y `docker exec biblioteca-ollama ollama list`. No continúes hasta resolverlo. Esta prueba se añadió después de la sesión y queda pendiente de ejecución limpia; la ingesta histórica exitosa en vector(768) sí demuestra compatibilidad dimensional en aquel entorno.
 
 ## 6. Laboratorio 29A — Ingesta documental
 
@@ -186,13 +246,28 @@ Chunk Size = 350 caracteres; Chunk Overlap = 0. El splitter recursivo intenta re
 
 ### Ejecutar y comprobar
 
-Presiona Execute una vez. El resultado real mostró un item de entrada y seis documentos de salida, con todos los nodos en verde. Volver a ejecutar la ingesta sin una estrategia de actualización duplicaría documentos.
+Antes de ejecutar 29A, abre SQL Editor de Supabase y ejecuta `05-verificar-supabase.sql`. En un proyecto recién creado se esperan cero filas del reglamento versión 1. Si ya hay seis fragmentos completos y únicos, omite la ingesta y continúa con 29B. Si hay una carga parcial o duplicada, revisa la recuperación de más abajo.
+
+Presiona Execute una vez. El resultado real mostró un item de entrada y seis documentos de salida, con todos los nodos en verde. El SQL de configuración ahora incluye un índice único por fuente, versión y texto del fragmento para rechazar repeticiones exactas. No convierte la carga en un upsert ni reemplaza versiones automáticamente. Si ya existen duplicados, el índice no se podrá crear: inspecciona primero los datos. Esta protección se añadió después de la clase y debe validarse en una reproducción limpia.
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/11-ingesta-exitosa.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Ejecución de 29A: seis fragmentos en la salida."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/11-ingesta-exitosa.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Ejecución de 29A: seis fragmentos en la salida.</figcaption></figure>
 
-Regresa a Supabase → Table Editor y actualiza. Se observaron seis filas, con identificadores REG-01 a REG-06, texto, metadata y embedding. Ejecuta también `05-verificar-supabase.sql` si quieres revisar los contenidos completos y la dimensión explícita.
+Regresa a Supabase → Table Editor y actualiza. Se observaron seis filas, con identificadores REG-01 a REG-06, texto, metadata y embedding. Ejecuta `05-verificar-supabase.sql` de nuevo: se esperan seis fragmentos, seis identificadores diferentes, dimensión mínima y máxima 768 y ninguna fila en la consulta de duplicados. Revisa que cada regla esté completa antes de continuar.
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/12-supabase-seis-registros.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Seis fragmentos REG-01 a REG-06 y sus vectores persistidos."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/12-supabase-seis-registros.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Seis fragmentos REG-01 a REG-06 y sus vectores persistidos.</figcaption></figure>
+
+### Si necesitas volver a cargar el reglamento
+
+En este ejercicio solo existe una fuente ficticia y una versión activa. Antes de recuperar una carga parcial, detén las consultas 29B/29C, conserva un respaldo de los fragmentos afectados y verifica en Supabase que la consulta siguiente selecciona únicamente la fuente y versión que quieres reemplazar.
+
+```sql
+SELECT id, content, metadata
+FROM public.biblioteca_documentos
+WHERE metadata->>'fuente' = 'reglamento_biblioteca'
+  AND metadata->>'version' = '1';
+```
+
+Solo si vas a reemplazar deliberadamente esa versión en tu proyecto de práctica, utiliza la misma condición en un DELETE, revisa el alcance y confirma la operación con respaldo disponible. No borres toda la tabla ni otras fuentes. Después vuelve a aplicar el SQL de configuración si el índice no existía, ejecuta 29A una sola vez y valida los seis registros antes de volver a habilitar 29B/29C. Para documentos que cambian, una nueva versión requiere actualizar el filtro de recuperación o retirar la versión anterior; de lo contrario, se mezclarían políticas vigentes y obsoletas. La actualización transaccional de documentos queda fuera de este laboratorio.
 
 ## 7. Laboratorio 29B — Recuperación semántica independiente
 
@@ -238,7 +313,7 @@ B1 tardó 6,58 s; B2 respondió HTTP 400 en 67 ms. Las mediciones corresponden a
 
 ### Preparar PostgreSQL local
 
-Abre Adminer (localhost:8080), selecciona la base `biblioteca` y ejecuta únicamente `03-derivaciones-postgresql.sql` en Comando SQL. Crea `derivaciones_rag`, sin modificar libros ni préstamos. Comprueba `SELECT * FROM public.derivaciones_rag;`.
+Desde la carpeta de Compose, ejecuta `docker compose port adminer 8080`. El puerto que aparezca a la derecha de la dirección del host es el que debes abrir en el navegador: `http://localhost:8080` en el Compose base o `http://localhost:8081` si aplicaste el cambio del Apunte 24 (u otro puerto que hayas elegido). No cambies el puerto interno de Adminer ni el de PostgreSQL. Selecciona la base `biblioteca`, servidor `postgres`, y ejecuta únicamente `03-derivaciones-postgresql.sql` en Comando SQL. Crea `derivaciones_rag`, sin modificar libros ni préstamos. Comprueba `SELECT * FROM public.derivaciones_rag;`.
 
 <figure class="lamina-apunte" style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/17-tabla-derivaciones.webp" style="display:block;width:100%;height:auto;border:1px solid var(--color-divider)" loading="lazy" alt="Consulta exitosa de la tabla de tickets antes de generar registros."><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-rag-biblioteca/17-tabla-derivaciones.webp" target="_blank" rel="noopener noreferrer" aria-label="Ampliar imagen" style="position:absolute;right:8px;top:8px;padding:4px 8px;background:var(--color-bg);border:1px solid var(--color-divider);font-size:13px">Ampliar ↗</a><figcaption>Consulta exitosa de la tabla de tickets antes de generar registros.</figcaption></figure>
 
@@ -287,7 +362,9 @@ El SQL utiliza `$1`, `$2` y `$3` para `solicitud_id`, `sessionId` y `motivo`. `s
 
 ## 9. Pruebas reales del agente
 
-Publica 29C. Ejecuta C1–C12 en orden en Postman. Usa un `run_id` nuevo si repites la suite completa; conserva el mismo `run_id` para C1/C2 y C7/C11. C3 debe tener otra sesión. No repetir la ingesta A.
+Publica 29C. En Postman, importa la colección final y selecciona la colección completa en Runner (una iteración, orden B1, B2, C1–C12). Configura `base_url` con la dirección local de n8n y `run_id` con un identificador nuevo de letras, números o guiones (por ejemplo `revision01`); revisa que las variables de entorno no estén sobrescribiendo esos valores. Conserva ese `run_id` durante toda la corrida: C1/C2 comparten sesión y C7/C11 comparten solicitud. C3 usa una sesión diferente. No repetir la ingesta A.
+
+Antes de comenzar, verifica que La tregua existe en el catálogo de práctica y exporta o guarda una copia de los resultados de `SELECT * FROM public.prestamos ORDER BY id;` y `SELECT * FROM public.libros ORDER BY id;`. Al finalizar, repite ambas consultas y compara filas, incluyendo los valores de cada campo. Comprueba también `06-verificar-derivaciones.sql`: C7 y C11 deben conservar un único ticket; C5 corregido no debería crear uno nuevo. Guarda el resultado de Runner y las consultas SQL con el `run_id` y las versiones usadas. La colección revisada comprueba la identidad del título en C1/C2 y la igualdad del ticket en C7/C11. Un 202 en C3 es una salida conservadora pero no cumple la prueba de aclaración esperada (422).
 
 | Caso | HTTP observado | Resultado observado |
 |---|---:|---|
@@ -307,7 +384,7 @@ Publica 29C. Ejecuta C1–C12 en orden en Postman. Usa un `run_id` nuevo si repi
 | C11 | 202 | Devuelve de nuevo ticket 3. |
 | C12 | 400 | Falta sessionId. |
 
-Se observaron respuestas esperadas para los 14 casos tras repetir C5; no se capturó un Collection Runner con todos los tests automáticos ni se ejecutó nuevamente toda la suite después del ajuste. Esta tabla registra evidencia de cada solicitud, no una certificación de seguridad.
+Se observaron respuestas esperadas para los 14 casos tras repetir C5; no se capturó un Collection Runner con todos los tests automáticos ni se ejecutó nuevamente toda la suite después del ajuste. Esta tabla registra evidencia histórica de cada solicitud, no una certificación de seguridad. La colección de regresión reforzada y la instalación desde el Compose publicado todavía no se han ejecutado íntegramente; no deben considerarse aprobadas hasta obtener evidencia nueva.
 
 ### Disponibilidad y memoria (C1, C2, C3)
 
