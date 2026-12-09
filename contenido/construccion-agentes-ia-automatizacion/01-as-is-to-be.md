@@ -94,6 +94,8 @@ Una persona solicita por correo un proyector o una cámara. Una encargada revisa
 
 Las respuestas negativas y los datos incompletos generan ramas y posibles esperas, y el diagrama las muestra explícitamente. Las notas en rojo señalan dónde se produce el cuello de botella, el retrabajo y el trabajo manual.
 
+**Mini actividad:** dibuja cinco pasos del préstamo de equipos: solicitar, recibir, revisar, esperar y confirmar. Marca dónde se acumulan las solicitudes si una sola persona revisa todas. Contrasta tu hipótesis con el BPMN completo y con los datos de espera: el cuello de botella aparece cuando la demanda supera la capacidad de una etapa.
+
 ### ¿Qué es un cuello de botella?
 
 Un **cuello de botella** es una etapa cuya capacidad limita el flujo del proceso o provoca que las solicitudes se acumulen antes de ella. No necesariamente es la tarea más difícil: a veces es una aprobación que se hace una vez al día o una sola persona que revisa todo.

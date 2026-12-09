@@ -212,6 +212,8 @@ Ejecuta nuevamente **sin agregar filas nuevas**. El resultado esperado es que `U
 
 *Captura 21. Ejecutar sin nuevos registros no debería añadir filas de salida.*
 
+**Prueba de borde:** usa una fila con prioridad vacía y otra con espacios adicionales. Predice qué filtro coincide, ejecuta Run once y revisa los bundles de cada rama. Si ninguno coincide, no asumas que la fila desapareció del origen. Evalúa si debes normalizar el campo o agregar fallback.
+
 ### Una limitación importante: Add a Row no detecta duplicados
 
 `Add a Row` agrega registros; **no verifica si el ID ya existe**. Si cambias el punto inicial, reprocesas datos antiguos o creas dos rutas que coinciden, podrían aparecer copias. Para una solución más robusta se puede incorporar una búsqueda previa de ID y decidir si insertar o actualizar; eso es una extensión, no parte de este primer escenario.

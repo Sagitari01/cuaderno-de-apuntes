@@ -37,6 +37,8 @@ Conecta la salida **loop** a **Execute Sub-workflow** y vuelve desde ese nodo a 
 | El subworkflow recibe campos vacíos. | Revisa los valores asignados a los campos de entrada. Si no aparecen los campos, guarda el subworkflow y vuelve a abrir el nodo que lo llama. |
 | Hay más llamadas de las esperadas. | Revisa el modo de ejecución del nodo de llamada y el número de ítems que entra en el loop. |
 
+**Orden de importación:** importa y guarda primero el subworkflow reutilizable descargable al final. Luego importa los flujos de consulta y lotes y vuelve a seleccionar el subworkflow de tu instancia en los nodos que lo llaman. Prueba dos títulos; observa cada retorno al loop y verifica que done se activa al terminar todos los elementos.
+
 ## Un ejemplo completo: disponibilidad de una biblioteca
 
 Una biblioteca ficticia mantiene seis títulos. Para cada uno conoce `ejemplares_totales` y `prestamos_activos`. El cálculo es **disponibles = ejemplares totales menos préstamos activos**. Todos los títulos y cantidades siguientes son datos inventados para este ejemplo.

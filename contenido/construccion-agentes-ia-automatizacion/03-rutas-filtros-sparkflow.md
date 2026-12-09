@@ -11,6 +11,8 @@ En estas páginas encontrarás las ideas fundamentales para comprender cómo se 
 
 ---
 
+**Primera lectura:** sigue las secciones 1–4 para entender aplicaciones, API, JSON y rutas; luego practica los filtros con el [Apunte 04](#/c/construccion-agentes-ia-automatizacion/make-flujos-no-code). Vuelve después a los operadores y diagnóstico cuando los necesites. No hace falta memorizar todos los desplegables en una sola sesión.
+
 ## 1. Integraciones y flujos de datos
 
 ### El problema de las aplicaciones separadas

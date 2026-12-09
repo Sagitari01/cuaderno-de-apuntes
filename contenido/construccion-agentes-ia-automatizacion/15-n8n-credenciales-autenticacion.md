@@ -88,6 +88,16 @@ Tres ideas que conviene tener claras:
 - **Un token es una credencial temporal.** En un JWT, la API lo firma con una clave que solo ella conoce. Tiene tres partes separadas por puntos (cabecera, datos y firma) y una fecha de vencimiento. Los datos son legibles; lo que impide alterarlos es la firma. Cuando vence, hay que pedir otro.
 - **Bearer significa «portador».** Quien presenta el token, lo usa. Por eso un token no se comparte ni se deja escrito en ningún lugar.
 
+### Tres mecanismos, tres recorridos
+
+| Mecanismo | Qué presenta el cliente | Qué valida el servidor |
+|---|---|---|
+| API Key | Clave en una credencial. | Coincidencia con la autorizada. |
+| Basic Auth | Usuario y contraseña codificados, no cifrados por Basic. | Identidad según configuración. |
+| JWT del ejemplo | Token emitido previamente. | Firma, vigencia y reglas del servicio. |
+
+Comprueba primero el endpoint de salud según el README y una sola ruta con credencial. Luego compara las otras dos. En producción utiliza TLS, gestión de credenciales y permisos mínimos. Los datos de este laboratorio son ficticios.
+
 ## 5. Arquitectura del ejemplo
 
 El ejemplo tiene dos servicios en Docker y un único workflow:

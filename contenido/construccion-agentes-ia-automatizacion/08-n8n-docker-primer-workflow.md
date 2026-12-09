@@ -58,6 +58,8 @@ Cuando n8n corre en tu equipo, necesita que el equipo y el servicio sigan encend
 
 <figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-docker/docker-contenedores-oficial.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-docker/docker-contenedores-oficial.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Vista Containers de Docker Desktop con un contenedor en estado Running y el puerto 8080:80"></a><figcaption>En Docker Desktop, fíjate en las columnas «Status» y «Port(s)». La captura oficial usa un contenedor de ejemplo. La instalación de n8n de abajo usa el puerto local 5690. <a href="https://github.com/docker/docs/blob/abd030c3fe2b5db526fb7a16d6d9892d46d678e5/content/get-started/docker-concepts/the-basics/images/view-your-containers.webp" target="_blank" rel="noopener noreferrer">Captura de Docker Docs</a>.</figcaption></figure>
 
+**Antes de copiar YAML:** consulta las primeras cuatro secciones de la [referencia de Docker Compose](#/c/construccion-agentes-ia-automatizacion/docker-referencia). Identifica services, image, ports, environment y volumes. La comprobación mínima es una fila de n8n en estado Up y el puerto 5690 del host hacia 5678 del contenedor. Este entorno es independiente de los laboratorios de biblioteca posteriores.
+
 ## 5. Instalar n8n con Docker
 
 Estos pasos quedan como referencia si quieres abrir n8n en tu equipo. El siguiente ejemplo levanta una instancia local de n8n con SQLite.

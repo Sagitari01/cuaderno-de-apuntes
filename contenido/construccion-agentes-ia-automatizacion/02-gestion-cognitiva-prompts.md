@@ -196,6 +196,10 @@ Un objeto puede tener sintaxis perfecta y contener una fecha inventada. Valida p
 
 ---
 
+### Comprobar calidad, no solo sintaxis
+
+Una fuente ficticia dice «presupuesto de 18.500 CLP, código T-01». Dos JSON válidos pueden contener montos 18500 y 25000; solo el primero conserva la evidencia. Evalúa sintaxis, tipos de campos y correspondencia con la fuente. El [Apunte 05](#/c/construccion-agentes-ia-automatizacion/make-gemini-parse-json) aplica estos fundamentos y el [Apunte 27](#/c/construccion-agentes-ia-automatizacion/prompting-estructurado) agrega comparación y medición.
+
 ## 4. Zero-shot, few-shot e iteración
 
 ### Zero-shot: sin ejemplos

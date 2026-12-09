@@ -122,6 +122,8 @@ Al probar Parse JSON, revisa el inspector del módulo: las cuatro variables debe
 
 <figure class="lamina-apunte" style="max-width:560px;margin:16px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/groq-clasificacion-solicitudes/groq-make-08-parse-json-esquema-superior.jpg" target="_blank" rel="noopener noreferrer"><img loading="lazy" style="display:block;width:100%;height:auto;object-fit:contain;border:1px solid #d4d4db;border-radius:12px" src="contenido/construccion-agentes-ia-automatizacion/imagenes/groq-clasificacion-solicitudes/groq-make-08-parse-json-esquema-superior.jpg" alt="Data Structure contiene categoria, prioridad, resumen y requiere_revision."></a><figcaption style="font-size:.92em;color:var(--color-text-secondary,#666);margin-top:8px">Data Structure contiene categoria, prioridad, resumen y requiere_revision. <em>(Pulsa para ampliar)</em>.</figcaption></figure>
 
+**Prueba de significado:** utiliza un JSON válido con una categoría que no pertenece a las opciones de los filtros. Parse JSON puede leerlo; eso no lo convierte en una clasificación autorizada. Debe quedar fuera de las rutas normales y llegar a revisión si se configuró fallback. La ruta histórica del apunte se conserva; el proveedor de esta versión es Groq. Repasa los prompts del [Apunte 02](#/c/construccion-agentes-ia-automatizacion/gestion-cognitiva-prompts).
+
 ## 6. Router: tres destinos y reglas explícitas
 
 Después de **JSON → Parse JSON**, el Router decide a cuál de las tres pestañas de Google Sheets enviará cada solicitud. **No hace falta escribir código:** haz clic en cada campo y selecciona la **píldora de color violeta** que Make ofrece desde **JSON → Parse JSON**. Las condiciones comparan esas píldoras con valores fijos.

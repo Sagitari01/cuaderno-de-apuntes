@@ -119,6 +119,8 @@ Los avisos que enviará el escenario no coinciden con esta búsqueda: su asunto 
 
 **Sigue con la Parte C.**
 
+**Control previo:** abre un PDF ficticio de prueba y comprueba que puedes seleccionar y copiar su texto. Contrasta código y monto con el texto exportado en Make. Un PDF escaneado puede requerir OCR y no forma parte del recorrido de extracción de texto de esta práctica. No inventes campos faltantes ni conviertas un monto ausente en cero. Consulta el diseño del [Apunte 06](#/c/construccion-agentes-ia-automatizacion/make-end-to-end-resiliencia) y la variante sin adjunto del [Apunte 10](#/c/construccion-agentes-ia-automatizacion/make-arquitectura-gmail-groq).
+
 ## Parte C · Lee el PDF
 
 **Dónde trabajas:** Make. Construyes los **módulos 2, 3 y 4**.
