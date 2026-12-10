@@ -23,6 +23,8 @@ La idea central de este apunte es esta: **la IA propone, las reglas deciden y un
 
 ---
 
+Si ya estudiaste los cinco bloques en el [Apunte 02](#/c/construccion-agentes-ia-automatizacion/gestion-cognitiva-prompts), utilízalo como referencia conceptual. Este módulo aplica esas ideas a Make; el [Apunte 05](#/c/construccion-agentes-ia-automatizacion/make-gemini-parse-json) es otra variante de integración y el [Apunte 27](#/c/construccion-agentes-ia-automatizacion/prompting-estructurado) agrega contrato, pruebas y medición en n8n.
+
 ## 1. Primero, las ideas
 
 ### Un modelo de lenguaje recibe mensajes

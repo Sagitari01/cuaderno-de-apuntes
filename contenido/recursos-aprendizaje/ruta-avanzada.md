@@ -13,7 +13,7 @@ Requiere dominar flujos, SQL básico, credenciales y validación. Tiempo estimad
 | 4 | [Prompting estructurado](#/c/construccion-agentes-ia-automatizacion/prompting-estructurado) | Separar decisión y validación. |
 
 ## Continuación: agentes con herramientas y RAG
-RAG significa recuperar información relevante de una fuente antes de generar una respuesta. Una base vectorial puede ayudar a buscar por similitud, pero no garantiza exactitud. Un agente debe usar permisos mínimos y solicitar aprobación para acciones sensibles. La ruta específica de RAG, observabilidad y despliegue seguro queda pendiente de desarrollo; no es un laboratorio validado.
+RAG significa recuperar información relevante de una fuente antes de generar una respuesta. Una base vectorial puede ayudar a buscar por similitud, pero no garantiza exactitud. Un agente debe usar permisos mínimos y solicitar aprobación para acciones sensibles. El Apunte 28 y el Apunte 29 ya contienen los laboratorios de herramientas, memoria y RAG con evidencias históricas de clase. La reproducción limpia de la versión revisada y el despliegue productivo seguro requieren pruebas adicionales; no se declaran validados aquí.
 
 **Proyecto sugerido:** asistente de biblioteca de solo lectura con logs, datos ficticios y recuperación documentada.
 

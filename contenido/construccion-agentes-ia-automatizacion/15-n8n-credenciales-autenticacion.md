@@ -4,6 +4,10 @@ Una biblioteca tiene una API que informa cuántos ejemplares de un libro están 
 
 Es la continuación de la [biblioteca de manejo de errores](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-manejo-de-errores), con los mismos libros ficticios, pero es un ejercicio independiente: no necesitas haber importado nada de ese apunte.
 
+<!-- secciones: desplegables -->
+
+**Ruta rápida:** comienza por 1–4, prepara el entorno en 6 y prueba una credencial en 7. Después construye las rutas de 8 y ejecuta las pruebas. Despliega la sección de cada mecanismo cuando la necesites; no es obligatorio abrir las capturas de todos los métodos a la vez.
+
 ## 1. El problema de la biblioteca
 
 Antes aprendiste a consultar el catálogo y a manejar sus errores. Ahora el problema es otro: **¿cómo impedimos que cualquier aplicación consulte información protegida del catálogo?**

@@ -230,3 +230,7 @@ button, input { font-family:var(--font-body); }
 .md pre:focus-visible{outline:2px solid var(--color-accent-700);outline-offset:2px}
 @media(max-width:560px){.paper-topline{flex-wrap:wrap}.search-controls button{min-height:36px}.md .code-scroll-help{max-width:70%}}
 @media print{.md .code-toolbar{display:none}}
+
+.md .image-zoom{display:inline-block;white-space:normal;margin:7px 6px 0 0;text-decoration:underline;text-underline-offset:3px;color:var(--color-accent-700);font-size:14px;font-weight:600}
+.md .image-zoom:focus-visible{outline:2px solid var(--color-accent-700);outline-offset:3px}
+@media print{.md .image-zoom{display:none}}

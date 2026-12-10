@@ -4,6 +4,10 @@ Una biblioteca recibe solicitudes para consultar su catálogo. Si el servicio re
 
 Aquí construirás, paso a paso, un workflow que sabe volver a intentar una consulta, continuar por una ruta de contingencia y registrar una falla que detiene la ejecución. Es la continuación de la [biblioteca de loops y subworkflows](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-loops-subworkflows), con los mismos libros, pero es un ejercicio independiente: no necesitas haber importado nada de ese apunte.
 
+<!-- secciones: desplegables -->
+
+**Ruta rápida:** lee 1–5 para entender el problema y levantar el simulador. Si quieres probar primero, abre «Descarga e importación del ejemplo», publica ambos workflows y luego ejecuta 12–13. Si quieres construirlos, sigue 6–11. Las capturas de configuración y de ejecuciones reales están agrupadas en las secciones.
+
 ## 1. El problema de la biblioteca
 
 La biblioteca ofrece un servicio de consulta de disponibilidad. Alguien pregunta por un libro y n8n pregunta a una API ficticia del catálogo. Ese catálogo puede:

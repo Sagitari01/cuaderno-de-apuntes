@@ -84,7 +84,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
         <div class="search-results" aria-label="Resultados de búsqueda">
           <div class="search-controls"><strong>{{ searchScope }}</strong><sc-if value="{{ canScope }}"><button class="btn btn-secondary" onClick="{{ toggleScope }}">{{ scopeButton }}</button></sc-if><span role="status">{{ searchCount }} · {{ searchStatus }}</span><sc-if value="{{ canSearchText }}"><button class="btn btn-secondary" onClick="{{ onSearchText }}">Buscar también dentro del contenido</button></sc-if></div>
           <sc-for list="{{ resultados }}" as="r"><a href="{{ r.href }}"><small>{{ r.tipo }} · {{ r.curso }}</small><strong>{{ r.titulo }}</strong><span>{{ r.snip }}</span></a></sc-for>
-          <sc-if value="{{ sinResultados }}"><p>Nada por aquí. Prueba con otra palabra.</p></sc-if>
+          <sc-if value="{{ sinResultados }}"><p>No hay coincidencias en los campos buscados. Prueba otra palabra o habilita la búsqueda en el contenido.</p></sc-if>
         </div>
       </sc-if>
     </div>
@@ -189,7 +189,7 @@ html[data-theme="oscuro"]{color-scheme:dark;--color-bg:#141719;--color-surface:#
 </x-dc>
 <script type="text/x-dc" data-dc-script>
 class Component extends DCLogic {
-  state = { data: null, error: null, md: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false, recursoTech: '', recursoNivel: '', searchAll: true, searchText: false, searchProgress: null };
+  state = { data: null, error: null, md: {}, mdError: {}, route: this.leer(), q: '', dark: localStorage.getItem('guias:tema') === 'oscuro', w: window.innerWidth, menu: false, sidebarCollapsed: false, recursoTech: '', recursoNivel: '', searchAll: true, searchText: false, searchProgress: null };
   mdRef = React.createRef();
 
   leer() {
@@ -216,12 +216,13 @@ class Component extends DCLogic {
   componentDidUpdate() { this.aplicarTema(); this.cargarActual(); this.pintar(); this.enfocarSeparador(); }
   pendientesMd = new Map();
   async cargarMd(archivo) {
+    if (this.state.mdError[archivo]) return false;
     if (this.state.md[archivo] !== undefined) return true;
     if (this.pendientesMd.has(archivo)) return this.pendientesMd.get(archivo);
     const tarea = fetch('contenido/' + archivo, { cache: 'no-cache' })
       .then(r => { if (!r.ok) throw Error('HTTP ' + r.status); return r.text(); })
       .then(t => { this.setState(s => ({ md: { ...s.md, [archivo]: t } })); return true; })
-      .catch(() => { this.setState(s => ({ md: { ...s.md, [archivo]: 'No pude cargar este material. Actualiza la página para reintentar.' } })); return false; })
+      .catch(() => { this.setState(s => ({ md: { ...s.md, [archivo]: 'No pude cargar este material. Actualiza la página para reintentar.' }, mdError: { ...s.mdError, [archivo]: true } })); return false; })
       .finally(() => this.pendientesMd.delete(archivo));
     this.pendientesMd.set(archivo, tarea);
     return tarea;
@@ -336,7 +337,29 @@ class Component extends DCLogic {
   }
   esquinas() { return '<i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>'; }
   mejorar(el) {
-    el.querySelectorAll('a[href]').forEach(a => { if (this.state.route.curso === 'recursos' || a.getAttribute('href').startsWith('#/')) { a.removeAttribute('target'); return; } a.target = '_blank'; a.rel = 'noopener noreferrer'; });
+    el.querySelectorAll('a[href]').forEach(a => {
+      const h = a.getAttribute('href');
+      if (h.startsWith('Guias.dc.html#/')) a.setAttribute('href', h.slice(h.indexOf('#/')));
+      if (a.getAttribute('href').startsWith('#/') || this.state.route.curso === 'recursos') { a.removeAttribute('target'); return; }
+      a.target = '_blank'; a.rel = 'noopener noreferrer';
+    });
+    // No se reemplazan imágenes, SVG interactivos ni enlaces a fuentes originales.
+    for (const img of el.querySelectorAll('img')) {
+      if (!img.getAttribute('loading')) img.loading = 'lazy';
+      img.decoding = 'async';
+      const cont = img.closest('figure') || (img.parentElement?.tagName === 'P' ? img.parentElement : img.parentElement?.parentElement?.tagName === 'P' ? img.parentElement.parentElement : null);
+      if (!cont || (cont.tagName === 'P' && (cont.querySelectorAll('img').length !== 1 || cont.textContent.trim()))) continue;
+      const url = img.src;
+      if (!/^https?:/.test(url)) continue;
+      const enlaces = [...cont.querySelectorAll('a[href]')].filter(a => a.href === url);
+      const existente = enlaces.find(a => a.textContent.trim());
+      for (const a of enlaces) { a.target = '_blank'; a.rel = 'noopener noreferrer'; if (!a.textContent.trim()) a.setAttribute('aria-label', 'Ampliar: ' + (img.alt || 'imagen')); }
+      if (existente) { existente.classList.add('image-zoom'); continue; }
+      const a = document.createElement('a'); a.className = 'image-zoom'; a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = 'Ampliar imagen';
+      a.setAttribute('aria-label', 'Ampliar: ' + (img.alt || 'imagen'));
+      if (cont.tagName === 'FIGURE') (cont.querySelector('figcaption') || cont).append(a);
+      else cont.append(a);
+    }
     el.querySelectorAll('pre > code.language-ejercicio, pre > code.language-nota').forEach(code => {
       const ej = code.classList.contains('language-ejercicio');
       const d = document.createElement('div');
@@ -471,12 +494,15 @@ class Component extends DCLogic {
     const norm = s => s.toLowerCase().replace(/[áàäâ]/g, 'a').replace(/[éèëê]/g, 'e').replace(/[íìïî]/g, 'i').replace(/[óòöô]/g, 'o').replace(/[úùüû]/g, 'u');
     const limpiar = s => s.replace(/```\w*/g, ' ').replace(/[#*_`>|]/g, ' ').replace(/^\s*[?+-]\s/gm, ' ').replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\s+/g, ' ').trim();
     const nq = norm(q.trim());
+    const buscar = nq.length >= 2 || /^\d$/.test(nq);
+    const consultaNumerada = nq.match(/^(apunte|modulo)\s+0*(\d+)$/);
     const resultados = [];
-    if (nq.length >= 2) {
+    if (buscar) {
       for (const c of (!searchAll && curso ? [curso] : [...cursos, ...(recursos ? [recursos] : [])])) for (const m of plano(c)) {
         const txt = searchText ? limpiar(md[m.archivo] || '') : ''; let snip;
         const meta = norm(m.numeroLabel + ' ' + m.titulo + ' ' + (m.tecnologias || []).join(' ') + ' ' + (m.nivel || ''));
-        const exacto = m.numeroLabel && (nq === norm(m.numeroLabel) || nq === String(Number(m.numeroLabel.split(' ').at(-1))) || nq === m.numeroLabel.split(' ').at(-1));
+        const partes = norm(m.numeroLabel || '').split(' ');
+        const exacto = m.numeroLabel && (nq === norm(m.numeroLabel) || (/^\d+$/.test(nq) && Number(nq) === Number(partes.at(-1))) || (consultaNumerada && consultaNumerada[1] === partes[0] && Number(consultaNumerada[2]) === Number(partes.at(-1))));
         const metaMatch = exacto || meta.includes(nq);
         if (metaMatch) snip = m.semanaTxt;
         else { const i = norm(txt).indexOf(nq); if (i < 0) continue; snip = (i > 40 ? '…' : '') + txt.slice(Math.max(0, i - 40), i + 80) + '…'; }
@@ -504,7 +530,7 @@ class Component extends DCLogic {
       cargando: !data && !error, hayError: !!error, error, sinCursos,
       q, onQ: e => this.setState({ q: e.target.value }),
       placeholder: 'Buscar apuntes y recursos',
-      showResults: nq.length >= 2, resultados, sinResultados: nq.length >= 2 && resultados.length === 0,
+      showResults: buscar, resultados, sinResultados: buscar && resultados.length === 0,
       searchScope: searchAll || !curso ? 'Todo el Cuaderno' : 'Este cuaderno',
       canScope: !!curso, scopeButton: searchAll ? 'Solo este cuaderno' : 'Buscar en todos', toggleScope: () => this.setState({ searchAll: !searchAll }),
       canSearchText: !searchText, onSearchText: () => this.cargarBusqueda(),

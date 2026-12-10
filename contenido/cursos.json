@@ -70,6 +70,13 @@
               "nuevo": false
             },
             {
+              "id": "make-arquitectura-gmail-groq",
+              "titulo": "De Gmail a Google Sheets con Make y Groq",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/10-make-arquitectura-gmail-groq.md",
+              "nuevo": true
+            },
+            {
               "id": "n8n-docker-primer-workflow",
               "titulo": "Primer vistazo a n8n y Docker",
               "tipo": "lectura",
@@ -81,13 +88,6 @@
               "titulo": "APIs y webhooks en n8n",
               "tipo": "lectura",
               "archivo": "construccion-agentes-ia-automatizacion/09-n8n-api-webhook.md",
-              "nuevo": true
-            },
-            {
-              "id": "make-arquitectura-gmail-groq",
-              "titulo": "De Gmail a Google Sheets con Make y Groq",
-              "tipo": "lectura",
-              "archivo": "construccion-agentes-ia-automatizacion/10-make-arquitectura-gmail-groq.md",
               "nuevo": true
             },
             {
