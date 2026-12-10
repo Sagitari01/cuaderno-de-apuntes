@@ -16,6 +16,8 @@ Una persona quiere consultar las políticas de un servicio de atención al usuar
 
 ## Dos etapas
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/recursos-aprendizaje/imagenes/ia-local-rag-ingesta-recuperacion.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/recursos-aprendizaje/imagenes/ia-local-rag-ingesta-recuperacion.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Ingesta: reglamento, fragmentos, embeddings y almacenamiento. Recuperación: pregunta, mismo modelo, búsqueda de fragmentos y respuesta con cita."></a><figcaption>Lámina didáctica propia. En ingesta y recuperación se utiliza el mismo modelo de embeddings. Completa el recorrido práctico en el Apunte 29. <a href="contenido/recursos-aprendizaje/imagenes/ia-local-rag-ingesta-recuperacion.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 **Indexación:** documento → fragmentos → embeddings → índice.  
 **Consulta:** pregunta → embedding → búsqueda → fragmentos → modelo generador → respuesta con referencias.
 
@@ -50,6 +52,8 @@ Genera el vector de una pregunta, recupera el fragmento más relevante utilizand
 ## Presupuesto de memoria
 
 El [recomendador](#/recursos/ia-local-recomendador) ofrece un modo RAG experimental: reserva 2,5 GiB de RAM para un embedding pequeño y espacio de descarga adicional. Es una hipótesis de diseño, no una medición. Usa fragmentos de hasta 512 tokens, una solicitud a la vez y, si la memoria es limitada, alterna los dos modelos. El índice y los documentos requieren recursos adicionales.
+
+**Laboratorio completo:** [Apunte 29: Biblioteca RAG](#/c/construccion-agentes-ia-automatizacion/n8n-rag-biblioteca). Allí comprobarás la dimensión del embedding, la búsqueda por paráfrasis y la respuesta con evidencia, además de la derivación humana.
 
 ## Ejercicio propuesto
 

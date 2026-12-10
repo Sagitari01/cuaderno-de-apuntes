@@ -315,6 +315,8 @@ Ambas interpretaron correctamente la consulta de disponibilidad (3/3).
 
 ## 11. Extensión: consultar disponibilidad y responder al usuario
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/clasificar-decidir-consultar.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/clasificar-decidir-consultar.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Pregunta, Groq clasifica intención en JSON, el workflow valida y decide consultar PostgreSQL o responder fuera de alcance."></a><figcaption>Lámina didáctica propia. La decisión de ruta pertenece a las reglas del workflow. PostgreSQL aporta el dato de disponibilidad actual. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/prompting-estructurado/clasificar-decidir-consultar.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 El objetivo es convertir la clasificación en un servicio completo. No necesitamos un agente autónomo ni otro modelo para redactar la respuesta: una plantilla determinista evita inventar disponibilidad y no consume tokens adicionales.
 
 ### A. Modelo de datos existente

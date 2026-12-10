@@ -83,6 +83,8 @@ El listado del archivo personalizado muestra sus objetos sin restaurarlos. Los t
 No mezcles los comandos. Identifica origen, archivo y destino; al final compara conteos de filas, relaciones y secuencias. No sobreescribas la base activa.
 
 ## 4. Restaurar el respaldo completo en una base separada
+
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/postgresql-respaldo-restauracion/dos-rutas-restauracion.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/postgresql-respaldo-restauracion/dos-rutas-restauracion.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Base de origen con dos rutas: archivo dump restaurado por pg_restore y schema.sql seguido de data.sql mediante psql."></a><figcaption>Lámina didáctica propia. Ambas rutas usan bases de destino separadas. Comprueba filas, relaciones y secuencias después de restaurar. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/postgresql-respaldo-restauracion/dos-rutas-restauracion.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
 No borres la base biblioteca. Usa un nombre nuevo y comprueba que no exista. Si ya existe, elige otro nombre en todos los comandos.
 
 ```powershell

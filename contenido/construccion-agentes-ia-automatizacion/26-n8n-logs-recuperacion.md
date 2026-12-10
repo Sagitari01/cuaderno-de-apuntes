@@ -102,6 +102,8 @@ Las dos variables pertenecen a la aplicación n8n, no son nombres inventados por
 
 ## 5. Diagnóstico antes de cambiar cosas
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/metodo-de-diagnostico.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/metodo-de-diagnostico.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Método de diagnóstico: reproducir, revisar HTTP en Postman, ejecución de n8n y logs de Docker, realizar un cambio y repetir."></a><figcaption>Lámina didáctica propia. Registra la evidencia antes y después. La flecha de retorno significa repetir la misma entrada para comprobar el efecto del cambio. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-logs-recuperacion/metodo-de-diagnostico.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 | Síntoma | Comprobar primero | Posible causa |
 |---|---|---|
 | Contenedor no inicia | ps -a, logs | Variable inválida, error de arranque |

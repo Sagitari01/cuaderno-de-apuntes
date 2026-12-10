@@ -27,6 +27,8 @@ Descarga el JSON al final de este apunte. En n8n crea un workflow e importa el a
 | DELETE | /webhook/biblioteca/crud/libros/:id | DELETE | 200 / 400 / 404 / 409 |
 
 ## 4. Cómo funciona cada nodo
+
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-crud-postgresql/tabla-y-operacion.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-crud-postgresql/tabla-y-operacion.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Relación de libros y préstamos por PK y FK, operaciones SELECT, INSERT, UPDATE y DELETE."></a><figcaption>Lámina didáctica propia. La integridad referencial exige comprobar relaciones antes de eliminar un libro. Una lectura no altera datos. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-crud-postgresql/tabla-y-operacion.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
 Webhook recibe método, parámetros de ruta y JSON. Code comprueba los datos; IF separa la ruta válida de la inválida. PostgreSQL ejecuta la consulta únicamente en la ruta válida. Respond to Webhook entrega el código HTTP y los datos. Una salida de error SQL devuelve 500 sin mostrar detalles internos. Las notas adhesivas explican cada fila del flujo.
 
 ### JavaScript de validación

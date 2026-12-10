@@ -6,6 +6,8 @@
 
 ## 1. El problema: del clasificador al agente
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/cadena-frente-a-agente.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/cadena-frente-a-agente.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Cadena lineal de clasificación y reglas frente a AI Agent que invoca una herramienta de lectura, recibe el resultado y prepara respuesta HTTP."></a><figcaption>Lámina didáctica propia. La memoria recuerda el contexto de la sesión, pero la disponibilidad se consulta de nuevo. El workflow valida la observación antes de responder. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-agente-biblioteca/cadena-frente-a-agente.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 En el Apunte 27, una Basic LLM Chain clasificaba el mensaje y el workflow decidía por qué ruta continuar. Ahora queremos que una persona o un sistema pueda enviar una pregunta, que el agente decida cuándo consultar un recurso existente y que recuerde a qué libro nos referimos en una conversación.
 
 No necesitamos construir una interfaz de chat para hacerlo. Postman representa a cualquier aplicación que consume una API: un sistema interno, una aplicación móvil o un chatbot propio.
