@@ -311,6 +311,8 @@ Ambas interpretaron correctamente la consulta de disponibilidad (3/3).
 
 **Conclusión de la prueba:** V1 obtuvo 13/15 y V2 14/15. En cuatro entradas el puntaje no cambió; el único punto adicional provino de la solicitud incompleta. No confundas JSON válido con una clasificación correcta ni extrapoles cinco pruebas a todos los casos.
 
+**Cierre de la primera práctica:** compara V1 y V2 antes de agregar SQL. Para cada entrada registra predicción, salida observada y criterio de aceptación; repite cada caso con la misma configuración para observar variación. La extensión siguiente cambia el objetivo: el modelo clasifica intención, el workflow valida y decide y PostgreSQL responde sobre disponibilidad. El [Apunte 28](#/c/construccion-agentes-ia-automatizacion/n8n-agente-biblioteca) aborda después el agente que elige herramientas.
+
 ## 11. Extensión: consultar disponibilidad y responder al usuario
 
 El objetivo es convertir la clasificación en un servicio completo. No necesitamos un agente autónomo ni otro modelo para redactar la respuesta: una plantilla determinista evita inventar disponibilidad y no consume tokens adicionales.

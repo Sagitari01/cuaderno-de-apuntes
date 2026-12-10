@@ -64,6 +64,8 @@ Abre <http://localhost:8091/catalogo/publico?pagina=1&limite=2>. La respuesta de
 
 Comprueba también las páginas 2 y 3: la última tiene `hay_mas: false`. Una página contiene un arreglo de libros, no un libro por item.
 
+**Primera comprobación, sin gastar llamadas de IA:** revisa la respuesta de una sola página del catálogo antes de conectar Groq. Después comprueba el resultado paginado. En el ejemplo histórico tres páginas contienen seis libros: página es el paquete de la API, ítem es cada libro que sale de Split Out y lote es un grupo de ítems. Si actualizas el simulador previo, conserva copia de sus archivos y vuelve a la versión anterior si no responde la prueba mínima.
+
 ## 4. El workflow
 
 Importa el JSON descargable en un workflow vacío, selecciona tu credencial de Groq y guarda. Son cinco nodos principales y un subnodo de modelo.

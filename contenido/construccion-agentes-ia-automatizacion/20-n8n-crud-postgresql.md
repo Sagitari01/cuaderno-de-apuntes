@@ -47,6 +47,8 @@ return [{json:{valido,id,titulo,autor}}];
 ```
 body contiene los datos enviados en JSON; params contiene el identificador de la URL. ?? usa un objeto vacío cuando falta un valor. Number convierte el ID a número; Number.isInteger comprueba que sea entero. trim elimina espacios de los extremos. null representa un campo omitido. El booleano valido controla el IF. En cada fila del workflow cambia la constante op: Crear, Modificar o Eliminar. Para crear se requieren título y autor; para modificar al menos uno; para eliminar se requiere un identificador positivo.
 
+**Antes de escribir:** si recién comienzas con SQL, lee las secciones 2–4 del [Apunte 23](#/c/construccion-agentes-ia-automatizacion/sql-postgresql-supabase). Sigue una operación de lectura: petición HTTP, nodo PostgreSQL, SELECT, filas y respuesta. Comprueba un título conocido en ambos lugares. Después practica INSERT, UPDATE y DELETE solo en la base ficticia, con un dato identificable y sin tocar préstamos ajenos.
+
 ## 5. SQL paso a paso
 ### Listar
 SELECT devuelve todos los libros. COALESCE permite responder con [] si no hay registros.

@@ -21,6 +21,8 @@ Al terminar podrás distinguir imagen y contenedor, identificar la persistencia 
 
 Adminer es una interfaz de administración, no el motor de base de datos. El puerto 5432 de PostgreSQL se utiliza dentro de la red; no hace falta publicarlo para que n8n pueda conectarse.
 
+**Idea para recordar:** una imagen es la plantilla, un contenedor es una instancia que ejecuta esa plantilla y un volumen conserva datos más allá del ciclo de vida de un contenedor. Borrar un volumen no equivale a detener un servicio. Consulta el [Compose base de la biblioteca](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/compose.yaml) y la [referencia YAML](#/c/construccion-agentes-ia-automatizacion/docker-referencia).
+
 ## 1. Imagen, contenedor y Dockerfile
 Una imagen es una plantilla con archivos y configuración. Un contenedor es una instancia de esa imagen en ejecución o detenida. Un Dockerfile contiene instrucciones reproducibles para construir una imagen. Docker Compose define cómo levantar varios servicios juntos; no es un Dockerfile.
 

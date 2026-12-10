@@ -7,6 +7,8 @@ Hasta ahora Postman envía peticiones HTTP, n8n valida y decide, y PostgreSQL co
 
 No reinstales nada. Abre Adminer (http://localhost:8080), selecciona PostgreSQL, servidor postgres, usuario biblioteca y la base biblioteca. En el menú izquierdo pulsa **Comando SQL**. En cada ejemplo copia la consulta, pulsa Ejecutar y analiza la salida. Las lecturas pueden hacerse en biblioteca; los ejemplos de escritura se ejecutan en biblioteca_restaurada o biblioteca_migrada, o en una copia de práctica. Si estás en otro equipo, crea y restaura la copia según el apunte 21 antes de escribir.
 
+**Lectura mínima:** secciones 2–4 antes del primer CRUD (Apunte 20); las posteriores son profundización. Si no tienes una base de práctica, utiliza el [SQL inicial de la biblioteca](contenido/construccion-agentes-ia-automatizacion/recursos/n8n-webhooks-postgresql/01-init.sql) en una base vacía y separada, siguiendo el [Apunte 19](#/c/construccion-agentes-ia-automatizacion/n8n-webhooks-postgresql). No ejecutes ese script sobre una base ya inicializada.
+
 ## 2. Modelo relacional que ya tenemos
 
 ```sql

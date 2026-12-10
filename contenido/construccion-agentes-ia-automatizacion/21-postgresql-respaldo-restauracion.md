@@ -73,6 +73,15 @@ docker compose exec -T postgres pg_restore -l /tmp/biblioteca.dump
 
 El listado del archivo personalizado muestra sus objetos sin restaurarlos. Los tres archivos deben existir y tener contenido. Si repites esta práctica, guarda primero los respaldos anteriores para evitar sobrescribirlos. Un archivo con tamaño mayor que cero no demuestra por sí solo que sea restaurable.
 
+**Elige la ruta según el archivo:**
+
+| Archivo | Herramienta | Orden |
+|---|---|---|
+| Respaldo personalizado .dump | pg_restore | Restaurar a una base separada vacía. |
+| schema.sql y data.sql | psql | Primero estructura, luego datos, en otra base separada. |
+
+No mezcles los comandos. Identifica origen, archivo y destino; al final compara conteos de filas, relaciones y secuencias. No sobreescribas la base activa.
+
 ## 4. Restaurar el respaldo completo en una base separada
 No borres la base biblioteca. Usa un nombre nuevo y comprueba que no exista. Si ya existe, elige otro nombre en todos los comandos.
 

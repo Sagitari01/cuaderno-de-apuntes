@@ -17,6 +17,8 @@ La Compose Specification es el formato vigente; `version` ya no es necesario. El
 
 <figure style="position:relative;max-width:1000px;margin:18px auto 24px"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-compose.webp" alt="Mapa de claves, no archivo ejecutable: se omiten credenciales y el healthcheck. Un servicio puede tener más de un contenedor, e image y build pueden coexistir." style="display:block;width:100%;height:auto" loading="lazy"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/docker-referencia/diagrama-compose.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen ↗</a><figcaption>Mapa de claves, no archivo ejecutable: se omiten credenciales y el healthcheck. Un servicio puede tener más de un contenedor, e image y build pueden coexistir.</figcaption></figure>
 
+**Si estás comenzando:** identifica cinco claves: services (qué procesos), image (de qué imagen), ports (entrada desde el host), environment (configuración) y volumes (qué persiste). Comprueba con docker compose config antes de iniciar. Esta ruta breve acompaña el [Apunte 08](#/c/construccion-agentes-ia-automatizacion/n8n-docker-primer-workflow); regresa a redes y variables al avanzar a 22 y 24.
+
 ## 2. Cómo leer YAML
 
 Usa espacios, no tabulaciones. La indentación indica qué clave pertenece a otra. Dos espacios por nivel es una convención útil. `#` comenta; `-` crea una entrada de lista; `clave: valor` crea una entrada de mapa. Usa comillas para puertos y valores que deban ser cadenas (por ejemplo, "no" y "false"). No dupliques claves.

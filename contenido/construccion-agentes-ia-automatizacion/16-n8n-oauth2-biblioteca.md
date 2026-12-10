@@ -18,6 +18,8 @@ El servidor OAuth de esta práctica es un **simulador local para enseñanza**, n
 
 ## 2. Preparar el entorno de biblioteca
 
+**Elige una sola ruta:** si nunca instalaste la biblioteca segura, usa 2.1; si ya hiciste el Apunte 15, sigue 2.2 para conservar su entorno. Respalda el archivo que vas a sustituir antes de actualizarlo. El navegador usa el puerto publicado del catálogo; n8n usa el nombre interno del servicio Docker. Repasa [nombres de servicio y DNS](#/recursos/docker-red-dns).
+
 ### 2.1 Instalación desde cero
 
 1. Descarga al final de este apunte el **ZIP avanzado** y descomprímelo.

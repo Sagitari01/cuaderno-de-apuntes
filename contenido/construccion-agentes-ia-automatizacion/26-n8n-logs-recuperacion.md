@@ -128,6 +128,17 @@ No confundas persistencia con respaldo: un volumen conserva datos cuando se recr
 
 Los JSON de workflows pueden contener nombres/IDs de credenciales y valores sensibles configurados directamente en nodos. Revísalos antes de compartirlos. No exportes credenciales descifradas para esta actividad.
 
+### Qué recupera cada respaldo
+
+| Respaldo | Qué permite recuperar | Qué no recupera por sí solo |
+|---|---|---|
+| JSON del workflow | Nodos y conexiones. | Credenciales secretas ni datos externos. |
+| Credenciales y clave de cifrado | Conexiones si la restauración y las claves son compatibles. | Datos de negocio. |
+| Volumen de n8n | Datos persistidos en esa instalación. | Base de negocio de otro volumen. |
+| Respaldo PostgreSQL | Tablas y datos respaldados. | Workflows guardados en otra base o volumen. |
+
+Antes de intervenir registra entrada, hora, respuesta de Postman, ejecución de n8n y log del servicio. Cambia una sola cosa y repite exactamente la misma entrada.
+
 ## 7. Laboratorio: diagnóstico y restauración sin modificar el CRUD
 
 
