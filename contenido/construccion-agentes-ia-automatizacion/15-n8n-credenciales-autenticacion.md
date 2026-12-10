@@ -57,6 +57,8 @@ En este ejercicio la API responde `401` cuando falla la autenticación.
 
 ## 4. API Key, Basic Auth y JWT: en qué se diferencian
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-credenciales-autenticacion/tres-credenciales.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-credenciales-autenticacion/tres-credenciales.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Tres mecanismos de autenticación: clave, usuario y contraseña codificados, token JWT emitido previamente y comprobado por el servicio."></a><figcaption>Lámina didáctica propia. Utiliza credenciales seguras y HTTPS en producción. Los nombres y ejemplos de esta lámina son ficticios. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-credenciales-autenticacion/tres-credenciales.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Los tres permiten consultar el mismo catálogo, pero piden datos distintos y los envían de manera distinta:
 
 <div role="region" aria-label="Comparación de autenticación, desplázate horizontalmente para ver todas las columnas" tabindex="0" style="max-width:100%;overflow-x:auto">

@@ -52,6 +52,8 @@ En otra máquina, `localhost` designa esa otra máquina. Un túnel resuelve la c
 
 ### 2.2 Cómo viaja la solicitud
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-tuneles/frontera-webhook.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-tuneles/frontera-webhook.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Servicio externo, túnel HTTPS, proxy de ruta permitida y webhook con Header Auth; editor local bloqueado desde fuera."></a><figcaption>Lámina didáctica propia. La línea punteada hacia el editor indica una ruta prohibida, no un acceso permitido. El proxy debe bloquearla; prueba la frontera antes de abrir el túnel. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-webhooks-tuneles/frontera-webhook.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 1. El emisor envía un POST con un cuerpo JSON y, una vez configurada la protección, la cabecera `X-Biblioteca-Token`.
 2. Cloudflare recibe la solicitud HTTPS y el agente cloudflared la reenvía por su conexión de salida al proxy.
 3. Nginx comprueba si el método y la ruta coinciden con los permitidos. Bloquea el editor y las demás rutas.

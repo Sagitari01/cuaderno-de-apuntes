@@ -68,6 +68,8 @@ Comprueba también las páginas 2 y 3: la última tiene `hay_mas: false`. Una p�
 
 ## 4. El workflow
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-paginacion-groq/tres-paginas-seis-libros.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-paginacion-groq/tres-paginas-seis-libros.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Tres páginas del catálogo, dos libros por página, seis ítems tras Split Out y seis clasificaciones de Groq."></a><figcaption>Lámina didáctica propia. Se muestran las cantidades de la práctica: las páginas pertenecen a la API y los ítems son los libros; un lote agrupa ítems para procesarlos. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-paginacion-groq/tres-paginas-seis-libros.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Importa el JSON descargable en un workflow vacío, selecciona tu credencial de Groq y guarda. Son cinco nodos principales y un subnodo de modelo.
 
 **Inicio → Consultar catalogo → Separar libros → Clasificar con Groq → Resultado JSON**

@@ -299,6 +299,8 @@ Con la pastilla **Subject** sola, `ID_Caso` queda como `[PRE-IN] REP-301`. En la
 
 ## Parte G · Controla los errores
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/decision-manejadores.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/decision-manejadores.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Tres tipos de problemas: error transitorio, entrada inválida y escritura fallida; comprobar origen e historial antes de recuperar."></a><figcaption>Lámina didáctica propia. Distingue errores de negocio y técnicos. En las secciones G1–G3 se configuran los manejadores de Drive, Groq, Parse JSON y Sheets. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-presupuestos-gmail-sheets/decision-manejadores.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 **Dónde trabajas:** Make. Agregas manejadores a módulos que ya existen.
 
 Para agregar un manejador, haz clic derecho sobre el módulo y elige **Add error handler**. Se abre el selector de **Error handlers**. Si el módulo ya tiene un manejador conectado, esa opción no aparece.

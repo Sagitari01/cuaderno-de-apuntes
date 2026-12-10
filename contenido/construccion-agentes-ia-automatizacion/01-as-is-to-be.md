@@ -75,6 +75,8 @@ Esta es una selección introductoria de BPMN. Existen otros tipos de eventos, co
 
 ### Caso hipotético: préstamo de equipos
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/as-is-to-be/prestamo-antes-despues.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/as-is-to-be/prestamo-antes-despues.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Comparación del préstamo de equipos manual y automatizado: solicitud, revisión, espera y confirmación, con una excepción que pasa a una persona."></a><figcaption>Lámina didáctica propia. El TO-BE automatiza las verificaciones; la excepción sigue bajo revisión humana. Conserva y explora los BPMN navegables del apunte. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/as-is-to-be/prestamo-antes-despues.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Una persona solicita por correo un proyector o una cámara. Una encargada revisa su mensaje, busca la disponibilidad en una planilla, solicita datos faltantes, confirma la reserva y actualiza el registro.
 
 **Flujo AS-IS observado:**

@@ -57,6 +57,8 @@ También conviene distinguir dos niveles de falla:
 
 ## 4. Arquitectura general
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-manejo-errores/arbol-resultados-catalogo.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-manejo-errores/arbol-resultados-catalogo.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Consulta al catálogo: 200 confirmado, 503 transitorio que se reintenta y 503 persistente con respuesta opcional degradada u obligatoria fallida."></a><figcaption>Lámina didáctica propia. Diferencia el estado HTTP de la ejecución. Sin stock puede ser un resultado confirmado, no un error. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-manejo-errores/arbol-resultados-catalogo.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 El ejemplo usa dos workflows y un simulador del catálogo:
 
 - **Workflow principal.** Recibe la consulta por un webhook, pregunta al catálogo con un **HTTP Request** y, según lo que responda, sigue por la ruta correcta, por una contingencia (consulta opcional) o por una falla crítica (consulta obligatoria).

@@ -8,6 +8,8 @@ Al terminar podrás escribir el plano técnico de un escenario, distinguir un do
 
 ## 1. Diseña el recorrido del documento
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-end-to-end-resiliencia/recorrido-presupuesto.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/make-end-to-end-resiliencia/recorrido-presupuesto.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="De un presupuesto PDF en Gmail a un registro en Google Sheets: Groq extrae, Parse JSON separa campos y Router aplica el umbral de 25.000 CLP."></a><figcaption>Lámina didáctica propia. Ejemplo conceptual: el registro completo se aprueba hasta 25.000 CLP inclusive, pasa a pendientes sobre ese valor y los datos inválidos van a revisión. La línea roja representa un error técnico que puede ocurrir en cualquier módulo, no una cuarta ruta normal del Router. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/make-end-to-end-resiliencia/recorrido-presupuesto.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Imagina que un centro cultural recibe por correo presupuestos de reparación. El equipo necesita extraer los datos que vienen en el PDF y registrar el resultado. Trabajaremos con un ejemplo ficticio y un umbral de **25.000 CLP**.
 
 | Etapa | Qué hace | Qué entrega |

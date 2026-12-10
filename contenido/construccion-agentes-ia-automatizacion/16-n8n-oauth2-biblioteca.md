@@ -94,6 +94,8 @@ Así se explican los cuatro mecanismos, de menos a más:
 
 ### 3.3 El recorrido, paso a paso
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-oauth2-biblioteca/browser-contenedor-oauth.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-oauth2-biblioteca/browser-contenedor-oauth.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Consentimiento desde navegador en localhost:8091; código de un uso vuelve al callback; n8n intercambia el código por token con catalogo:8080."></a><figcaption>Lámina didáctica propia. Host y red Docker son perspectivas distintas. Después de recibir el token, n8n realiza la consulta autorizada a la API; no transmite la contraseña del usuario. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-oauth2-biblioteca/browser-contenedor-oauth.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Participan tres: **la persona** (con su navegador), **n8n** y **el simulador** del catálogo, que hace de servidor de autorización y de API.
 
 1. n8n abre en tu navegador la **Authorization URL** del simulador, con el Client ID, el permiso pedido, la dirección de vuelta (`redirect_uri`) y un valor aleatorio llamado `state`.

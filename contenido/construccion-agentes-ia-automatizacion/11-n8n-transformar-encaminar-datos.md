@@ -100,6 +100,8 @@ Dentro de una expresión, <code>$json</code> es **el ítem actual**: el que el n
 
 ## 3. Si los pedidos llegan agrupados: Split Out
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-transformar-datos/itinerario-por-item.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-transformar-datos/itinerario-por-item.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Un arreglo con tres pedidos se separa en tres ítems, el filtro deja dos, IF los reparte y Merge reúne los dos."></a><figcaption>Lámina didáctica propia. Conteos de un ejemplo didáctico, no de una nueva ejecución real. Revisa los conteos efectivos del workflow de la práctica. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-transformar-datos/itinerario-por-item.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Los pedidos de este caso ya llegan como seis ítems. Pero muchas APIs responden con **un solo ítem que contiene una lista**. El nodo **Split Out** convierte esa lista en un ítem por elemento.
 
 Para probarlo, usa este código en un nodo **Code** llamado `Pedidos agrupados`. Devuelve un único ítem con la lista `pedidos`.

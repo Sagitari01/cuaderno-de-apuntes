@@ -29,6 +29,8 @@ Por ejemplo, un flujo que importa registros y otro que recibe un formulario pued
 
 ## Combinar ambas ideas
 
+<figure class="lamina-apunte" style="max-width:1000px;margin:18px auto 24px"><a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-biblioteca/loop-subworkflow-done.webp" target="_blank" rel="noopener noreferrer"><img src="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-biblioteca/loop-subworkflow-done.webp" style="display:block;width:100%;height:auto;border:1px solid #d4d9e1" loading="lazy" alt="Flujo principal con Loop, llamada a un subworkflow reutilizable, retorno y salida Done al terminar."></a><figcaption>Lámina didáctica propia. La salida de cada vuelta vuelve al loop; Done permite continuar después de procesar el conjunto. <a href="contenido/construccion-agentes-ia-automatizacion/imagenes/n8n-biblioteca/loop-subworkflow-done.webp" target="_blank" rel="noopener noreferrer">Ampliar imagen</a>.</figcaption></figure>
+
 Conecta la salida **loop** a **Execute Sub-workflow** y vuelve desde ese nodo a la entrada de **Loop Over Items**. En el nodo de llamada, elige **Run once with all items** para hacer una ejecución del subworkflow por cada lote. Si eliges **Run once for each item**, se hará una llamada por cada ítem del lote.
 
 | Si ves esto | Revisa esto |
