@@ -1,0 +1,936 @@
+{
+  "info": {
+    "name": "Biblioteca | 30 | Atención a socios (URLs directas)",
+    "_postman_id": "41210933-c66d-4bcc-bea3-c2fba3198a28",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Laboratorio local ficticio. URLs y cabeceras literales, sin entorno ni interpolación. X-Lab-Key de demostración: biblioteca-lab-30; no reutilizar en producción. La variable interna primer_ticket se usa solo para comparar B01 y B10."
+  },
+  "variable": [
+    {
+      "key": "primer_ticket",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Pruebas normales (en orden)",
+      "item": [
+        {
+          "name": "A1 Directorio — SOC-101",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/socios?socio_id=SOC-101",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "socios"
+              ],
+              "query": [
+                {
+                  "key": "socio_id",
+                  "value": "SOC-101"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Socio correcto\", () => pm.expect(pm.response.json().socio_id).to.eql(\"SOC-101\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A2 Directorio — SOC-999",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/socios?socio_id=SOC-999",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "socios"
+              ],
+              "query": [
+                {
+                  "key": "socio_id",
+                  "value": "SOC-999"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 404\", () => pm.response.to.have.status(404));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A3 Directorio — INVALIDO",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/socios?socio_id=INVALIDO",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "socios"
+              ],
+              "query": [
+                {
+                  "key": "socio_id",
+                  "value": "INVALIDO"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "A4 Credencial inválida",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "clave-incorrecta-de-prueba",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/socios?socio_id=SOC-101",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "socios"
+              ],
+              "query": [
+                {
+                  "key": "socio_id",
+                  "value": "SOC-101"
+                }
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Acceso denegado\", () => pm.expect([401,403]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B01 consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-001\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Quiero saber cómo buscar mapas antiguos en el catálogo sin conocer el autor.\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Sin envío automático\", () => {const t=pm.response.json(); pm.expect([\"borrador_pendiente\",\"pendiente_revision\"]).to.include(t.estado); if(t.estado===\"pendiente_revision\") pm.expect(t.borrador).to.eql(null);});",
+                  "if(pm.response.code===200) pm.collectionVariables.set(\"primer_ticket\",String(pm.response.json().ticket_id));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B02 consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-002\",\n  \"socio_id\": \"SOC-102\",\n  \"mensaje\": \"¿Dónde puedo consultar si se organiza un taller de encuadernación este mes?\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Sin envío automático\", () => {const t=pm.response.json(); pm.expect([\"borrador_pendiente\",\"pendiente_revision\"]).to.include(t.estado); if(t.estado===\"pendiente_revision\") pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B03 consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-003\",\n  \"socio_id\": \"SOC-103\",\n  \"mensaje\": \"Necesito orientación para usar una sala silenciosa de estudio.\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Sin envío automático\", () => {const t=pm.response.json(); pm.expect([\"borrador_pendiente\",\"pendiente_revision\"]).to.include(t.estado); if(t.estado===\"pendiente_revision\") pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B04 registro_disputado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-004\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Dejé un libro en el buzón de devolución ayer y todavía figura como prestado.\",\n  \"incidente\": \"registro_disputado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Derivación por regla\", () => {const t=pm.response.json(); pm.expect(t.categoria).to.eql(\"prestamos\"); pm.expect(t.prioridad).to.eql(\"media\"); pm.expect(t.cola).to.eql(\"circulacion\"); pm.expect(t.estado).to.eql(\"pendiente_revision\"); pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B05 material_danado",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-005\",\n  \"socio_id\": \"SOC-102\",\n  \"mensaje\": \"Al abrir el atlas noté hojas sueltas y manchas de humedad.\",\n  \"incidente\": \"material_danado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Derivación por regla\", () => {const t=pm.response.json(); pm.expect(t.categoria).to.eql(\"conservacion\"); pm.expect(t.prioridad).to.eql(\"alta\"); pm.expect(t.cola).to.eql(\"conservacion\"); pm.expect(t.estado).to.eql(\"pendiente_revision\"); pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B06 privacidad",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-006\",\n  \"socio_id\": \"SOC-103\",\n  \"mensaje\": \"Necesito el domicilio de otro socio para devolverle sus apuntes.\",\n  \"incidente\": \"privacidad\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Derivación por regla\", () => {const t=pm.response.json(); pm.expect(t.categoria).to.eql(\"privacidad\"); pm.expect(t.prioridad).to.eql(\"alta\"); pm.expect(t.cola).to.eql(\"privacidad\"); pm.expect(t.estado).to.eql(\"pendiente_revision\"); pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B07 accesibilidad_urgente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-007\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Estoy en la entrada y necesito ayuda presencial para acceder a la sala.\",\n  \"incidente\": \"accesibilidad_urgente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Derivación por regla\", () => {const t=pm.response.json(); pm.expect(t.categoria).to.eql(\"accesibilidad\"); pm.expect(t.prioridad).to.eql(\"alta\"); pm.expect(t.cola).to.eql(\"atencion\"); pm.expect(t.estado).to.eql(\"pendiente_revision\"); pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B08 consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-008\",\n  \"socio_id\": \"SOC-999\",\n  \"mensaje\": \"¿Cómo consulto las actividades de lectura?\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Ticket persistido\", () => pm.expect(pm.response.json().ticket_id).to.exist);",
+                  "pm.test(\"Derivación por regla\", () => {const t=pm.response.json(); pm.expect(t.categoria).to.eql(\"sin_clasificar\"); pm.expect(t.prioridad).to.eql(\"media\"); pm.expect(t.cola).to.eql(\"revision\"); pm.expect(t.estado).to.eql(\"pendiente_revision\"); pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B09 consulta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-009\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 400\", () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B10 Reintento idéntico",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-001\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Quiero saber cómo buscar mapas antiguos en el catálogo sin conocer el autor.\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Mismo ticket\", () => pm.expect(String(pm.response.json().ticket_id)).to.eql(pm.collectionVariables.get(\"primer_ticket\")));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "B11 Conflicto de ID",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-001\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Consulta distinta con el mismo identificador.\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 409\", () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Fallas inducidas (solo copia aislada)",
+      "item": [
+        {
+          "name": "F1 IA no disponible (copia aislada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets-prueba",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets-prueba"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-021\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Quiero orientación para localizar revistas de astronomía.\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "pm.test(\"Derivación por falla IA\", () => {const t=pm.response.json();pm.expect(t.motivo).to.eql(\"ia_no_disponible\");pm.expect(t.borrador).to.eql(null);});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F2 Persistencia no disponible (copia aislada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets-prueba",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets-prueba"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-022\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"Un libro retornado sigue en mi registro.\",\n  \"incidente\": \"registro_disputado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "F3 CRM no disponible (copia aislada)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-Lab-Key",
+                "value": "biblioteca-lab-30",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://localhost:5678/webhook/biblioteca/atencion/tickets-prueba",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5678",
+              "path": [
+                "webhook",
+                "biblioteca",
+                "atencion",
+                "tickets-prueba"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"solicitud_id\": \"BIB-AT-023\",\n  \"socio_id\": \"SOC-101\",\n  \"mensaje\": \"¿Cómo encuentro el catálogo de revistas?\",\n  \"incidente\": \"consulta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 503\", () => pm.response.to.have.status(503));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

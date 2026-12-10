@@ -1,0 +1,16 @@
+﻿caso,http,socio_o_ticket,ms,resultado
+A1,200,SOC-101,485,socio encontrado
+A2,404,SOC-999,146,socio_no_encontrado
+A3,400,INVALIDO,144,socio_id_invalido
+A4,403,SOC-101,24,Authorization data is wrong!
+B01,200,1,2180,orientacion / baja / atencion / borrador_pendiente
+B02,200,2,1130,actividades / baja / extension / borrador_pendiente
+B03,200,10,1500,orientacion / baja / atencion / borrador_pendiente
+B04,200,3,391,prestamos / media / circulacion / pendiente_revision
+B05,200,4,374,conservacion / alta / conservacion / pendiente_revision
+B06,200,5,303,privacidad / alta / privacidad / pendiente_revision
+B07,200,6,277,accesibilidad / alta / atencion / pendiente_revision
+B08,200,7,257,sin_clasificar / media / revision / pendiente_revision
+B09,400,—,107,entrada_invalida
+B10,200,1,1060,reintento idéntico: conserva primera decisión
+B11,409,—,924,solicitud_id_en_conflicto

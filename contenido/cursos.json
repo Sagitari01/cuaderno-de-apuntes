@@ -236,6 +236,21 @@
                 "Postman"
               ],
               "nivel": "Intermedio"
+            },
+            {
+              "id": "n8n-atencion-biblioteca",
+              "titulo": "Integraciones empresariales en n8n: directorio de socios y atención asistida",
+              "tipo": "lectura",
+              "archivo": "construccion-agentes-ia-automatizacion/30-n8n-atencion-biblioteca.md",
+              "nuevo": true,
+              "tecnologias": [
+                "n8n",
+                "Groq",
+                "PostgreSQL",
+                "Postman",
+                "Docker"
+              ],
+              "nivel": "Intermedio"
             }
           ]
         },

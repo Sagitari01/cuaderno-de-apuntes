@@ -1,0 +1,56 @@
+[
+  {
+    "solicitud_id": "BIB-AT-001",
+    "socio_id": "SOC-101",
+    "mensaje": "Quiero saber cómo buscar mapas antiguos en el catálogo sin conocer el autor.",
+    "incidente": "consulta"
+  },
+  {
+    "solicitud_id": "BIB-AT-002",
+    "socio_id": "SOC-102",
+    "mensaje": "¿Dónde puedo consultar si se organiza un taller de encuadernación este mes?",
+    "incidente": "consulta"
+  },
+  {
+    "solicitud_id": "BIB-AT-003",
+    "socio_id": "SOC-103",
+    "mensaje": "Necesito orientación para usar una sala silenciosa de estudio.",
+    "incidente": "consulta"
+  },
+  {
+    "solicitud_id": "BIB-AT-004",
+    "socio_id": "SOC-101",
+    "mensaje": "Dejé un libro en el buzón de devolución ayer y todavía figura como prestado.",
+    "incidente": "registro_disputado"
+  },
+  {
+    "solicitud_id": "BIB-AT-005",
+    "socio_id": "SOC-102",
+    "mensaje": "Al abrir el atlas noté hojas sueltas y manchas de humedad.",
+    "incidente": "material_danado"
+  },
+  {
+    "solicitud_id": "BIB-AT-006",
+    "socio_id": "SOC-103",
+    "mensaje": "Necesito el domicilio de otro socio para devolverle sus apuntes.",
+    "incidente": "privacidad"
+  },
+  {
+    "solicitud_id": "BIB-AT-007",
+    "socio_id": "SOC-101",
+    "mensaje": "Estoy en la entrada y necesito ayuda presencial para acceder a la sala.",
+    "incidente": "accesibilidad_urgente"
+  },
+  {
+    "solicitud_id": "BIB-AT-008",
+    "socio_id": "SOC-999",
+    "mensaje": "¿Cómo consulto las actividades de lectura?",
+    "incidente": "consulta"
+  },
+  {
+    "solicitud_id": "BIB-AT-009",
+    "socio_id": "SOC-101",
+    "mensaje": "",
+    "incidente": "consulta"
+  }
+]

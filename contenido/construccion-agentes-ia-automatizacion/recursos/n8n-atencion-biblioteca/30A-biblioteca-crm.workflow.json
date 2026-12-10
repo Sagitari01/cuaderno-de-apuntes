@@ -1,0 +1,219 @@
+{
+  "name": "Biblioteca | 30A | CRM de socios",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "biblioteca/atencion/socios",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "name": "Recibir consulta CRM",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "69ca75f7-77e4-4b77-8041-06d7cbb688e3",
+      "webhookId": "77835d65-8e69-4289-982c-dd2d308fe924"
+    },
+    {
+      "parameters": {
+        "jsCode": "const id=$json.query?.socio_id;\nconst valido=typeof id==='string' && /^SOC-\\d{3}$/.test(id);\nreturn [{json:valido?{valido,socio_id:id}:{valido,httpStatus:400,respuesta:{error:'socio_id_invalido'}}}];"
+      },
+      "name": "Validar socio",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        200
+      ],
+      "id": "683c51cb-4ad7-4f65-8940-70e0bc5d2ec6"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "431613c5-9e0e-4500-909c-4af8268c0f14",
+              "leftValue": "={{ $json.valido }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "name": "ID valido",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        480,
+        200
+      ],
+      "id": "49c0184d-5179-49d6-a654-2b09a74bcb1c"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT (SELECT row_to_json(s) FROM biblioteca_atencion.socios s WHERE s.socio_id = $1) AS socio;",
+        "options": {
+          "queryReplacement": "={{ [$json.socio_id] }}"
+        }
+      },
+      "name": "Consultar socio",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        720,
+        100
+      ],
+      "id": "cdcd99f6-03da-415f-a40c-0dccb1cdb3ec",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const r=$json;\nif(r.error || !Object.prototype.hasOwnProperty.call(r,'socio')) return [{json:{httpStatus:503,respuesta:{error:'crm_no_disponible'}}}];\nif(!r.socio) return [{json:{httpStatus:404,respuesta:{error:'socio_no_encontrado'}}}];\nreturn [{json:{httpStatus:200,respuesta:r.socio}}];"
+      },
+      "name": "Preparar respuesta CRM",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        960,
+        100
+      ],
+      "id": "a185905e-2015-453e-8fbf-fe435b5389d7"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.respuesta }}",
+        "options": {
+          "responseCode": "={{ $json.httpStatus }}"
+        }
+      },
+      "name": "Responder CRM",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1200,
+        200
+      ],
+      "id": "1521cd32-d6f2-4e9c-b17c-5a391f307809"
+    },
+    {
+      "parameters": {
+        "content": "## 30A · Directorio de socios (CRM simulado)\nConsulta un socio ficticio mediante GET y Header Auth (`X-Lab-Key`).\nEl identificador no acredita identidad ni autoriza el acceso a datos reales.",
+        "width": 660,
+        "height": 240,
+        "color": 4
+      },
+      "name": "Nota entrada CRM",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -70,
+        -80
+      ],
+      "id": "f1014267-9552-4dd9-be5c-4ca997c9f1af"
+    },
+    {
+      "parameters": {
+        "content": "## Consulta parametrizada\n`$1` separa el dato de la instrucción SQL.\nUna fila con `socio: null` significa que no existe; una falla de consulta se trata como 503.",
+        "width": 470,
+        "height": 240,
+        "color": 5
+      },
+      "name": "Nota SQL CRM",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        -180
+      ],
+      "id": "717c882f-f91f-4ba7-b594-11073e8fb699"
+    }
+  ],
+  "connections": {
+    "Recibir consulta CRM": {
+      "main": [
+        [
+          {
+            "node": "Validar socio",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validar socio": {
+      "main": [
+        [
+          {
+            "node": "ID valido",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ID valido": {
+      "main": [
+        [
+          {
+            "node": "Consultar socio",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Responder CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar socio": {
+      "main": [
+        [
+          {
+            "node": "Preparar respuesta CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar respuesta CRM": {
+      "main": [
+        [
+          {
+            "node": "Responder CRM",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

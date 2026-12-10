@@ -1,0 +1,45 @@
+# Laboratorio 30 · Mesa de atención bibliotecaria
+
+## 0. Si ya importaste una versión anterior
+Mantén publicado el 30A corregido y conserva el esquema `biblioteca_atencion`. No vuelvas a ejecutar el SQL si ya lo preparaste. Si importaste el 30B anterior, consérvalo como respaldo sin publicar: ambos 30B tienen la misma ruta. Importa esta versión en un workflow nuevo y configura sus credenciales. No alteres otros workflows ni borres registros.
+
+## 1. Preparar datos
+1. Reutiliza la instancia n8n, PostgreSQL y Adminer que ya tienes. Comprueba los puertos publicados en Docker Desktop.
+2. En Adminer, entra en la base de datos de laboratorio existente y ejecuta `schema.sql` completo.
+3. Ejecuta `SELECT * FROM biblioteca_atencion.socios ORDER BY socio_id;` (tres socios ficticios, SOC-101/102/103).
+4. Ejecuta `SELECT * FROM biblioteca_atencion.tickets;` (cero registros si es la primera ejecución).
+5. Capturas: ejecución SQL, socios, tickets iniciales. Las capturas anteriores de tablas de soporte no representan este esquema; no reutilizarlas.
+
+## 2. Workflow 30A: directorio de socios
+1. Crea un workflow e importa `30A-biblioteca-crm.workflow.json`.
+2. En Recibir consulta CRM, selecciona una credencial Header Auth de laboratorio. Crea una con nombre `Biblioteca - Atención Lab`, cabecera `X-Lab-Key` y valor `biblioteca-lab-30`, exclusivamente ficticio para esta demostración local. No reutilices esta clave fuera del laboratorio ni muestres o exportes credenciales reales.
+3. Comprueba GET, path `biblioteca/atencion/socios` y respuesta mediante Respond to Webhook.
+4. Validar socio comprueba formato SOC-000 (tres dígitos); ID valido evalúa `{{ $json.valido }}`. En Consultar socio, selecciona la credencial PostgreSQL existente. Conserva la consulta y Query Parameters `{{ [$json.socio_id] }}`.
+5. Preparar respuesta CRM distingue error técnico, ausencia y éxito; Responder CRM usa `{{ $json.respuesta }}` y `{{ $json.httpStatus }}`.
+6. Guarda y publica. Captura lienzo y cada nodo configurado, sin mostrar secretos.
+7. Importa `30-pruebas-biblioteca.postman_collection.json` como colección nueva. Selecciona **No environment**. Todas las solicitudes tienen URL literal `http://localhost:5678`, parámetros, cabeceras y cuerpos completos. La cabecera ficticia `X-Lab-Key: biblioteca-lab-30` debe coincidir con la credencial de n8n; A4 usa una clave deliberadamente incorrecta. Si el puerto o la clave local difieren, edita directamente las solicitudes. La variable interna `primer_ticket` se actualiza automáticamente en B01 y se compara en B10; no interviene en la URL, las cabeceras ni el cuerpo. Ejecuta B01 antes de B10. Nunca sustituyas la clave ficticia por una credencial real en una colección que vayas a compartir. Envía A1–A4 individualmente y captura respuesta y código (oculta cabecera de autenticación). 200, 404, 400 y denegación 401/403 son los resultados esperados. En la demostración se observaron 200, 404, 400 y 403.
+
+## 3. Workflow 30B: mesa de atención
+1. Importa `30B-biblioteca-atencion.workflow.json`. Captura lienzo completo.
+2. En Recibir ticket selecciona la misma credencial Header Auth; método POST, ruta `biblioteca/atencion/tickets`.
+3. Revisa Validar ticket y Entrada valida. El formulario ficticio entrega solicitud_id, socio_id, mensaje e incidente. El tipo de incidente es un dato declarado, no una constatación.
+4. En Consultar CRM selecciona la credencial Header Auth equivalente. La URL `http://127.0.0.1:5678/webhook/biblioteca/atencion/socios` funciona si los dos workflows se ejecutan en el mismo servicio n8n con el puerto interno 5678. Si usas workers u otra topología, verifica el host interno antes de continuar. Conserva full response y never error; el nodo continúa ante error para poder devolver un código controlado.
+5. Revisa Interpretar CRM, CRM disponible y Derivacion directa. Una indisponibilidad del directorio termina en 503. Una disputa, daño de material, solicitud de datos de terceros o accesibilidad urgente toma la ruta de revisión sin consultar al modelo. Socio desconocido también requiere revisión. Las reglas no son un sistema de seguridad general.
+6. En **Clasificar solicitud (Basic LLM Chain)**, comprueba Prompt: Define below, la expresión con instrucciones y mensaje ficticio y **Require Specific Output Format** activado. Conecta el subnodo **Groq Chat Model** al puerto Model y **Structured Output Parser** al puerto Output Parser (ambos llegan conectados en el JSON). En Groq selecciona la credencial nativa Groq API que ya utilizas en el laboratorio anterior, no la credencial Header Auth del CRM. Comprueba que el modelo `openai/gpt-oss-20b` esté disponible en tu cuenta. El parser utiliza JSON Schema manual con cinco campos obligatorios y borrador de texto o null. No habilites Auto-Fix Format: queremos observar las fallas. Captura el prompt, modelo y esquema sin secretos. En Settings de la cadena, conserva On Error: Continue (regular output). No hay herramientas ni memoria en esta cadena.
+7. Validar propuesta IA normaliza el objeto de salida (directo, text u output) y comprueba categorías, tipos y reglas de negocio. No se analiza una respuesta HTTP de Groq. Las categorías sensibles no generan borrador, incluso si el modelo lo propuso. Una falla de la cadena o parser comunicada como error deriva con `ia_no_disponible`; una salida sin error pero inválida deriva con `salida_ia_invalida`. Ningún borrador se envía automáticamente.
+8. Preparar registro unifica las ramas. En Persistir ticket selecciona la conexión PostgreSQL existente; conserva la consulta parametrizada y `{{ [JSON.stringify($json.registro)] }}`. El índice UNIQUE conserva la decisión original al repetir la misma entrada. Una entrada distinta con el mismo ID produce 409. El reintento puede volver a llamar al modelo antes de llegar a la base; esto no es deduplicación de llamadas externas.
+9. Confirmar persistencia devuelve 503 si no se confirma la escritura y Responder ticket usa el código y cuerpo preparados. Publica solo después de revisar credenciales.
+10. Ejecuta B01–B11 en orden, en una base de laboratorio sin colisiones de IDs. Captura cada respuesta, rutas activas y salida real de Groq. B01–B03 permiten borrador pendiente o revisión; evalúa la categoría y razonamiento reales, no declares que una respuesta esperada fue obtenida. B04–B08 deben derivar; B09 400; B10 mismo ticket; B11 409. Tras las pruebas normales, si no existían datos iniciales, deben existir ocho tickets únicos.
+
+## 4. Pruebas de falla (solo laboratorio aislado)
+Duplica 30B con nombre de pruebas y cambia su path a `biblioteca/atencion/tickets-prueba`. Publica la copia. No modifiques las credenciales compartidas ni detengas PostgreSQL o servicios usados por otros laboratorios.
+- F1: crea una credencial Groq API separada con una clave ficticia incorrecta, selecciona esa credencial solamente en el Groq Chat Model de la copia y publica la copia. Así se provoca un rechazo de autenticación del proveedor sin alterar la credencial válida ni el CRM. No desactives un nodo ni quites su credencial, porque eso puede impedir ejecutar el workflow. Esperado 200 con ticket de revisión y `ia_no_disponible`. Restaura configuración de la copia antes de la siguiente prueba.
+- F2: cambia solo la consulta de Persistir ticket de la copia a `SELECT 1/0;`, sin parámetros de consulta. Esperado 503. Esto prueba error de ejecución SQL, no simula una caída de todo el servidor. Restaura consulta y parámetros.
+- F3: cambia solo la URL CRM en la copia a un puerto local que hayas comprobado que está cerrado, conservando loopback y sin enviar la credencial a otro servicio. No uses una ruta inexistente: el 404 de n8n podría interpretarse como socio desconocido con el validador actual. Esperado 503 sin registro nuevo. Restaura y despublica la copia.
+- Comprueba `SELECT solicitud_id,categoria,prioridad,cola,estado,motivo FROM biblioteca_atencion.tickets ORDER BY ticket_id;`. Con F1 guardado y F2/F3 fallidos, desde una base inicialmente vacía se esperan nueve registros. No borres datos para repetir una prueba: cambia los IDs de todos los casos relacionados y repite el grupo coherentemente.
+
+## 5. Capturas y verificación
+Conserva la evidencia de infraestructura ya comprobada (Docker). Reemplaza las capturas SQL y del workflow anterior. Registra: nuevo esquema, socios, tickets vacíos, lienzo 30A, cada nodo, A1–A4, ejecución 30A; lienzo 30B, validación, consulta CRM, reglas, Basic LLM Chain, Groq Chat Model, Structured Output Parser, salida real de la cadena, validador, escritura, B01–B11, F1–F3 y consulta SQL final. Captura a resolución legible, sin credenciales, datos personales o identificadores ajenos al laboratorio. Etiqueta resultado esperado vs observado. Las fallas inducidas quedan como ejercicios pendientes, no como pruebas superadas. Las ilustraciones son conceptuales.
+
+## Estado observado
+A1–A4 y B01–B11: 15 respuestas HTTP comprobadas en n8n y Postman. PostgreSQL: ocho filas únicas (IDs 1–7 y 10), tres borradores pendientes y cinco revisiones. F1–F3 y 503 propio de 30A: no ejecutados. Consulta resultados-observados.csv y verificar-tickets.sql.

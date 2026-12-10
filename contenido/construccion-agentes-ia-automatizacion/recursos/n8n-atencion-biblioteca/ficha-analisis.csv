@@ -1,0 +1,9 @@
+﻿caso,disparador,integraciones,uso_de_IA,dato_persistido,limite_humano
+Consulta de socios,Webhook GET,Directorio PostgreSQL,Ninguno,Ninguno (lectura),No acredita identidad
+Libro con hojas sueltas,Ticket nuevo,Directorio y tickets,Ninguno: regla previa,Ticket pendiente,Inspección física
+Orientación de catálogo,,,,,
+Discrepancia de devolución,,,,,
+Solicitud de datos de otra persona,,,,,
+Incorporación de voluntario ficticio,,,,,
+Compra de nuevos ejemplares,,,,,
+Reporte de uso de salas,,,,,
