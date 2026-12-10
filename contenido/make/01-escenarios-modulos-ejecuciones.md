@@ -1,5 +1,7 @@
 # Escenarios, módulos y ejecuciones
 
+**Comprobación antes de avanzar:** identifica el disparador, el módulo siguiente y los bundles que se observan en una ejecución. Si no hay datos de entrada, revisa el disparador y sus condiciones antes de modificar los módulos de salida. Después continúa con [M02](#/c/make/make-m02-primera-automatizacion).
+
 Hasta ahora sabes qué es Make y por dónde moverte. Ahora viene lo importante: **cómo se arma una automatización y cómo sabes qué hizo**. Imagina que alguien te pide: "cada vez que pase tal cosa, haz tal otra". ¿Cómo se lo explicas a Make? ¿Y cómo compruebas que de verdad lo hizo?
 
 En este apunte vamos a construir un escenario muy pequeño, de dos módulos, y lo vamos a mirar por dentro: qué datos entran, qué datos salen, cuántas veces trabaja cada pieza, dónde queda el registro y cómo se programa. No necesitas ninguna cuenta externa: solo Make.

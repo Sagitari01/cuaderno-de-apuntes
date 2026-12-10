@@ -1,5 +1,7 @@
 # RAG en n8n: conocimiento documental y derivación humana
 
+**Seguridad de la práctica:** selecciona tus propias credenciales en n8n. No copies las claves de Supabase, Groq ni la contraseña de PostgreSQL dentro de los JSON, las notas adhesivas o las imágenes. La clave de servicio de Supabase tiene permisos elevados y debe permanecer en el servidor. Los datos de la biblioteca son ficticios.
+
 **Semana 5 · Apunte 29 · Biblioteca · 9 de diciembre de 2026**
 
 > Laboratorio ejecutado en n8n 2.44.6 con Groq, Ollama, Supabase y PostgreSQL local. Se almacenaron seis fragmentos y se observaron respuestas esperadas para los 14 casos de Postman (C5 requirió ajustar el prompt y repetir la consulta). Se verificaron cinco tickets y ausencia de duplicados. Todo el reglamento y los identificadores de prueba son ficticios. Las capturas corresponden a la sesión real; las analogías y ejemplos gráficos son didácticos.

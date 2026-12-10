@@ -1,5 +1,7 @@
 # OAuth 2.0 en n8n: consentimiento, permisos y tokens
 
+**Seguridad de la práctica:** client_id, client_secret y tokens del simulador son datos de ejemplo, no credenciales productivas. No publiques valores obtenidos de un proveedor real ni incluyas cabeceras de autorización o correos personales en las evidencias.
+
 Una biblioteca ficticia necesita permitir que n8n consulte el catálogo **sin compartir la contraseña de una persona**. En este apunte aprenderás a solicitar una autorización, aceptar o rechazar el consentimiento, consultar con permisos limitados, renovar un token y revocar el acceso.
 
 **Continúa desde el [Apunte 15: API Key, Basic Auth y JWT](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-credenciales-autenticacion)**, pero ofrece un **paquete avanzado completo** que puedes instalar de manera independiente. El escenario de biblioteca es el mismo; no necesitas construirlo desde cero si ya tienes el apunte anterior funcionando.

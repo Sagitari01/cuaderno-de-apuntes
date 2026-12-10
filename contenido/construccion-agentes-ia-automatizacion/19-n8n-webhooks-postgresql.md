@@ -1,5 +1,7 @@
 # Webhooks firmados y PostgreSQL con n8n
 
+**Seguridad de la práctica:** la contraseña y el secreto HMAC visibles en los recursos son valores ficticios para un entorno local. No reutilizarlos. Antes de exportar un flujo de trabajo real, revisa credenciales, parámetros, cabeceras, datos de negocio, archivos y capturas.
+
 **Apunte 19 · Semana 4 · 30 de noviembre de 2026**
 
 ## Objetivos

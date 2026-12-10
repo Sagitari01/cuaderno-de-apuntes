@@ -1,5 +1,7 @@
 # Nuestra primera automatización
 
+**Primera evidencia:** utiliza una única fila ficticia con un identificador reconocible. Comprueba que la ejecución leyó esa fila y registró un único resultado en el destino. Antes de repetir Run once, verifica si el disparador considerará la fila como nueva. Continúa con [M03](#/c/make/make-m03-routers-filtros).
+
 Imagina una pequeña empresa que recibe solicitudes de atención. Cada vez que alguien escribe una, la anotan en una hoja de cálculo. Después, alguien tiene que revisar esa hoja y pasar cada solicitud a otro lugar para darle seguimiento. Es un trabajo repetitivo y, si se acumula, algunas solicitudes se olvidan.
 
 En este apunte vamos a construir, paso a paso, **nuestra primera automatización de verdad**: un escenario que vigila una hoja de cálculo y, cada vez que aparece una solicitud nueva, la copia a un registro y le pone el estado «Recibida». No usa inteligencia artificial: solo reglas simples y datos que tú controlas.

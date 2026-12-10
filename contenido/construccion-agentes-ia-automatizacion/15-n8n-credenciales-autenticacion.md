@@ -1,5 +1,7 @@
 # Credenciales y autenticación de APIs en n8n: API Key, Basic Auth y JWT
 
+**Seguridad de la práctica:** todos los usuarios, contraseñas, claves y tokens del simulador son ficticios y no deben reutilizarse fuera de este entorno. Mantén los secretos reales en Credentials; no exportes credenciales ni muestres sus valores en capturas.
+
 Una biblioteca tiene una API que informa cuántos ejemplares de un libro están disponibles. Esa información no debería estar al alcance de cualquier aplicación. Aquí aprenderás cómo un workflow de n8n accede de forma segura a un servicio que exige autenticación: dónde se guardan las claves, cómo se configuran los tres mecanismos más comunes y qué ocurre cuando las credenciales fallan.
 
 Es la continuación de la [biblioteca de manejo de errores](Guias.dc.html#/c/construccion-agentes-ia-automatizacion/n8n-manejo-de-errores), con los mismos libros ficticios, pero es un ejercicio independiente: no necesitas haber importado nada de ese apunte.

@@ -1,5 +1,7 @@
 # Conociendo Make
 
+**Ruta de estudio:** comienza por este módulo y continúa con M01 (escenarios y ejecuciones) antes de construir M02. No necesitas configurar IA ni crear conexiones adicionales para comprender los conceptos iniciales. Las cuotas de operación dependen de la cuenta y el plan; consulta el panel de Make antes de repetir muchas ejecuciones.
+
 ¿Te ha pasado que cada día copias información de un lugar a otro? Un dato llega por correo, lo copias a una hoja, avisas a alguien y vuelves a empezar mañana. Son tareas simples, pero se repiten, consumen tiempo y es fácil equivocarse.
 
 **Make** es una herramienta pensada para que esas tareas las haga una máquina por ti, y sin escribir código. En este primer apunte vamos a conocer qué es, qué problemas resuelve y cómo se ve por dentro. Todavía no vamos a construir nada: primero queremos que te sientas cómodo en el lugar donde vas a trabajar.

@@ -1,5 +1,7 @@
 # Routers, filtros y condiciones
 
+**Prueba de borde:** crea un caso que cumpla exactamente la condición de una ruta y otro que no cumpla ninguna. Revisa los bundles de cada rama. Un Router no garantiza exclusividad por sí solo: las condiciones deben impedir solapamientos cuando solo se necesita un destino. Continúa con [M04](#/c/make/make-m04-inteligencia-artificial).
+
 Hasta ahora, nuestra automatización siempre hace lo mismo con todo lo que recibe. Pero imaginemos que algunas solicitudes necesitan atención inmediata y otras pueden esperar. ¿Cómo conseguimos que nuestro escenario tome caminos diferentes dependiendo de la información que recibe?
 
 Para eso usaremos un **Router**: una pieza que reparte los datos por distintas rutas, y los **filtros**, que son las reglas que deciden por cuál ruta puede pasar cada dato. Todo con reglas claras que tú defines, sin inteligencia artificial.
