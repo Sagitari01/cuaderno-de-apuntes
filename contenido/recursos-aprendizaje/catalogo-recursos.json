@@ -1,7 +1,7 @@
 {
-  "version": 6,
-  "fecha": "2026-12-06",
-  "estado": "36 recursos; integración nativa y contenidos autónomos; índice ampliado de hardware",
+  "version": 7,
+  "fecha": "2026-12-11",
+  "estado": "37 recursos; nueva guía de integración Gmail y n8n",
   "recursos": [
     {
       "id": "empieza-por-aqui",
@@ -604,6 +604,35 @@
       "fuentes": [
         "https://ollama.com/library",
         "https://docs.ollama.com/gpu"
+      ]
+    },
+    {
+      "id": "n8n-gmail-oauth-imap",
+      "titulo": "Conecta Gmail con n8n: OAuth 2.0, IMAP y SMTP",
+      "tipo": "lectura",
+      "archivo": "recursos-aprendizaje/n8n-gmail-oauth-imap.md",
+      "nuevo": true,
+      "tecnologias": [
+        "n8n",
+        "Gmail",
+        "OAuth 2.0",
+        "APIs"
+      ],
+      "nivel": "Principiante",
+      "categoria": "Integraciones",
+      "fuentes": [
+        "https://docs.n8n.io/integrations/builtin/credentials/google/oauth-single-service/",
+        "https://developers.google.com/workspace/guides/configure-oauth-consent",
+        "https://developers.google.com/identity/protocols/oauth2",
+        "https://docs.n8n.io/integrations/builtin/trigger-nodes/n8n-nodes-base.gmailtrigger/",
+        "https://docs.n8n.io/integrations/builtin/app-nodes/n8n-nodes-base.gmail/message-operations/",
+        "https://docs.n8n.io/integrations/builtin/credentials/imap/gmail/",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.emailimap/",
+        "https://support.google.com/mail/answer/7126229?hl=es",
+        "https://support.google.com/mail/answer/185833?hl=es",
+        "https://docs.n8n.io/integrations/builtin/credentials/send-email/",
+        "https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-base.sendemail/",
+        "https://andy.isd-group.com/n8n-free/gmail-trigger-node-in-n8n/"
       ]
     }
   ]

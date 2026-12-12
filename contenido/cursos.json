@@ -891,6 +891,26 @@
             "nuevo": true
           }
         ]
+      },
+      {
+        "titulo": "Integraciones",
+        "tema": "Conecta servicios externos y diagnostica sus credenciales",
+        "materiales": [
+          {
+            "id": "n8n-gmail-oauth-imap",
+            "titulo": "Conecta Gmail con n8n: OAuth 2.0, IMAP y SMTP",
+            "tipo": "lectura",
+            "archivo": "recursos-aprendizaje/n8n-gmail-oauth-imap.md",
+            "nuevo": true,
+            "tecnologias": [
+              "n8n",
+              "Gmail",
+              "OAuth 2.0",
+              "APIs"
+            ],
+            "nivel": "Principiante"
+          }
+        ]
       }
     ]
   }
